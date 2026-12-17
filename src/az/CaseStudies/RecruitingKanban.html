@@ -1,0 +1,177 @@
+<!--
+title: Rekrutinq Kanban Paneli - Power BI | Elli
+description: Rekrutinq prosesini Kanban axını kimi modelləşdirən Power BI nümunə analizi: WIP, dövriyyə vaxtı (cycle time), ötürmə qabiliyyəti (throughput), konversiya və işə qəbul müddəti göstəriciləri.
+main: dark
+-->
+		<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+					<a href="SocialBusiness" class="chois-template" >Sosial biznes kontenti</a>
+					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >AI əsaslı IELTS bazar analizi</a>
+					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
+					<a href="WhiskeyCase" class="chois-template" >Viski məhsulu</a>
+					<a href="Turnover" class="chois-template">Kadr dövriyyəsi</a>
+					<a href="RecruitingKanban" class="chois-template  active-link" >Rekrutinq-Kanban</a>
+					<a href="SylterFish" class="chois-template" >Sylter Fish</a>
+
+				</section>
+
+				<section class="choised-content">
+					
+					<div class="content">
+
+						
+						<h1 class="titles_dark">Rekrutinq-Kanban və Eksperiment Paneli (ATS iş xətti, Power BI)</h1>
+
+						<p class="description_dark">Panel rekrutinq prosesini Kanban məntiqi ilə təqdim edir. 								Work-in-Process (WIP), Dövriyyə vaxtı (Cycle Time), Ötürmə qabiliyyəti (Throughput), Konversiya 							və İşə qəbul müddəti kimi vacib əsas göstəricilər gündəlik və ya həftəlik dəyişir. Buna görə bu hal 								çevik idarəetməni görünən etmək üçün yaxşı uyğundur. Hesabat düzəni IBCS/SUCCESS ideyalarına əsaslanır: başlıqda aydın 								bəyanat, vahid rənglər və sadələşdirilmiş dizayn, beləliklə HR, IT və işə qəbul 							menecerləri ümumi məlumat dilindən istifadə edirlər
+						</p>
+
+						<h5 class="subtitle_dark">Məlumat Bazası və ETL</h5>
+
+						<p class="description_dark"> Həll üç sintetik CSV faylından istifadə edir. ats_pipeline_events 								namizəd və mərhələ üzrə hadisə jurnalını saxlayır (Applied, Screen, Interview, Offer, 								Hired/Rejected), stage_start_date və stage_end_date, həmçinin Department, Role, Seniority, Location, Source, Recruiter və Variation (A/B) kimi kontekstual sahələrlə. 								ats_candidates namizəd haqqında əsas məlumatları təqdim edir (məs., applied_date, recruiter, 								variation). ats_requisitions vakansiyanı təsvir edir (req_id, department, role, location, 							seniority). Power BI-da fayllar idxal olunur, məlumat növləri təyin edilir (xüsusən tarix 							sahələri), boş sətirlər null kimi qəbul edilir və identifikatorlar standartlaşdırılır. Bu hadisə 							jurnalı Kanban üçün uyğun əsasdır, çünki hər mərhələ üzrə başlanğıc və son vaxt möhürləri 							sonradan CFD, Cycle Time, Aging və Throughput hesablamalarını birbaşa mümkün edir.
+						</p>
+
+					
+						<h5 class="subtitle_dark">Məlumat Modeli (Ulduz Sxemi)</h5>
+
+						<p class="description_dark">Model ulduz sxeminə əsaslanır. Fakt cədvəli ats_pipeline_events 							mərkəzdə yerləşir. ats_candidates, ats_requisitions, Dim_Date və 								Dim_Stage ölçüləri təhlil oxlarını təmin edir. Dim_Date[Date] ilə 										events[stage_start_date] arasında «Flow-in» üçün aktiv 1:n əlaqəsi var. Əlavə olaraq, 							Dim_Date[Date] ilə events[stage_end_date] arasında qeyri-aktiv əlaqə saxlanılır. Bu  							qeyri-aktiv əlaqə ölçülərdə USERELATIONSHIP() istifadə edilərək qəsdən aktivləşdirilir 								ki, «Flow-out» (məs., həftədə işə qəbullar) düzgün idarə olunsun. Fakt cədvəlində iki dəfə görünən 								atributlar (məs., department) hesabatda gizlədilir; təhlillər üçün 								ölçülərin sütunlarından istifadə olunur. Model yüngüldür və sprintlərdə asanlıqla genişləndirilə bilər.
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/ART/DataModel.png"
+								alt="Power BI-da ulduzvari məlumat modeli"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Rekrutinq Kanban-ın Power BI-da ulduz diaqramı (öz təsviri, bax GitHub 2025). </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark">Ölçülər və Sıralama</h5>
+
+						<p class="description_dark">Dim_Date başlanğıc tarixinin minimumu və 								son tarixin maksimumundan yaradılır və Year, MonthNr, MonthText və WeekNr ilə genişləndirilir. 								MonthText MonthNr üzrə sıralanır və cədvəl tarix cədvəli kimi işarələnir. Dim_Stage 								mərhələlərin sırasını stage_order vasitəsilə müəyyən edir (Applied … Rejected) ki, diaqramlar 							ardıcıl sıralansın. Bu iki cədvəl bütün hesabat boyunca təmiz zaman və proses məntiqini təmin edir.
+						</p>
+
+						<h5 class="subtitle_dark">Əsas Göstəricilər və Analitik Məntiq (DAX)</h5>
+
+						<p class="description_dark">Əsas göstəricilər təsviri şəffaflığı sadə 								preskriptiv siqnallarla birləşdirir. Nümunə olaraq üç mərkəzi ölçü təqdim olunur. Time-to-Hire 								(günlərlə orta) və Gap-to-Target.  Əvvəlcə «Applied» ilə 							«Hired» arasındakı orta müddət hesablanır. Sonra o, What-If 							parametri vasitəsilə təyin edilmiş hədəf dəyəri ilə müqayisə edilir.
+						</p>
+
+						<p class="code-text"> TTH := <br>
+										VAR AppliedDate =<br>
+										CALCULATE(<br>
+										MIN(ats_pipeline_events[stage_start_date]),<br>
+										ALLEXCEPT(ats_pipeline_events, 															ats_pipeline_events[candidate_id]),<br>
+
+										ats_pipeline_events[stage] = "Applied")<br>
+										VAR HiredDate :=<br>
+										CALCULATE(<br>
+										MAX(ats_pipeline_events[stage_end_date]),<br>
+										ALLEXCEPT(ats_pipeline_events, 															ats_pipeline_events[candidate_id]),<br>
+
+										ats_pipeline_events[stage] = "Hired")<br>
+										RETURN<br>
+										AVERAGEX(<br>
+										VALUES(ats_pipeline_events[candidate_id]),<br>
+										DATEDIFF(AppliedDate, HiredDate, DAY)<br>
+										)<br>
+						</p>
+
+						<p class="description_dark">Hədəf dəyəri What-If parametri TTH_Target kimi yaradılır; 								fərq Gap_TTH = [TTH] − [TTH_Target Value] kimi hesablanır. Müsbət fərq SLA 								sapmasını göstərir və hərəkət üçün aydın impuls verir.
+						</p>
+
+			
+						<p class="description_dark">WIP Limiti və Limit Aşımı.  Kanban paralel halların sayını 								aktiv şəkildə idarə edir. WIP aktiv mərhələlərdəki namizədləri sayır. İkinci What-If 								parametri WIP_Limit vasitəsilə limit təyin edilir; Over-Limit darboğazları dərhal siqnalizasiya edir.
+						</p>
+
+						<p class="code-text">WIP :=<br>
+										CALCULATE(<br>
+   										DISTINCTCOUNT(ats_pipeline_events[candidate_id]),<br>
+    								ats_pipeline_events[stage] IN {"Applied","Screen","Interview","Offer"})<br>
+										WIP_Over_Limit :=<br>
+										VAR Over = [WIP] - [WIP_Limit Wert]<br>
+										RETURN IF(Over > 0, Over, 0)<br>
+							Əgər Over-Limit > 0 olarsa, həddindən artıq yüklənmə mövcuddur. Təcrübədə bu, məsələn, 							limiti aşağı salmaq və ya tutumu artırmaq kimi bir tədbirə gətirib çıxarır.
+						</p>
+
+						<p class="description_dark"> Həftəlik Ötürmə Qabiliyyəti (Flow-out).  İşə qəbullar və imtinalar üçün 								hesabat halları son tarix üzrə sayır. Bunun üçün qeyri-aktiv tarix əlaqəsi 								hər ölçü üçün qəsdən aktivləşdirilir.
+						</p>
+
+						<p class="code-text"> Hires_Woche :=<br>
+										CALCULATE(<br>
+										DISTINCTCOUNT(ats_pipeline_events[candidate_id]),<br>												ats_pipeline_events[stage] = "Hired",<br>													USERELATIONSHIP(Dim_Date[Date], 														ats_pipeline_events[stage_end_date]))<br><br>
+										Rejected_Woche :=<br>
+										CALCULATE(<br>
+										DISTINCTCOUNT(ats_pipeline_events[candidate_id]),<br>												ats_pipeline_events[stage] = "Rejected",<br>												USERELATIONSHIP(Dim_Date[Date], ats_pipeline_events[stage_end_date]))<br>
+						</p>
+
+						<p class="description_dark"> Zaman seriyası çıxış axınını görünən edir və 								prosesin sabit və ya dalğalı işlədiyini göstərir. Screen-Interview konversiyası 								və mərhələ üzrə Cycle Time ilə birlikdə darboğazlar barədə aydın göstərişlər yaranır.
+						</p>
+
+					
+						<h5 class="subtitle_dark">Hesabat Dizaynı və Vizualizasiya</h5>
+
+						<p class="description_dark"> Birinci hesabat səhifəsi yığcam icmal təqdim edir: beş KPI kartı 									(Candidates, Hires, WIP, TTH, Gap_TTH) status və hədəfə nail olmanı göstərir. A 									gauge WIP-i limitlə müqayisə edir və həddindən artıq yüklənməni işarələyir. Kumulyativ Axın Diaqramı 								(stacked area chart) aylar üzrə axını təmsil edir; prosesdəki mərhələlər 									mavi çalarlarda, Hired yaşıl, Rejected qırmızı göstərilir. SAY başlığı 								əsas mesajı adlandırır, məsələn «TTH hədəfdən yüksəkdir, çünki Screen 										(Engineering) mərhələsində yığılma var.»
+						</p>
+
+				
+
+						<figure class="figur-for-fotos-center">
+
+							<img   	class="foto-center" 
+								src="/Fotos/Casestudies/ART/Side1.png"
+  								alt="Power BI hesabatının 1-ci səhifəsi: Rekrutinq icmalı"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Hesabat səhifəsi 1: Rekrutinq İcmalı (Kanban KPI-ları). / 							Mənbə: Power BI-da öz təsviri (bax GitHub 2025). </figcaption>
+						</figure>
+
+						
+						<p class="description_dark">İkinci hesabat səhifəsi kök səbəb təhlilinə xidmət edir. Mərhələ üzrə 							Cycle Time ən çox vaxtın harada itirildiyini göstərir. Department × Stage matrisi 								mərhələlər üzrə başlanğıcların bölgüsünü vurğulayır; başlanğıc tarixinə əsaslanan bu say 								davamlıdır və tarix filtrlərinə təmiz reaksiya verir. Əlavə olaraq, Hires_Week və Rejected_Week 							həftələr üzrə çıxış axınını yoxlamaq üçün xətlər kimi göstərilir.
+						</p>
+			
+							
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/ART/Side2.png"
+								alt="Power BI hesabatının 2-ci səhifəsi: Kök səbəb analizi"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Hesabat səhifəsi 2: Kök səbəb təhlili (dövriyyə vaxtı və 								mərhələ təhlili). / Mənbə: Power BI-da öz təsviri (bax GitHub 2025). 									</figcaption>
+						</figure>
+
+						
+
+						<p class="description_dark"> Üçüncü hesabat səhifəsi ssenarilər vasitəsilə qərarları dəstəkləyir. What-If 							parametrləri (WIP_Limit, TTH_Target, istəyə bağlı Recruiter_Add) və əlfəcinlər (Status Quo, 								Plus Recruiter, WIP Limit −20%, JD Text B) görünüşü bir kliklə dəyişir. KPI kartları, 							gauge və kiçik «Over-Limit» kartı dərhal reaksiya verir. İstəyə bağlı olaraq sadə bir qayda 								tövsiyə çıxara bilər, məsələn: Əgər Over-Limit > 0 və «Screen»-də Cycle Time 								yüksəkdirsə, limiti aşağı salın və ya +1 rekruter təyin edin; əgər konversiya aşağıdırsa, 							B variantını sınayın.
+						</p>
+
+						
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/ART/Side3.png"
+								alt="Power BI hesabatının 3-cü səhifəsi: Ssenari görünüşləri"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Hesabat səhifəsi 3: Ssenari görünüşləri (what-if və 									məhdudlaşdırma). / Mənbə: Power BI-da öz təsviri (bax GitHub 2025).. </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark">Çevik Dəyər və Təhlil Növləri</h5>
+
+						<p class="description_dark">Həll təsviri şəffaflığı preskriptiv 								göstərişlərlə birləşdirir. Təsviri olaraq, KPI kartları, CFD, Cycle Time və Throughput 								cari vəziyyət və darboğazlar barədə aydın mənzərə verir. Sadə proqnoz göstərişləri 								Throughput və Conversion tendensiyalarından yaranır. Preskriptiv olaraq, Gap-to-Target, WIP Limit və 								ssenarilər təsir göstərir: onlar proses daxilində birbaşa konkret tədbirlərə gətirib çıxarır. 								IBCS yönümlü dizayn sayəsində şöbələr arası kommunikasiya ardıcıl və 							anlaşılan olaraq qalır.
+						</p>
+		
+
+					</div>
+
+			</section>	
+
+		</article>
+
+						
+
+	

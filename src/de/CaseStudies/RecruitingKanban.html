@@ -1,0 +1,177 @@
+<!--
+title: Recruiting-Kanban-Dashboard - Power BI | Elli
+description: Power-BI-Fallstudie, die den Recruiting-Prozess als Kanban-Flow mit den Kennzahlen WIP, Cycle Time, Durchsatz, Conversion und Time-to-Hire modelliert.
+main: dark
+-->
+		<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+					<a href="SocialBusiness" class="chois-template" >Social-Business-Inhalte</a>
+					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >KI-basierte IELTS-Marktanalyse</a>
+					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
+					<a href="WhiskeyCase" class="chois-template" >Whiskey-Produkt</a>
+					<a href="Turnover" class="chois-template">Mitarbeiterfluktuation</a>
+					<a href="RecruitingKanban" class="chois-template  active-link" >Recruiting-Kanban</a>
+					<a href="SylterFish" class="chois-template" >Sylter Fisch</a>
+
+				</section>
+
+				<section class="choised-content">
+					
+					<div class="content">
+
+						
+						<h1 class="titles_dark">Recruiting-Kanban & Experiment-Dashboard (ATS-Pipeline, Power BI)</h1>
+
+						<p class="description_dark">Das Dashboard stellt den Recruiting-Prozess in Kanban-Logik dar. 								Wichtige Kennzahlen wie Work-in-Process (WIP), Cycle Time, Durchsatz, Conversion 							und Time-to-Hire ändern sich täglich oder wöchentlich. Daher eignet sich dieser Fall gut, um 								agile Steuerung sichtbar zu machen. Das Report-Layout folgt den Ideen von IBCS/SUCCESS: eine klare 								Aussage im Titel, einheitliche Farben und ein reduziertes Design, damit HR, IT und Hiring 							Manager eine gemeinsame Datensprache nutzen
+						</p>
+
+						<h5 class="subtitle_dark">Datenbasis und ETL</h5>
+
+						<p class="description_dark"> Die Lösung nutzt drei synthetische CSV-Dateien. ats_pipeline_events 								enthält das Event-Log pro Kandidatin bzw. Kandidat und Phase (Applied, Screen, Interview, Offer, 								Hired/Rejected) mit stage_start_date und stage_end_date sowie kontextuellen Feldern 								wie Department, Role, Seniority, Location, Source, Recruiter und Variation (A/B). 								ats_candidates liefert die Stammdaten zur Kandidatin bzw. zum Kandidaten (z. B. applied_date, recruiter, 								variation). ats_requisitions beschreibt die Vakanz (req_id, department, role, location, 							seniority). In Power BI werden die Dateien importiert, Datentypen gesetzt (insbesondere die Datums-							Felder), leere Strings als Null behandelt und Identifikatoren vereinheitlicht. Dieses Event-							Log ist die passende Grundlage für Kanban, da Start- und Endzeitstempel pro Phase 							später direkt Berechnungen für CFD, Cycle Time, Aging und Durchsatz ermöglichen.
+						</p>
+
+					
+						<h5 class="subtitle_dark">Datenmodell (Star Schema)</h5>
+
+						<p class="description_dark">Das Modell folgt einem Star Schema. Im Zentrum liegt die Faktentabelle ats_pipeline_events. 							Die Dimensionen ats_candidates, ats_requisitions, Dim_Date und 								Dim_Stage bilden die Analyseachsen. Zwischen Dim_Date[Date] und 										events[stage_start_date] besteht eine aktive 1:n-Beziehung für „Flow-in“. Zusätzlich 							ist eine inaktive Beziehung von Dim_Date[Date] zu events[stage_end_date] gespeichert. Diese  							inaktive Verbindung wird in Measures gezielt mit USERELATIONSHIP() aktiviert, um 								„Flow-out“ (z. B. Hires pro Woche) korrekt zu steuern. Attribute, die in der Faktentabelle 								doppelt vorkommen (z. B. Department), werden im Report ausgeblendet; für Analysen werden die 								Spalten aus den Dimensionen verwendet. Das Modell ist schlank und lässt sich in 								Sprints leicht erweitern.
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/ART/DataModel.png"
+								alt="Eigene Darstellung in Power BI: Sternschema"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Sternschema des Recruiting-Kanban in 									Power BI (eigene Darstellung, vgl. GitHub 2025). </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark">Dimensionen und Sortierung</h5>
+
+						<p class="description_dark">Dim_Date wird aus dem Minimum des Startdatums und dem 								Maximum des Enddatums generiert und um Year, MonthNr, MonthText und WeekNr erweitert. 								MonthText wird nach MonthNr sortiert und die Tabelle als Datumstabelle markiert. Dim_Stage 								definiert die Reihenfolge der Phasen über stage_order (Applied … Rejected), damit Diagramme konsistent 							sortieren. Diese beiden Tabellen sichern eine saubere Zeit- und Prozesslogik im gesamten 								Report.
+						</p>
+
+						<h5 class="subtitle_dark">Kennzahlen und Analyselogik (DAX)</h5>
+
+						<p class="description_dark">Die Kennzahlen verbinden deskriptive Transparenz mit einfachen 								präskriptiven Signalen. Drei zentrale Measures werden beispielhaft vorgestellt: Time-to-Hire 								(Durchschnitt in Tagen) und Gap-to-Target.  Zunächst wird die durchschnittliche Dauer zwischen „Applied“ und 							„Hired“ berechnet. Anschließend wird sie mit einem über einen What-If-Parameter 							gesetzten Zielwert verglichen.
+						</p>
+
+						<p class="code-text"> TTH := <br>
+										VAR AppliedDate =<br>
+										CALCULATE(<br>
+										MIN(ats_pipeline_events[stage_start_date]),<br>
+										ALLEXCEPT(ats_pipeline_events, 															ats_pipeline_events[candidate_id]),<br>
+
+										ats_pipeline_events[stage] = "Applied")<br>
+										VAR HiredDate :=<br>
+										CALCULATE(<br>
+										MAX(ats_pipeline_events[stage_end_date]),<br>
+										ALLEXCEPT(ats_pipeline_events, 															ats_pipeline_events[candidate_id]),<br>
+
+										ats_pipeline_events[stage] = "Hired")<br>
+										RETURN<br>
+										AVERAGEX(<br>
+										VALUES(ats_pipeline_events[candidate_id]),<br>
+										DATEDIFF(AppliedDate, HiredDate, DAY)<br>
+										)<br>
+						</p>
+
+						<p class="description_dark">Der Zielwert wird als What-If-Parameter TTH_Target angelegt; die 								Abweichung ergibt sich als Gap_TTH = [TTH] − [TTH_Target Value]. Ein positiver Gap zeigt eine SLA-								Abweichung an und liefert einen klaren Impuls für Maßnahmen.
+						</p>
+
+			
+						<p class="description_dark">WIP-Limit und Over-Limit.  Kanban steuert die Anzahl der 								parallelen Vorgänge aktiv. WIP zählt Kandidatinnen und Kandidaten in den aktiven Phasen. Mit einem zweiten What-If-								Parameter WIP_Limit wird das Limit gesetzt; Over-Limit signalisiert sofort Engpässe.
+						</p>
+
+						<p class="code-text">WIP :=<br>
+										CALCULATE(<br>
+   										DISTINCTCOUNT(ats_pipeline_events[candidate_id]),<br>
+    								ats_pipeline_events[stage] IN {"Applied","Screen","Interview","Offer"})<br>
+										WIP_Over_Limit :=<br>
+										VAR Over = [WIP] - [WIP_Limit Wert]<br>
+										RETURN IF(Over > 0, Over, 0)<br>
+							Ist Over-Limit > 0, liegt eine Überlastung vor. In der Praxis führt das zu einer Maßnahme, zum Beispiel 							das Limit zu senken oder die Kapazität zu erhöhen.
+						</p>
+
+						<p class="description_dark"> Durchsatz pro Woche (Flow-out).  Für Hires und Rejections zählt der 								Report die Vorgänge nach Enddatum. Dazu wird die inaktive Datumsbeziehung pro Measure 								gezielt aktiviert.
+						</p>
+
+						<p class="code-text"> Hires_Woche :=<br>
+										CALCULATE(<br>
+										DISTINCTCOUNT(ats_pipeline_events[candidate_id]),<br>												ats_pipeline_events[stage] = "Hired",<br>													USERELATIONSHIP(Dim_Date[Date], 														ats_pipeline_events[stage_end_date]))<br><br>
+										Rejected_Woche :=<br>
+										CALCULATE(<br>
+										DISTINCTCOUNT(ats_pipeline_events[candidate_id]),<br>												ats_pipeline_events[stage] = "Rejected",<br>												USERELATIONSHIP(Dim_Date[Date], ats_pipeline_events[stage_end_date]))<br>
+						</p>
+
+						<p class="description_dark"> Die Zeitreihe macht den Abfluss sichtbar und zeigt, ob der 								Prozess stetig liefert oder schwankt. Zusammen mit der Screen-Interview-Conversion 								und der Cycle Time pro Phase ergeben sich klare Hinweise auf Engpässe.
+						</p>
+
+					
+						<h5 class="subtitle_dark">Report-Design und Visualisierung</h5>
+
+						<p class="description_dark"> Die erste Reportseite bietet eine kompakte Übersicht: fünf KPI-Karten 									(Candidates, Hires, WIP, TTH, Gap_TTH) zeigen Status und Zielerreichung. Ein 									Gauge vergleicht WIP mit dem Limit und markiert Überlastung. Das Cumulative Flow Diagram 								(gestapeltes Flächenchart) stellt den Flow über die Monate dar; Phasen im Prozess werden 									in Blautönen, Hired in Grün, Rejected in Rot gezeigt. Ein SAY-Titel benennt die 								Kernaussage, zum Beispiel „TTH über Ziel aufgrund von Rückstau in Screen 										(Engineering).“
+						</p>
+
+				
+
+						<figure class="figur-for-fotos-center">
+
+							<img   	class="foto-center" 
+								src="/Fotos/Casestudies/ART/Side1.png"
+  								alt="Eigene Darstellung in Power BI: Recruiting-Übersicht"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Reportseite 1: Recruiting Overview (Kanban-KPIs). / 							Quelle: Eigene Darstellung in Power BI (vgl. GitHub 2025). </figcaption>
+						</figure>
+
+						
+						<p class="description_dark">Die zweite Reportseite dient der Ursachenanalyse. Die Cycle Time pro 							Phase zeigt, wo die meiste Zeit verloren geht. Eine Matrix mit Department × Stage hebt die 								Verteilung der Starts pro Phase hervor; diese Zählung auf Basis des Startdatums ist robust und 								reagiert sauber auf Datumsfilter. Zusätzlich werden Hires_Week und Rejected_Week 							als Linien dargestellt, um den Abfluss über die Wochen zu prüfen.
+						</p>
+			
+							
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/ART/Side2.png"
+								alt="Eigene Darstellung in Power BI: Ursachenanalyse"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Reportseite 2: Ursachenanalyse (Cycle Time & 								Phasenanalyse). / Quelle: Eigene Darstellung in Power BI (vgl. GitHub 2025). 									</figcaption>
+						</figure>
+
+						
+
+						<p class="description_dark"> Die dritte Reportseite unterstützt Entscheidungen durch Szenarien. What-If-							Parameter (WIP_Limit, TTH_Target, optional Recruiter_Add) und Bookmarks (Status Quo, 								Plus Recruiter, WIP Limit −20%, JD Text B) verändern die Ansicht mit einem Klick. Die KPI-Karten, 							das Gauge und eine kleine „Over-Limit“-Karte reagieren sofort. Optional kann eine einfache Regel 							eine Empfehlung ausgeben, zum Beispiel: Wenn Over-Limit > 0 und die Cycle Time in „Screen“ hoch ist, 							dann das Limit senken oder +1 Recruiter einsetzen; wenn die Conversion niedrig ist, Variante 							B testen.
+						</p>
+
+						
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/ART/Side3.png"
+								alt="Eigene Darstellung in Power BI: Szenarioansichten"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Reportseite 3: Szenarioansichten (What-if & 									Limitierung). / Quelle: Eigene Darstellung in Power BI (vgl. GitHub 2025).. </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark">Agiler Nutzen und Analysearten</h5>
+
+						<p class="description_dark">Die Lösung verbindet deskriptive Transparenz mit präskriptiven 								Hinweisen. Deskriptiv liefern KPI-Karten, CFD, Cycle Time und Durchsatz ein klares 								Bild des aktuellen Zustands und der Engpässe. Einfache prädiktive Hinweise ergeben sich aus 								Trends bei Durchsatz und Conversion. Präskriptiv wirken Gap-to-Target, WIP-Limit und die 								Szenarien: Sie führen direkt zu konkreten Maßnahmen im Prozess. 								Durch das IBCS-orientierte Design bleibt die Kommunikation über Abteilungen hinweg konsistent und 							verständlich.
+						</p>
+		
+
+					</div>
+
+			</section>	
+
+		</article>
+
+						
+
+	

@@ -1,0 +1,110 @@
+<!--
+title: Amazon Product Analyser - Terminal App | Elli
+description: A desktop terminal application that analyses Amazon product data: data collection, scoring logic and reporting.
+main: dark
+-->
+			<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+
+					<h2>DEV Programs</h2>
+
+					<section class="titels_of_content">
+	    					<a href="YoutubeCommentAnalyse" class="chois-template" > Youtube Comment Analyse </a>
+	    					<a href="AmazoneProductAnalyse" class="chois-template active-link" > Amazone Product Analyse </a>
+	    					<a href="ProgressingApp" class="chois-template" > Progressing-App </a>
+					</section>
+					
+					<h2>Social/Educational Programs</h2>
+					<section class="titels_of_content">
+						<a href="ContentManagement" class="chois-template" > Content Management</a>
+						<a href="hackathon" class="chois-template" > LoopLab Hackathon</a>
+						<a href="EscVol" class="chois-template" > ESC Volunteering</a>
+						<a href="HighProfiling" class="chois-template" >Career Strategy & High Profiling®</a>
+						<a href="Communication" class="chois-template" >Communication Power</a>
+						<a href="Lead" class="chois-template" >Leadership Program</a>
+						<a href="Save" class="chois-template" >Savings Game</a>
+					</section>
+
+					<h2 >Commercial Projects</h2>
+					<section class="titels_of_content">
+						<a href="BeSavad" class="chois-template" >Be!Savad</a>
+						<a href="AcOldun" class="chois-template" >Ac Oldun?</a>
+	
+					</section>
+
+				</section>
+				<section class="choised-content">
+
+					<div class="content">
+						<h1 class="titles_dark"> Amazon Product Analyser / Terminal-APP </h1>
+
+						<h5 class="subtitle_dark">Analysis of an Amazon product and its competitors using real customer 							reviews, YouTube feedback, and Gemini AI ending with a visual dashboard.</h5>
+
+						<p class="description_dark">GitHub Repo: <a 														href="https://github.com/Elli55/amazon_product_analys" target="_blank">Elli55/amazon_product_analys</a> 
+						</p>
+
+						<p class="description_dark">You paste any Amazon product link into the terminal. The algorithm 								immediately extracts the ASIN from the URL and fetches the full product data  price, 								rating, total reviews, monthly sales count, product description, and customer comments  							via the SerpAPI Amazon engine. At the same time, it identifies all related products 								listed on the page and begins evaluating them as potential alternatives.
+						</p>
+
+						<p  class="description_dark">The algorithm filters the related products by price, only those 								priced within 25% above the main product are considered worth comparing. For each one 								that passes, it fetches the full product data and collects customer comments across all 							star ratings. It then goes one level deeper, finding the related products of those 								alternatives as well, and repeats the same filtering and data collection. In total, more 							than 20 products are evaluated before any AI analysis begins. All of this data, including 							comments, prices, ratings, and product descriptions, is assembled into a single 								structured prompt and sent to Gemini AI. The AI writes a comparative buying analysis, 								identifies hidden risks, and most importantly picks the single best product from the 								entire comparison. That choice may or may not be the product you originally entered.
+						</p>
+
+						<p class="description_dark"> Once the best product is selected, the algorithm searches YouTube 								for review videos of that specific product. It collects comments from the top results, 								filters out very short or meaningless ones, and sends the cleaned comment pool to a 								second Gemini AI pass. This second analysis acts as a reality check, it validates or 								contradicts the conclusions drawn from Amazon reviews, based on what real users say in 								video comment sections. After both AI passes are complete, a dashboard HTML file is 								generated and automatically opened in your browser. The dashboard shows key metrics, 								price and rating comparison charts, a star distribution chart, and both AI reports in 								full.
+
+						</p>
+							
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_1.png"
+								alt="Amazone Product Analyse"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">1. Entering the Amazon product link</figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_2.png"
+								alt="Amazone Product Analyse"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">2. Example of Amazone review analyse</figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_3.png"
+								alt="Amazone Product Analyse"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">3. Example of Youtube stakeholder 											analyse</figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_4.png"
+								alt="Amazone Product Analyse"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">4. Price and Review graphik </figcaption>
+						</figure>
+						
+
+					</div>
+						
+
+											
+				
+				</section>
+			</article>
+
+		

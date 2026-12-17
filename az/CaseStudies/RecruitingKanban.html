@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="Rekrutinq prosesini Kanban axını kimi modelləşdirən Power BI nümunə analizi: WIP, dövriyyə vaxtı (cycle time), ötürmə qabiliyyəti (throughput), konversiya və işə qəbul müddəti göstəriciləri.">
+	<title>Rekrutinq Kanban Paneli - Power BI | Elli</title>
+	<link rel="icon" href="../../elli.ico" type="image/x-icon">
+	<link rel="stylesheet" href="../../style.css" type="text/css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<article id="head" class="container_head">
+			<section class="description-text">
+				<h1>Alrahman Elli Verdiyev</h1>
+			</section>
+			<nav class="right">
+				<ul class="line_ul">
+					<li><a href="../index">Ana səhifə</a></li>
+					<li><a href="../about">Haqqımda</a></li>
+					<li><a href="../CaseStudies/AiBasedIelsCoursMarktAnalys">Nümunə Analizlər</a></li>
+					<li><a href="../Projects/EscVol">Layihələr/Proqramlar</a></li>
+				</ul>
+				<div class="lang-switch" aria-label="Dil">
+					<a href="/CaseStudies/RecruitingKanban" hreflang="en" lang="en" title="English" data-lang="en">EN</a>
+					<a href="/az/CaseStudies/RecruitingKanban" hreflang="az" lang="az" title="Azərbaycanca" data-lang="az" class="active-lang" aria-current="page">AZ</a>
+					<a href="/de/CaseStudies/RecruitingKanban" hreflang="de" lang="de" title="Deutsch" data-lang="de">DE</a>
+				</div>
+			</nav>
+		</article>
+	</header>
+
+	<main class="dark">
+		<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+					<a href="SocialBusiness" class="chois-template" >Sosial biznes kontenti</a>
+					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >AI əsaslı IELTS bazar analizi</a>
+					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
+					<a href="WhiskeyCase" class="chois-template" >Viski məhsulu</a>
+					<a href="Turnover" class="chois-template">Kadr dövriyyəsi</a>
+					<a href="RecruitingKanban" class="chois-template  active-link" >Rekrutinq-Kanban</a>
+					<a href="SylterFish" class="chois-template" >Sylter Fish</a>
+
+				</section>
+
+				<section class="choised-content">
+					
+					<div class="content">
+
+						
+						<h1 class="titles_dark">Rekrutinq-Kanban və Eksperiment Paneli (ATS iş xətti, Power BI)</h1>
+
+						<p class="description_dark">Panel rekrutinq prosesini Kanban məntiqi ilə təqdim edir. 								Work-in-Process (WIP), Dövriyyə vaxtı (Cycle Time), Ötürmə qabiliyyəti (Throughput), Konversiya 							və İşə qəbul müddəti kimi vacib əsas göstəricilər gündəlik və ya həftəlik dəyişir. Buna görə bu hal 								çevik idarəetməni görünən etmək üçün yaxşı uyğundur. Hesabat düzəni IBCS/SUCCESS ideyalarına əsaslanır: başlıqda aydın 								bəyanat, vahid rənglər və sadələşdirilmiş dizayn, beləliklə HR, IT və işə qəbul 							menecerləri ümumi məlumat dilindən istifadə edirlər
+						</p>
+
+						<h5 class="subtitle_dark">Məlumat Bazası və ETL</h5>
+
+						<p class="description_dark"> Həll üç sintetik CSV faylından istifadə edir. ats_pipeline_events 								namizəd və mərhələ üzrə hadisə jurnalını saxlayır (Applied, Screen, Interview, Offer, 								Hired/Rejected), stage_start_date və stage_end_date, həmçinin Department, Role, Seniority, Location, Source, Recruiter və Variation (A/B) kimi kontekstual sahələrlə. 								ats_candidates namizəd haqqında əsas məlumatları təqdim edir (məs., applied_date, recruiter, 								variation). ats_requisitions vakansiyanı təsvir edir (req_id, department, role, location, 							seniority). Power BI-da fayllar idxal olunur, məlumat növləri təyin edilir (xüsusən tarix 							sahələri), boş sətirlər null kimi qəbul edilir və identifikatorlar standartlaşdırılır. Bu hadisə 							jurnalı Kanban üçün uyğun əsasdır, çünki hər mərhələ üzrə başlanğıc və son vaxt möhürləri 							sonradan CFD, Cycle Time, Aging və Throughput hesablamalarını birbaşa mümkün edir.
+						</p>
+
+					
+						<h5 class="subtitle_dark">Məlumat Modeli (Ulduz Sxemi)</h5>
+
+						<p class="description_dark">Model ulduz sxeminə əsaslanır. Fakt cədvəli ats_pipeline_events 							mərkəzdə yerləşir. ats_candidates, ats_requisitions, Dim_Date və 								Dim_Stage ölçüləri təhlil oxlarını təmin edir. Dim_Date[Date] ilə 										events[stage_start_date] arasında «Flow-in» üçün aktiv 1:n əlaqəsi var. Əlavə olaraq, 							Dim_Date[Date] ilə events[stage_end_date] arasında qeyri-aktiv əlaqə saxlanılır. Bu  							qeyri-aktiv əlaqə ölçülərdə USERELATIONSHIP() istifadə edilərək qəsdən aktivləşdirilir 								ki, «Flow-out» (məs., həftədə işə qəbullar) düzgün idarə olunsun. Fakt cədvəlində iki dəfə görünən 								atributlar (məs., department) hesabatda gizlədilir; təhlillər üçün 								ölçülərin sütunlarından istifadə olunur. Model yüngüldür və sprintlərdə asanlıqla genişləndirilə bilər.
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/ART/DataModel.png"
+								alt="Power BI-da ulduzvari məlumat modeli"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Rekrutinq Kanban-ın Power BI-da ulduz diaqramı (öz təsviri, bax GitHub 2025). </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark">Ölçülər və Sıralama</h5>
+
+						<p class="description_dark">Dim_Date başlanğıc tarixinin minimumu və 								son tarixin maksimumundan yaradılır və Year, MonthNr, MonthText və WeekNr ilə genişləndirilir. 								MonthText MonthNr üzrə sıralanır və cədvəl tarix cədvəli kimi işarələnir. Dim_Stage 								mərhələlərin sırasını stage_order vasitəsilə müəyyən edir (Applied … Rejected) ki, diaqramlar 							ardıcıl sıralansın. Bu iki cədvəl bütün hesabat boyunca təmiz zaman və proses məntiqini təmin edir.
+						</p>
+
+						<h5 class="subtitle_dark">Əsas Göstəricilər və Analitik Məntiq (DAX)</h5>
+
+						<p class="description_dark">Əsas göstəricilər təsviri şəffaflığı sadə 								preskriptiv siqnallarla birləşdirir. Nümunə olaraq üç mərkəzi ölçü təqdim olunur. Time-to-Hire 								(günlərlə orta) və Gap-to-Target.  Əvvəlcə «Applied» ilə 							«Hired» arasındakı orta müddət hesablanır. Sonra o, What-If 							parametri vasitəsilə təyin edilmiş hədəf dəyəri ilə müqayisə edilir.
+						</p>
+
+						<p class="code-text"> TTH := <br>
+										VAR AppliedDate =<br>
+										CALCULATE(<br>
+										MIN(ats_pipeline_events[stage_start_date]),<br>
+										ALLEXCEPT(ats_pipeline_events, 															ats_pipeline_events[candidate_id]),<br>
+
+										ats_pipeline_events[stage] = "Applied")<br>
+										VAR HiredDate :=<br>
+										CALCULATE(<br>
+										MAX(ats_pipeline_events[stage_end_date]),<br>
+										ALLEXCEPT(ats_pipeline_events, 															ats_pipeline_events[candidate_id]),<br>
+
+										ats_pipeline_events[stage] = "Hired")<br>
+										RETURN<br>
+										AVERAGEX(<br>
+										VALUES(ats_pipeline_events[candidate_id]),<br>
+										DATEDIFF(AppliedDate, HiredDate, DAY)<br>
+										)<br>
+						</p>
+
+						<p class="description_dark">Hədəf dəyəri What-If parametri TTH_Target kimi yaradılır; 								fərq Gap_TTH = [TTH] − [TTH_Target Value] kimi hesablanır. Müsbət fərq SLA 								sapmasını göstərir və hərəkət üçün aydın impuls verir.
+						</p>
+
+			
+						<p class="description_dark">WIP Limiti və Limit Aşımı.  Kanban paralel halların sayını 								aktiv şəkildə idarə edir. WIP aktiv mərhələlərdəki namizədləri sayır. İkinci What-If 								parametri WIP_Limit vasitəsilə limit təyin edilir; Over-Limit darboğazları dərhal siqnalizasiya edir.
+						</p>
+
+						<p class="code-text">WIP :=<br>
+										CALCULATE(<br>
+   										DISTINCTCOUNT(ats_pipeline_events[candidate_id]),<br>
+    								ats_pipeline_events[stage] IN {"Applied","Screen","Interview","Offer"})<br>
+										WIP_Over_Limit :=<br>
+										VAR Over = [WIP] - [WIP_Limit Wert]<br>
+										RETURN IF(Over > 0, Over, 0)<br>
+							Əgər Over-Limit > 0 olarsa, həddindən artıq yüklənmə mövcuddur. Təcrübədə bu, məsələn, 							limiti aşağı salmaq və ya tutumu artırmaq kimi bir tədbirə gətirib çıxarır.
+						</p>
+
+						<p class="description_dark"> Həftəlik Ötürmə Qabiliyyəti (Flow-out).  İşə qəbullar və imtinalar üçün 								hesabat halları son tarix üzrə sayır. Bunun üçün qeyri-aktiv tarix əlaqəsi 								hər ölçü üçün qəsdən aktivləşdirilir.
+						</p>
+
+						<p class="code-text"> Hires_Woche :=<br>
+										CALCULATE(<br>
+										DISTINCTCOUNT(ats_pipeline_events[candidate_id]),<br>												ats_pipeline_events[stage] = "Hired",<br>													USERELATIONSHIP(Dim_Date[Date], 														ats_pipeline_events[stage_end_date]))<br><br>
+										Rejected_Woche :=<br>
+										CALCULATE(<br>
+										DISTINCTCOUNT(ats_pipeline_events[candidate_id]),<br>												ats_pipeline_events[stage] = "Rejected",<br>												USERELATIONSHIP(Dim_Date[Date], ats_pipeline_events[stage_end_date]))<br>
+						</p>
+
+						<p class="description_dark"> Zaman seriyası çıxış axınını görünən edir və 								prosesin sabit və ya dalğalı işlədiyini göstərir. Screen-Interview konversiyası 								və mərhələ üzrə Cycle Time ilə birlikdə darboğazlar barədə aydın göstərişlər yaranır.
+						</p>
+
+					
+						<h5 class="subtitle_dark">Hesabat Dizaynı və Vizualizasiya</h5>
+
+						<p class="description_dark"> Birinci hesabat səhifəsi yığcam icmal təqdim edir: beş KPI kartı 									(Candidates, Hires, WIP, TTH, Gap_TTH) status və hədəfə nail olmanı göstərir. A 									gauge WIP-i limitlə müqayisə edir və həddindən artıq yüklənməni işarələyir. Kumulyativ Axın Diaqramı 								(stacked area chart) aylar üzrə axını təmsil edir; prosesdəki mərhələlər 									mavi çalarlarda, Hired yaşıl, Rejected qırmızı göstərilir. SAY başlığı 								əsas mesajı adlandırır, məsələn «TTH hədəfdən yüksəkdir, çünki Screen 										(Engineering) mərhələsində yığılma var.»
+						</p>
+
+				
+
+						<figure class="figur-for-fotos-center">
+
+							<img   	class="foto-center" 
+								src="/Fotos/Casestudies/ART/Side1.png"
+  								alt="Power BI hesabatının 1-ci səhifəsi: Rekrutinq icmalı"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Hesabat səhifəsi 1: Rekrutinq İcmalı (Kanban KPI-ları). / 							Mənbə: Power BI-da öz təsviri (bax GitHub 2025). </figcaption>
+						</figure>
+
+						
+						<p class="description_dark">İkinci hesabat səhifəsi kök səbəb təhlilinə xidmət edir. Mərhələ üzrə 							Cycle Time ən çox vaxtın harada itirildiyini göstərir. Department × Stage matrisi 								mərhələlər üzrə başlanğıcların bölgüsünü vurğulayır; başlanğıc tarixinə əsaslanan bu say 								davamlıdır və tarix filtrlərinə təmiz reaksiya verir. Əlavə olaraq, Hires_Week və Rejected_Week 							həftələr üzrə çıxış axınını yoxlamaq üçün xətlər kimi göstərilir.
+						</p>
+			
+							
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/ART/Side2.png"
+								alt="Power BI hesabatının 2-ci səhifəsi: Kök səbəb analizi"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Hesabat səhifəsi 2: Kök səbəb təhlili (dövriyyə vaxtı və 								mərhələ təhlili). / Mənbə: Power BI-da öz təsviri (bax GitHub 2025). 									</figcaption>
+						</figure>
+
+						
+
+						<p class="description_dark"> Üçüncü hesabat səhifəsi ssenarilər vasitəsilə qərarları dəstəkləyir. What-If 							parametrləri (WIP_Limit, TTH_Target, istəyə bağlı Recruiter_Add) və əlfəcinlər (Status Quo, 								Plus Recruiter, WIP Limit −20%, JD Text B) görünüşü bir kliklə dəyişir. KPI kartları, 							gauge və kiçik «Over-Limit» kartı dərhal reaksiya verir. İstəyə bağlı olaraq sadə bir qayda 								tövsiyə çıxara bilər, məsələn: Əgər Over-Limit > 0 və «Screen»-də Cycle Time 								yüksəkdirsə, limiti aşağı salın və ya +1 rekruter təyin edin; əgər konversiya aşağıdırsa, 							B variantını sınayın.
+						</p>
+
+						
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/ART/Side3.png"
+								alt="Power BI hesabatının 3-cü səhifəsi: Ssenari görünüşləri"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Hesabat səhifəsi 3: Ssenari görünüşləri (what-if və 									məhdudlaşdırma). / Mənbə: Power BI-da öz təsviri (bax GitHub 2025).. </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark">Çevik Dəyər və Təhlil Növləri</h5>
+
+						<p class="description_dark">Həll təsviri şəffaflığı preskriptiv 								göstərişlərlə birləşdirir. Təsviri olaraq, KPI kartları, CFD, Cycle Time və Throughput 								cari vəziyyət və darboğazlar barədə aydın mənzərə verir. Sadə proqnoz göstərişləri 								Throughput və Conversion tendensiyalarından yaranır. Preskriptiv olaraq, Gap-to-Target, WIP Limit və 								ssenarilər təsir göstərir: onlar proses daxilində birbaşa konkret tədbirlərə gətirib çıxarır. 								IBCS yönümlü dizayn sayəsində şöbələr arası kommunikasiya ardıcıl və 							anlaşılan olaraq qalır.
+						</p>
+		
+
+					</div>
+
+			</section>	
+
+		</article>
+
+	</main>
+
+	<article id="contact" class="container_dark">
+		<section>
+			<h1>Sualınız var?</h1>
+		</section>
+
+		<section class="center">
+			<ul class="contact_ul">
+				<li>
+					<a href="mailto:mr.elrehman@gmail.com" class="icon-link" aria-label="Email">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M2 4h20v16H2V4zm2 2v.511l8 5.334 8-5.334V6H4zm16 12V8.489l-8 5.334-8-5.334V18h16z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.linkedin.com/in/alrahman-elli-verdiyev/" target="_blank" class="icon-link" aria-label="LinkedIn">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M20.45 20.45h-3.554v-5.568c0-1.328-.027-3.037-1.851-3.037-1.853 0-2.136 1.446-2.136 2.939v5.666H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.851 3.369-1.851 3.602 0 4.267 2.37 4.267 5.455v6.285zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.999 20.45H3.674V9h3.325v11.45z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://github.com/Elli55" target="_blank" class="icon-link" aria-label="GitHub">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.205 11.385c.6.111.82-.261.82-.579 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.609-4.042-1.609-.546-1.386-1.333-1.754-1.333-1.754-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.418-1.305.761-1.605-2.665-.303-5.466-1.333-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.49 11.49 0 016.006 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.805 5.625-5.475 5.921.43.37.814 1.102.814 2.222 0 1.606-.014 2.901-.014 3.296 0 .321.216.694.825.576A12.003 12.003 0 0024 12c0-6.63-5.37-12-12-12z"/>
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</section>
+
+		<section>
+			<h1>Alrahman Elli Verdiyev</h1>
+		</section>
+	</article>
+
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-HW5HM89F5T"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-HW5HM89F5T');
+	</script>
+
+	<!-- Dil seçimi: son seçilmiş dil yadda saxlanılır və yalnız əsas EN səhifəsi açılanda həmin dilə yönləndirir -->
+	<script>
+		(function () {
+			try {
+				var links = document.querySelectorAll('.lang-switch a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function () {
+						localStorage.setItem('elli_lang', this.getAttribute('data-lang'));
+					});
+				}
+				var saved = localStorage.getItem('elli_lang');
+				var isEnglishIndex = 'az' === 'en' && 'CaseStudies/RecruitingKanban.html' === 'index.html';
+				var isRootPath = location.pathname === '/' || location.pathname === '/index' || location.pathname === '/index.html';
+				if (isEnglishIndex && isRootPath && (saved === 'az' || saved === 'de')) {
+					window.location.replace(saved === 'az' ? '/az/' : '/de/');
+				}
+			} catch (e) {}
+		})();
+	</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!--
+title: Employee Turnover Dashboard - Power BI | Elli
+description: Power BI employee turnover dashboard: data model, HR metrics and agile feedback loops that make the drivers of turnover visible.
+main: dark
+-->
+		<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+					<a href="SocialBusiness" class="chois-template" >Social Business Content</a>
+					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >Aİ based İELS Markt Analys</a>
+					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
+					<a href="WhiskeyCase" class="chois-template" >Whiskey Product</a>
+					<a href="Turnover" class="chois-template active-link">Turnover</a>
+					<a href="RecruitingKanban" class="chois-template" >Recruiting-Kanban</a>
+					<a href="SylterFish" class="chois-template" >Sylter Fish</a>
+
+				</section>
+
+				<section class="choised-content">
+					
+					<div class="content">
+						<h1 class="titles_dark"> Method and Implementation Turnover Dashboard (Power BI)</h1>
+
+						<p class="description_dark">The practical implementation of the first dashboard (Overview) aimed 							to make employee turnover visible while simultaneously integrating agile elements. The 								intention was to demonstrate how a functional HR dashboard can be developed with 								manageable effort. The process consisted of three parts: data preparation (ETL) in 								Python, the construction of a clear data model in Power BI, and the visualization of the 							most important key figures. In addition, I incorporated agile functions: a What-If 								parameter (“Target Attrition %”), the metric Gap-toTarget, a simple Risk Score, and a 								status card with warning indicators. As a result, the dashboard was iteratively extended 							and corresponds to the first sprint.						
+						</p>
+
+						<h5 class="subtitle_dark">Data Preparation in Kaggle</h5>
+
+						<p class="description_dark">As a data source,  I used an open HR dataset from Kaggle. This 								contained employee information such as age, income, department, or attrition status. In a 							Kaggle notebook, I performed basic data cleansing steps using Python (Pandas and NumPy).
+						</p>
+
+						<a href="https://www.kaggle.com/code/lrhmanelliverdiyev/turnover-seminararbeit-u-akademei" 								target="_blank">https://www.kaggle.com/code/lrhmanelliverdiyev/turnover-seminararbeit-u-							akademei
+						</a>
+
+						<div class="ul-with-title">
+							<p class="ul-li-title">This included:</p>
+
+							<ul>
+								<li>Standardizing column names for easier further processing</li>
+
+								<li>Converting relevant variables into categories</li>
+
+								<li>Creating age, tenure, and income bands</li>
+
+								<li>As well as creating flags, for example for attrition (0/1) and overtime (0/1)								</li>
+							</ul>
+						</div>
+
+						<p class="description_dark">The result was a cleaned file hr_clean.csv, which served as the basis 							for Power BI. It is important to note that Kaggle was used exclusively for data 								cleansing, the visualization was carried out later in Power BI.
+						</p>
+		
+						
+						<h5 class="subtitle_dark">ETL Process (Practical Procedure)</h5>
+
+						<p class="description_dark"> For my work, I prepared the HR data using a simple ETL process in 								Power BI. First, I imported the raw data from an Excel or CSV file into Power BI. Then I 							renamed the column names so that they were clear and consistent, for example “EmpID,” 								“Attrition,” or “OvertimeHours.” After that, I adjusted the data types, meaning whether 							they were numbers, text, or date values. In the next step, I cleaned the data. This means 							that I removed or corrected missing or incorrect values. Afterwards, I created new 								variables, for example a flag “Attrition = 1,” to clearly see which employees had left 								the company. In addition, I grouped certain attributes, for example salary classes or age 							groups. This makes the data easier to compare.
+						</p>
+
+						<p class="description_dark">The data model was also very important. For this purpose, I built a 							star schema that shows the connection between fact and dimension tables. Finally, I 								loaded the data into the model and was then able to create the visualizations and 								analyses in the dashboards.
+						</p>
+
+						
+							
+						<h5 class="subtitle_dark">Data Model in Power BI</h5>
+						
+
+						<p class="description_dark">After importing the cleaned CSV file into Power BI, I built a star 								schema. The central fact table (Fact_HR) contains all employee data. In addition, I 								created dimension tables, for example Dim_Department, Dim_JobRole, Dim_AgeBand, 								Dim_TenureBand, and Dim_IncomeBand.
+						</p>
+
+						<p class="description_dark">The relationships were created as (1: n). For the age and tenure 								bands, I inserted helper columns for sorting, whereby the order had to be adjusted 								manually in some visualizations. This approach makes the model clear and at the same time 							flexible. There is also a small table _Measures. It is deliberately created without 								relationships and serves only as a container for all DAX measures. The placeholder column 							is hidden; only the measures are visible in the report. This keeps the model clear and 								still flexible.
+						</p>
+			
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/DataModel.png"
+								alt="Star Schema Data Model"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Star schema of the HR data model. </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark"> Key Figures (DAX)</h5>
+
+						<div class="ul-with-title">
+							<p class="ul-li-title"> For the analysis, I calculated central key figures using DAX. 									These include:</p>
+
+							<ul>
+								<li>Headcount = Total number of employees</li>
+
+								<li>Attrition Count = Number of employees who have left</li>
+
+								<li>Attrition Rate = Ratio of employees who have left to total employees</li>
+
+								<li>Overtime Rate = Proportion of employees with overtime</li>
+
+								<li>Avg Income = Average monthly income.</li>
+							</ul>
+						</div>
+
+						<p class="description_dark">These key figures enable both an overall overview and detailed 								analyses by departments, roles, or employee groups.
+						</p>
+
+						<h5 class="subtitle_dark">Report Pages in Power BI</h5>
+
+						<p class="description_dark"> Das Dashboard besteht aus drei Seiten.</p>
+				
+						<p class="description_dark">Overview: In addition to the central key figures (Headcount, 								Attrition Rate,	Overtime Rate, Avg Income), agile extensions were integrated. These 								include a What-If parameter for the attrition target, the key figure Gap-to-Target, a 								simple Risk Score, and a status card. In this way, turnover is not only described but 								also compared with target values and linked to risk indicators.
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side1.png"
+								alt="Own representation in Power BI"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Report page 1: Overview / Source: Own representation 								in Power BI (cf. GitHub 2025). </figcaption>
+						</figure>
+	
+
+						<p class="description_dark">Deep-Dive (Decomposition Tree): Here, the attrition rate could be 								broken down step by step according to various influencing factors (e.g., department, 								overtime, income, tenure). Slicers were deliberately reduced in order to keep the 								analysis freely exploratory.  In addition, two small KPIs (Attrition Rate and Gap-to-								Target) remained visible to that the target values were not lost. This clearly reflects 							the agile idea of interactive exploration.
+						</P>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side2.png"
+								alt="Own representation in Power BI"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Report page 2: Deep dive (breakdown tree). / 								Source: Own representation in Power BI (cf. GitHub 2025). </figcaption>
+						</figure>
+
+		
+						<p class="description_dark">Decision Support (Extended Drillthrough): The third page was expanded 							into an agile decision dashboard. In addition to detailed analyses per department, it 								contains three scenario buttons (Status Quo, Overtime-Cap, Onboarding-Boost) that 								simulate different situations. A recommendation card automatically provides suggestions 							(e.g., limit overtime, strengthen onboarding). A table shows the top 5 risk roles based 							on the new measure “Risk Score.” Demographic visualizations (age, tenure) immediately 								adapt to the selected scenario. This makes this page the clearest example of Agile BI. 
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side3.png"
+								alt="Own representation in Power BI"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Report page 3: Drillthrough – Department Detail. / 								Source: Own representation in Power BI (cf. GitHub 2025) </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark">Descriptive Results</h5>
+
+						<p class="description_dark">The dashboard shows typical patterns of employee turnover that are 								also described in the literature. Younger employees (e.g., in the age band 18–25 years) 							and individuals with short organizational tenure (≤ 1 year) have a significantly higher 							exit rate. The risk likewise increases when overtime is regularly performed. Job roles in 							the Sales area are particularly affected.
+						</p>
+
+						<p class="description_dark">What was new here was that the results were not only visible 								descriptively but were also connected with agile elements. With the What-If parameter, a 							target value for turnover could be set, and the Gap-to-Target metric immediately showed 							the deviation between actual and target. The simple Risk Score combined factors such as 							overtime, tenure, and income, thereby making risk segments clearly recognizable. In this 							way, a purely descriptive analysis became an agile instrument that not only identifies 								patterns but also opens up scope for decision-making .
+						</p>						
+
+					</div>
+
+			</section>	
+
+		</article>
+
+						
+
+	

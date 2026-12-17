@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    const url = 'pdf/Agile_Business_Methoden_Anschliesend.pdf';
+    const url = '/pdf/Agile_Business_Methoden_Anschliesend.pdf';
 
     const canvas = document.getElementById('pdf-canvas');
     const pdfContainer = document.getElementById('pdf-container');
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdfjs/pdf.worker.js';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdfjs/pdf.worker.js';
 
     pdfjsLib.getDocument(url).promise.then(function (pdf) {
         pdfDoc = pdf;

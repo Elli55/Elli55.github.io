@@ -1,0 +1,364 @@
+<!--
+title: YouTube-Kommentaranalyse - Terminal-App | Elli
+description: KI-gestützte Analyse von YouTube-Kommentaren: eine Datenerfassungs-Pipeline sowie Sentiment- und Themenanalyse als Terminal-Anwendung.
+main: dark
+-->
+			<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+
+					<h2>DEV-Programme</h2>
+
+					<section class="titels_of_content">
+	    					<a href="YoutubeCommentAnalyse" class="chois-template active-link" > YouTube-Kommentaranalyse </a>
+	    					<a href="AmazoneProductAnalyse" class="chois-template" > Amazon-Produktanalyse </a>
+	    					<a href="ProgressingApp" class="chois-template" > Progressing-App </a>
+					</section>
+					
+					<h2>Soziale/Bildungsprogramme</h2>
+					<section class="titels_of_content">
+						<a href="ContentManagement" class="chois-template" > Content-Management</a>
+						<a href="hackathon" class="chois-template" > LoopLab Hackathon</a>
+						<a href="EscVol" class="chois-template" > ESC-Freiwilligendienst</a>
+						<a href="HighProfiling" class="chois-template" >Career Strategy & High Profiling®</a>
+						<a href="Communication" class="chois-template" >Communication Power</a>
+						<a href="Lead" class="chois-template" >Leadership-Programm</a>
+						<a href="Save" class="chois-template" >Savings Game</a>
+					</section>
+
+					<h2 >Kommerzielle Projekte</h2>
+					<section class="titels_of_content">
+						<a href="BeSavad" class="chois-template" >Be!Savad</a>
+						<a href="AcOldun" class="chois-template" >Ac Oldun?</a>
+	
+					</section>
+
+				</section>
+				<section class="choised-content">
+
+					<div class="content">
+						<h1 class="titles_dark"> YouTube-Kommentaranalyse / Terminal-App </h1>
+
+						<h5 class="subtitle_dark">Sammlung relevanter Nutzerkommentare aus YouTube-Videos zu einem bestimmten Thema und deren Analyse mit der Gemini-KI.</h5>
+
+						<p class="description_dark">GitHub-Repo: <a 														href="https://github.com/Elli55/youtube_comment_analyse" target="_blank">									Elli55/youtube_comment_analyse</a> 
+						</p>
+
+						<p class="description_dark">Zuerst führt der Algorithmus eine YouTube-Suche mit den 'keywords' durch, die er von Ihnen erhalten hat. Anschließend zeigt er Ihnen die relevanten Videoergebnisse und hält sie zusätzlich in einem 'stack' bereit. Danach analysiert er die Kategorien, zu denen diese Videos gehören, und zeigt sie Ihnen an. Der Grund dafür ist, dass dasselbe Keyword manchmal Videos aus sehr unterschiedlichen und nicht zusammenhängenden Kategorien liefern kann. Wenn Sie möchten, können Sie bestimmte Kategorien aus der Suche entfernen. Danach werden die Kommentare der Videos in den verbleibenden Kategorien gesammelt. Die gesammelten Kommentare durchlaufen anschließend mehrere Stufen der logischen Bereinigung, damit unnötige oder bedeutungslose Kommentare die Analyse der KI nicht stören. Die bereinigten Kommentare werden in Stapeln von 500 an die KI gesendet, und das Ergebnis jedes 'branch' wird in eine Textdatei geschrieben. Adresse und Name dieser Datei sehen Sie im Terminal. Danach wird die txt-Datei mit den Ergebnissen aller Branches erneut an die KI gesendet und das abschließende Gesamtergebnis analysiert. Es sei darauf hingewiesen, dass alle an die KI gesendeten Prompts vorab als Vorlage angelegt sind und mit wenigen von Ihnen angegebenen Parametern vollständig auf Ihr Thema zugeschnitten werden.
+						</p>
+
+						<p  class="description_dark">Um die Anwendung zu starten, müssen Sie lediglich die zentrale Python-Datei ausführen. Danach erscheinen Fragen im Terminal, die Ihnen die Möglichkeit geben, 'keywords', 'country', 'language', 'categories', 'objects' und 'topic' auszuwählen. Mit all diesen Eingaben sammelt der Algorithmus automatisch die am besten geeigneten Kommentare für Sie und bereitet zugleich den optimalen Prompt für die KI vor. 
+						</p>
+
+						<p class="description_dark"> Im Folgenden teile ich eine kleine Beispielanalyse und das daraus erhaltene Endergebnis. Ich habe versucht, die Meinungen von YouTube-Nutzern in Deutschland zu Python-Tutorials auf YouTube zu analysieren. Das Ergebnis finden Sie unten. 
+
+						</p>
+							
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_1.png"
+								alt="Terminalfenster der YouTube-Kommentaranalyse bei der Konfiguration"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">1. Nur Konfiguration und Start </figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_2.png"
+								alt="Auswahl des Ordners und der maximalen Ergebnisanzahl im Terminal"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">2. Auswahl des Ordners und der maximalen Ergebnisanzahl</figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_3.png"
+								alt="Eingabe von Thema und Zielen im Terminal"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">3. Auswahl von Thema und Zielen </figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_4.png"
+								alt="Start der Kommentarsammlung im Terminal"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">4. Start der Sammlung </figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_5.png"
+								alt="Laufende Kommentarsammlung im Terminal"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">5. Sammlung </figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_6.png"
+								alt="Erstellen und Konfigurieren der Branches im Terminal"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">6. Erstellen und Konfigurieren der Branches </figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_7.png"
+								alt="Endergebnis der Kommentaranalyse im Terminal"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">7. Ergebnis  </figcaption>
+						</figure>
+						
+
+						<p class="code-text"># Zusammenfassung</p>
+						
+						<p class="code-text"> Diese qualitative Studie fasst analytische Berichte auf Branch-Ebene zusammen, die Tausende von YouTube-Kommentaren zu Python-Tutorial-Videos untersuchen. Die Stimmung insgesamt ist überwiegend positiv (typischerweise zwischen 60 % und 78 % über alle Branches hinweg) und wird von tiefer Dankbarkeit für umfassende, frei zugängliche und langformatige Bildungsinhalte getragen. Die Lernenden umfassen eine bemerkenswert breite demografische Gruppe – von Teenagern und Studierenden bis hin zu älteren Erwachsenen, Rentnerinnen und Rentnern sowie Berufswechslern –, die diese kostenlosen Tutorials häufig positiv gegen teure Bootcamps und starre institutionelle Kurse abgrenzen. 
+	
+						</p>
+
+						<p  class="code-text"> Während das grundlegende öffentliche Bewusstsein und das Verständnis für Basiskonzepte (wie Variablen, Schleifen, Funktionen und Listen) hoch sind, stoßen Lernende durchgängig auf Reibungspunkte. Zu den größten Herausforderungen gehören die anfängliche Einrichtung der Umgebung (z. B. Pfadkonfigurationen, Terminalfehler, Abweichungen zwischen IDEs), der Übergang von abstrakter Syntax zu realen Anwendungen und die psychologische Hürde der „Tutorial-Hölle“. Im deutschsprachigen Kontext nutzen die Nutzer diese Tutorials zur Ergänzung der formalen akademischen Ausbildung (Schulinformatik und Universitätsprüfungen) und der beruflichen IT-Umschulung (*Umschulung*). Chancen liegen in der Erstellung strukturierter mehrstufiger Roadmaps, in durchgängigen praktischen Projekten und in der Integration von KI als ergänzendem Lernassistenten.
+						</p>
+
+						<p class="code-text"># Allgemeines öffentliches Bewusstsein</p>
+
+						<p class="code-text"> Das öffentliche Bewusstsein und das Verständnis für Python-Tutorials sind in Bezug auf die einsteigerfreundlichen Grundlagen im Allgemeinen hoch, wobei die Kenntnisse zwischen den Nutzergruppen erheblich variieren.
+						</p>
+
+						<p class="code-text">- **Häufige Wissensbereiche:** Die Zuschauer erfassen durchgängig grundlegende Programmierkonzepte, darunter Variablen, Strings, arithmetische Operationen, einfache bedingte Anweisungen (`if/else`), `for`/`while`-Schleifen, Funktionen und Listen. Viele schließen erfolgreich interaktive Mini-Projekte wie textbasierte Spiele (Tic-Tac-Toe, Zahlenratespiele) und Taschenrechner ab.
+						</p>
+
+						<p class="code-text">- **Häufige Missverständnisse:** Verwirrung entsteht selten durch grundlegende Logik, sondern vielmehr durch die technische Umsetzung. Anfänger kämpfen häufig mit der Einrichtung der Umgebung (z. B. Kommandozeilenfehler, Pfadvariablen, Interpreter-Konfigurationen), der Verwaltung von Bibliotheksabhängigkeiten (z. B. `pip`, virtuelle Umgebungen) und der Vermischung inkompatibler Datentypen (z. B. der Verkettung von Strings und Ganzzahlen). Einige fortgeschrittene Lernende verwechseln zudem Syntax oder Dateitypen (z. B. halten sie Windows-Batchdateien für Python).
+						</p>
+
+	
+						<p class="code-text">- **Häufig verwendete Terminologie:** Kommentierende verwenden aktiv die in den Lektionen vermittelten Fachbegriffe wie *Variablen, Schleifen (loops), Listen, Funktionen, OOP (Objektorientierte Programmierung), print, input, int/float, VS Code, PyCharm, Pandas, NumPy* und *Matplotlib*.
+						</p>
+
+						<p>---</P>
+
+						<p class="code-text"># Gesamter Informationsbedarf </p>
+
+						<p class="code-text"> Die Zuschauer äußern durchgängig Informationsbedürfnisse, die die Lücke zwischen grundlegender Syntax und angewandter Kompetenz schließen. Diese lassen sich in drei Hauptkategorien gliedern:
+						</p>
+
+						<p class="code-text"> 1. **Praktische Anleitung und „Brücke zur Realität“:** Lernende fragen häufig, wie sie über Konsolenskripte hinauskommen. Sie möchten wissen, wie sie reale Anwendungen bauen, eigenständige Software bereitstellen, Büroaufgaben automatisieren (z. B. den Umgang mit unübersichtlichen Excel-Tabellen) oder Python mit Datenbanken und APIs verbinden können.
+						</p>
+
+						<p class="code-text"> 2. **Unterstützung bei Einrichtung und Fehlerbehebung:** Nutzer suchen unmittelbare technische Hilfe bei Installationsfehlern, Fehlern im Routing der Kommandozeile (z. B. Weiterleitung zum Microsoft Store), fehlenden Editor-Erweiterungen und Fehlern beim Import von Paketen.
+						</p>
+
+						<p class="code-text">3. **Strukturierte Lern-Roadmaps:** Zuschauer bitten um eine schrittweise Anleitung, was sie nach der Beherrschung der Grundlagen als Nächstes lernen sollen, insbesondere bei der Ausrichtung auf spezialisierte Karrierewege wie Data Science, Künstliche Intelligenz oder Machine Learning.
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Gesamtstimmung</p>
+
+						<p class="code-text">Die emotionale Landschaft der Kommentarbereiche ist von hohem Engagement und Wohlwollen geprägt:
+						</p>
+
+						<p class="code-text">- **Positive Haltungen (~60 %–78 %):** Getragen von tiefer Dankbarkeit für kostenlose, hochwertige Bildungsressourcen, Lob für das klare Tempo und die pädagogische Klarheit der Lehrenden sowie der Feier persönlicher Meilensteine (bestandene Prüfungen, gefundene Jobs).
+						</p>
+
+						<p class="code-text">- **Informationssuchendes Verhalten (~12 %–30 %):** Vertreten durch technische Fragen, Bitten um Fehlerbehebung, Klärungen zur Syntax und Nachfragen zu Roadmaps.
+						</p>
+
+						<p class="code-text">- **Gemischte Reaktionen (~3 %–6 %):** Verbinden Bewunderung für die Inhalte mit persönlicher Frustration über die Komplexität des Programmierens, das schnelle Tempo oder kleinere Abweichungen bei den Werkzeugen.
+						</p>
+
+						<p class="code-text">- **Neutrale Haltungen (~3 %–15 %):** Bestehen aus Zeitstempeln, Lernprotokollen, Anwesenheitsnotizen und organisatorischen Übersichten.
+						</p>
+
+						<p class="code-text">- **Negative Haltungen (&lt;1 %–10 %):** Konzentrieren sich vor allem auf Hürden bei der Einrichtung, technische Frustration oder Kritik an strukturellen Problemen (z. B. Audioprobleme oder defekte Links).
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Übergreifende Synthese der Branch-Themen</p>
+
+						<p class="code-text">Die Daten zeigen mehrere dominante Themen, die in mehreren Branch-Berichten durchgängig auftauchen:
+						</p>
+
+						<p class="code-text">1. **Wertschätzung für kostenlose, hochwertige Bildung**</p>
+
+						<p class="code-text">- *Konsistenz:* Häufig in allen Branches beobachtet.</p>
+
+						<p class="code-text">- *Belege:* Hunderte Kommentare, in denen die Creator dafür gelobt werden, mehrstündige, werbefreie oder reibungsarme Kurse anzubieten, die teure traditionelle Alternativen übertreffen.
+						</p>
+
+						<p class="code-text">- *Warum es wichtig ist:* Es zeigt eine weit verbreitete Ermüdung der Nutzer gegenüber kommerzialisierter Bildung und eine starke Marktpräferenz für zugängliche digitale Ressourcen.
+						</p>
+
+						<p class="code-text">2. **Berufliche Übergänge und lebenslanges Lernen**</p>
+
+						<p class="code-text">- *Konsistenz:* Häufig in mehreren Branches beobachtet.</p>
+
+						<p class="code-text">- *Belege:* Erwachsene Lernende, Berufswechsler und ältere Erwachsene (darunter Personen Ende 50, in den 60ern und 70ern) nennen ausdrücklich das Ziel, in Technik, Data Science oder Automatisierung einzusteigen.
+						</p>
+
+						<p class="code-text">- *Warum es wichtig ist:* Es belegt, dass Python-Bildung als wesentlicher Katalysator für sozioökonomische Mobilität über verschiedene Altersgruppen hinweg wirkt.
+						</p>
+
+						<p class="code-text">3. **Die „Brücke zur Realität“ und die Anwendung in Projekten**</p>
+
+						<p class="code-text">- *Konsistenz:* Häufig in mehreren Branches beobachtet.</p>
+
+						<p class="code-text">- *Belege:* Zuschauer fragen ständig, wie sie einfache Skripte in funktionsfähige Programme, Apps oder Daten-Pipelines verwandeln können, und betonen die Schwierigkeit, der „Tutorial-Hölle“ zu entkommen.
+						</p>
+
+						<p class="code-text">- *Warum es wichtig ist:* Es benennt den kritischen Punkt, an dem passive Lernende abbrechen oder zu aktiven Entwicklern werden.
+						</p>
+
+						<p class="code-text">4. **Akademische Rettung und institutionelle Ergänzung**</p>
+
+						<p class="code-text">- *Konsistenz:* In mehreren Branches beobachtet.</P>
+
+						<p class="code-text">- *Belege:* Studierende nutzen Online-Tutorials, um Schulfächer (*Informatik*), Universitätsprüfungen und berufliche Umschulungsprogramme (*Umschulung*) zu bestehen.
+						</p>
+
+						<p class="code-text">- *Warum es wichtig ist:* Es veranschaulicht systemische Lücken in formalen Bildungseinrichtungen, die selbstgesteuerte Online-Videos erfolgreich füllen.
+						</p>
+
+						<p class="code-text">5. **Aktive Peer-Unterstützung und Code-Austausch**</p>
+
+						<p class="code-text">- *Konsistenz:* Häufig beobachtet.</P>
+						
+						<p class="code-text">- *Belege:* Kommentarbereiche verwandeln sich in organische Peer-Support-Foren, in denen Nutzer Zeitstempel teilen, Codeschnipsel debuggen und alternative Syntax anbieten.
+						</p>
+
+						<p class="code-text">- *Warum es wichtig ist:* Es zeigt ein starkes gemeinschaftlich getragenes Engagement, das das eigentliche Lehrmaterial ergänzt.
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Kontext Deutschland</p>
+
+						<p class="code-text">Faktoren, die für den deutschsprachigen Kontext spezifisch sind und von mehreren Branch-Berichten gestützt werden, umfassen:
+						</p>
+
+						<p class="code-text">- **Verzahnung mit formaler deutscher Bildung und Umschulung:** Lernende nutzen Online-Tutorials häufig, um akademischen Stress an deutschen Schulen und Hochschulen zu bewältigen, oder als psychologische und praktische Begleitung während einer staatlich geförderten beruflichen Umschulung (*Umschulung* zum/zur *Fachinformatiker/in*).
+						</p>
+
+						<p class="code-text">- **Lokale technische und administrative Hürden:** Deutschsprachige Nutzer diskutieren lokales Dateipfadmanagement über verschiedene Betriebssysteme hinweg (etwa Linux-Distributionen), Konfigurationen der Windows-Eingabeaufforderung und regionale Hosting-Plattformen.
+						</p>
+
+						<p class="code-text">- **Akademische Dringlichkeit:** Die Kommentare zeigen regionale Nutzungsmuster, bei denen Tutorials als intensive Notfall-Crashkurse (*Klausurvorbereitung*) vor unmittelbar bevorstehenden institutionellen Prüfungen dienen.
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Herausforderungen</p>
+
+						<p class="code-text">Die wesentlichen Barrieren, die Lernende wiederholt berichten, sind nach ihrer Konsistenz geordnet:
+						</p>
+
+						<p class="code-text">1. **Einrichtung der Umgebung und Reibung in der Infrastruktur (hohe Konsistenz):** Die Installation von Python, die Konfiguration von Pfadvariablen, die Behebung von Terminalfehlern und die Verwaltung von Code-Editoren (VS Code, PyCharm) schaffen frühe Hürden.
+						</p>
+		
+						<p class="code-text">2. **Konzeptionelle Steigerung und Logiklücken (mittlere Konsistenz):** Der Übergang von einfachen Variablen zu komplexen Strukturen wie Schleifen, Listen und objektorientierter Programmierung (OOP) führt zu kognitiver Überlastung.
+						</p>
+
+						<p class="code-text">3. **Die Lücke bei Anwendung und Deployment (mittlere Konsistenz):** Anfänger haben Mühe, die Lücke zwischen dem Ausführen von Textskripten in einer Konsole und dem Bereitstellen eigenständiger Software, Web-Apps oder automatisierter Workflows zu schließen.
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Chancen</p>
+
+						<p class="code-text">Die am häufigsten genannten Chancen, geordnet nach der Stärke der Belege:</p>
+
+						<p class="code-text">1. **Erstellung durchgängiger praktischer Playlists (hohe Konsistenz):** Es besteht eine starke Nachfrage nach strukturierten, mehrstufigen Roadmaps, die Lernende von den Grundlagen direkt in domänenspezifische Anwendungen (Data Science, KI, Web Scraping) führen.
+						</p>
+
+						<p class="code-text">2. **Gezielte Leitfäden zur Workflow-Automatisierung (mittlere Konsistenz):** Chancen, praktische Büroautomatisierung zu vermitteln, etwa das programmatische Zusammenführen unübersichtlicher Excel-Arbeitsmappen.
+						</p>
+
+						<p class="code-text">3. **KI-gestützte Lern-Workflows (mittlere Konsistenz):** Lernende integrieren generative KI aktiv als personalisierten Coding-Mentor, was eine Chance bietet, Studierende anzuleiten, KI sicher zu nutzen, ohne die grundlegende Logik zu überspringen.
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Gesamte Schlussfolgerungen</p>
+
+						<p class="code-text">1. **Kostenlose langformatige YouTube-Kurse erzeugen außergewöhnliches Engagement:** Hochwertige, frei zugängliche Lehrvideos fördern tiefe Loyalität und hohe Abschlussmotivation. (**Stark**)
+						</p>
+
+						<p class="code-text">2. **Python spricht eine breite, nicht traditionelle Zielgruppe an:** Das Publikum reicht weit über klassische Technikstudierende hinaus und umfasst ältere Erwachsene, Rentnerinnen und Rentner sowie Berufswechsler. (**Stark**)
+						</p>
+
+						<p class="code-text">3. **Die Einrichtung der Umgebung ist die wichtigste operative Barriere:** Technische Reibung bei der anfänglichen Installation der Werkzeuge führt zu mehr frühen Abbrüchen als die eigentliche Programmierlogik. (**Stark**)
+						</p>
+
+						<p class="code-text">4. **Interaktives Üben ist entscheidend für die Verankerung des Gelernten:** Mini-Übungen und visuelle Coding-Aufgaben steigern das Selbstvertrauen und das Verständnis der Nutzer erheblich. (**Stark**)
+						</p>
+
+						<p class="code-text">5. **Tutorials dienen als wichtige Ergänzung zur formalen Bildung:** Lernende verlassen sich stark auf Online-Videos, um Defizite oder Burnout in Schule, Hochschule und deutschen *Umschulung*-Programmen auszugleichen. (**Stark**)
+						</p>
+
+						<p class="code-text">6. **Anhaltende Lücke beim Deployment von Anwendungen:** Anfängern fehlen klare Wege, um von textbasierten Konsolenskripten zu ausführbaren realen Anwendungen zu gelangen. (**Stark**)
+						</p>
+
+						<p class="code-text">7. **Aktive Selbstorganisation der Community:** Kommentarbereiche fungieren auf organische Weise als Peer-Support- und Troubleshooting-Foren. (**Stark**)
+						</p>
+
+						<p class="code-text">8. **Hohe Nachfrage nach Domänenspezialisierung:** Lernende möchten sofort Klarheit darüber, ob sie tiefgehende Software-Engineering-Kenntnisse oder strikt domänenspezifische Bibliotheken (z. B. Pandas/NumPy) benötigen. (**Mittel**)
+						</p>
+
+						<p class="code-text">9. **Die KI-Integration verändert das Selbststudium:** Studierende nutzen zunehmend LLMs neben Videokursen, um Code schrittweise zu debuggen und zu erklären. (**Mittel**)
+						</p>
+
+						<p class="code-text">10. **Lokale akademische Krisen treiben die Nutzung:** In deutschsprachigen Segmenten werden Tutorials systematisch zur dringenden Prüfungsvorbereitung (*Klausurvorbereitung*) eingesetzt. (**Mittel**)
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Grenzen der Untersuchung</p>
+
+						<p class="code-text">Die Befunde dieses qualitativen Berichts unterliegen bestimmten Einschränkungen, die dem Datensatz innewohnen:
+						</p>
+
+						<p class="code-text">- **Verzerrung durch das YouTube-Publikum:** Der Datensatz erfasst nur Personen, die digital versiert sind, motiviert genug, Videotutorials anzusehen, und geneigt, öffentliche Kommentare zu hinterlassen; stille Zuschauer oder Personen ohne Internetzugang bleiben ausgeschlossen.
+						</p>
+
+						<p class="code-text">- **Selbstselektionsverzerrung:** Kommentierende sind überproportional polarisiert – entweder intensiv dankbar für erfolgreiche Lernerfahrungen oder durch konkrete technische Frustrationen zum Schreiben motiviert.
+						</p>
+
+						<p class="code-text">- **Begrenzte demografische Informationen:** Detaillierte demografische Daten (etwa die genaue Altersverteilung, der sozioökonomische Hintergrund oder der berufliche Status) beruhen vollständig auf Selbstauskünften in qualitativen Aussagen und nicht auf verifizierten Kennzahlen.
+						</p>
+
+						<p class="code-text">- **Sprachliche und geografische Schieflage:** Zwar treten deutschsprachige Kontexte klar hervor, doch der Datensatz ist überwiegend global und englischzentriert, was erschöpfende regionale Vergleiche einschränkt.
+						</p>
+	
+							
+
+						
+
+					</div>
+						
+
+											
+				
+				</section>
+			</article>

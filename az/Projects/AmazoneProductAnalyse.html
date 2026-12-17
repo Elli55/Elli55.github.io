@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="Amazon məhsul məlumatlarını analiz edən masaüstü terminal tətbiqi: məlumat toplama, bal vermə məntiqi və hesabatlıq.">
+	<title>Amazon Məhsul Analizatoru - Terminal Tətbiqi | Elli</title>
+	<link rel="icon" href="../../elli.ico" type="image/x-icon">
+	<link rel="stylesheet" href="../../style.css" type="text/css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<article id="head" class="container_head">
+			<section class="description-text">
+				<h1>Alrahman Elli Verdiyev</h1>
+			</section>
+			<nav class="right">
+				<ul class="line_ul">
+					<li><a href="../index">Ana səhifə</a></li>
+					<li><a href="../about">Haqqımda</a></li>
+					<li><a href="../CaseStudies/AiBasedIelsCoursMarktAnalys">Nümunə Analizlər</a></li>
+					<li><a href="../Projects/EscVol">Layihələr/Proqramlar</a></li>
+				</ul>
+				<div class="lang-switch" aria-label="Dil">
+					<a href="/Projects/AmazoneProductAnalyse" hreflang="en" lang="en" title="English" data-lang="en">EN</a>
+					<a href="/az/Projects/AmazoneProductAnalyse" hreflang="az" lang="az" title="Azərbaycanca" data-lang="az" class="active-lang" aria-current="page">AZ</a>
+					<a href="/de/Projects/AmazoneProductAnalyse" hreflang="de" lang="de" title="Deutsch" data-lang="de">DE</a>
+				</div>
+			</nav>
+		</article>
+	</header>
+
+	<main class="dark">
+			<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+
+					<h2>DEV Proqramları</h2>
+
+					<section class="titels_of_content">
+	    					<a href="YoutubeCommentAnalyse" class="chois-template" >YouTube şərh analizi</a>
+	    					<a href="AmazoneProductAnalyse" class="chois-template active-link" >Amazon məhsul analizi</a>
+	    					<a href="ProgressingApp" class="chois-template" >Progressing-App</a>
+					</section>
+					
+					<h2>Sosial/Təhsil proqramları</h2>
+					<section class="titels_of_content">
+						<a href="ContentManagement" class="chois-template" >Kontent idarəetməsi</a>
+						<a href="hackathon" class="chois-template" >LoopLab hakatonu</a>
+						<a href="EscVol" class="chois-template" >ESC könüllülüyü</a>
+						<a href="HighProfiling" class="chois-template" >Karyera strategiyası və High Profiling®</a>
+						<a href="Communication" class="chois-template" >Ünsiyyət gücü</a>
+						<a href="Lead" class="chois-template" >Liderlik proqramı</a>
+						<a href="Save" class="chois-template" >Əmanət oyunu</a>
+					</section>
+
+					<h2 >Kommersiya layihələri</h2>
+					<section class="titels_of_content">
+						<a href="BeSavad" class="chois-template" >Be!Savad</a>
+						<a href="AcOldun" class="chois-template" >Ac Oldun?</a>
+	
+					</section>
+
+				</section>
+				<section class="choised-content">
+
+					<div class="content">
+						<h1 class="titles_dark"> Amazon Məhsul Analizatoru / Terminal-TƏTBİQ </h1>
+
+						<h5 class="subtitle_dark">Real müştəri rəyləri, YouTube əks-sədası və Gemini AI istifadə edilərək 							Amazon məhsulunun və onun rəqiblərinin analizi, sonda vizual panellə.</h5>
+
+						<p class="description_dark">GitHub Repo: <a 														href="https://github.com/Elli55/amazon_product_analys" target="_blank">Elli55/amazon_product_analys</a> 
+						</p>
+
+						<p class="description_dark">Terminala istənilən Amazon məhsul linkini yapışdırırsınız. Alqoritm 								dərhal URL-dən ASIN-i çıxarır və SerpAPI Amazon mühərriki vasitəsilə məhsulun tam 								məlumatlarını, qiymət, reytinq, ümumi rəy sayı, aylıq satış sayı, məhsul təsviri və 							müştəri şərhləri, əldə edir. Eyni zamanda səhifədə göstərilən bütün əlaqəli məhsulları 								müəyyən edir və onları potensial alternativlər kimi qiymətləndirməyə başlayır.
+						</p>
+
+						<p  class="description_dark">Alqoritm əlaqəli məhsulları qiymətə görə filtrləyir; yalnız əsas 								məhsuldan 25% daha baha olanlar müqayisəyə layiq sayılır. Keçən hər məhsul üçün tam 							məlumatlar əldə edilir və bütün ulduz reytinqi aralığında müştəri şərhləri toplanır. 							Sonra alqoritm bir səviyyə daha dərinə gedir, həmin alternativlərin də əlaqəli 								məhsullarını tapır və eyni filtrləmə və məlumat toplama prosesini təkrarlayır. 							Ümumilikdə, hər hansı AI analizi başlamazdan əvvəl 20-dən çox məhsul 								qiymətləndirilir. Şərhlər, qiymətlər, reytinqlər və məhsul təsvirləri daxil olmaqla 								bütün bu məlumatlar vahid strukturlaşdırılmış prompta yığılır və Gemini AI-ya 								göndərilir. AI müqayisəli alış analizi yazır, gizli riskləri müəyyən edir və ən 								əsası, bütün müqayisədən yeganə ən yaxşı məhsulu seçir. Bu seçim ilkin olaraq 								daxil etdiyiniz məhsul ola da bilər, olmaya da.
+						</p>
+
+						<p class="description_dark"> Ən yaxşı məhsul seçildikdən sonra alqoritm YouTube-da həmin 								konkret məhsulun icmal videolarını axtarır. Ən yaxşı nəticələrdən şərhləri 								toplayır, çox qısa və ya mənasız olanları filtrləyir və təmizlənmiş şərh hovuzunu 								ikinci Gemini AI mərhələsinə göndərir. Bu ikinci analiz reallıq yoxlaması rolunu 								oynayır: real istifadəçilərin video şərh bölmələrində dediklərinə əsaslanaraq Amazon 								rəylərindən çıxarılan nəticələri təsdiqləyir və ya onlara zidd gəlir. Hər iki AI 								mərhələsi tamamlandıqdan sonra panelli HTML faylı yaradılır və avtomatik olaraq 								brauzerinizdə açılır. Panel əsas göstəriciləri, qiymət və reytinq müqayisə 								qrafiklərini, ulduz paylanması qrafikini və hər iki AI hesabatını tam şəkildə 								göstərir.
+
+						</p>
+							
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_1.png"
+								alt="Amazon məhsul linkinin terminala daxil edilməsi"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">1. Amazon məhsul linkinin daxil edilməsi</figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_2.png"
+								alt="Amazon rəylərinin analizi ekranı"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">2. Amazone rəy analizindən nümunə</figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_3.png"
+								alt="YouTube şərh analizi ekranı"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">3. Youtube maraqlı tərəf analizindən 											nümunə</figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_4.png"
+								alt="Qiymət və rəy müqayisəsi qrafiki"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">4. Qiymət və rəy qrafiki </figcaption>
+						</figure>
+						
+
+					</div>
+						
+
+											
+				
+				</section>
+			</article>
+
+	</main>
+
+	<article id="contact" class="container_dark">
+		<section>
+			<h1>Sualınız var?</h1>
+		</section>
+
+		<section class="center">
+			<ul class="contact_ul">
+				<li>
+					<a href="mailto:mr.elrehman@gmail.com" class="icon-link" aria-label="Email">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M2 4h20v16H2V4zm2 2v.511l8 5.334 8-5.334V6H4zm16 12V8.489l-8 5.334-8-5.334V18h16z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.linkedin.com/in/alrahman-elli-verdiyev/" target="_blank" class="icon-link" aria-label="LinkedIn">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M20.45 20.45h-3.554v-5.568c0-1.328-.027-3.037-1.851-3.037-1.853 0-2.136 1.446-2.136 2.939v5.666H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.851 3.369-1.851 3.602 0 4.267 2.37 4.267 5.455v6.285zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.999 20.45H3.674V9h3.325v11.45z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://github.com/Elli55" target="_blank" class="icon-link" aria-label="GitHub">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.205 11.385c.6.111.82-.261.82-.579 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.609-4.042-1.609-.546-1.386-1.333-1.754-1.333-1.754-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.418-1.305.761-1.605-2.665-.303-5.466-1.333-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.49 11.49 0 016.006 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.805 5.625-5.475 5.921.43.37.814 1.102.814 2.222 0 1.606-.014 2.901-.014 3.296 0 .321.216.694.825.576A12.003 12.003 0 0024 12c0-6.63-5.37-12-12-12z"/>
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</section>
+
+		<section>
+			<h1>Alrahman Elli Verdiyev</h1>
+		</section>
+	</article>
+
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-HW5HM89F5T"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-HW5HM89F5T');
+	</script>
+
+	<!-- Dil seçimi: son seçilmiş dil yadda saxlanılır və yalnız əsas EN səhifəsi açılanda həmin dilə yönləndirir -->
+	<script>
+		(function () {
+			try {
+				var links = document.querySelectorAll('.lang-switch a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function () {
+						localStorage.setItem('elli_lang', this.getAttribute('data-lang'));
+					});
+				}
+				var saved = localStorage.getItem('elli_lang');
+				var isEnglishIndex = 'az' === 'en' && 'Projects/AmazoneProductAnalyse.html' === 'index.html';
+				var isRootPath = location.pathname === '/' || location.pathname === '/index' || location.pathname === '/index.html';
+				if (isEnglishIndex && isRootPath && (saved === 'az' || saved === 'de')) {
+					window.location.replace(saved === 'az' ? '/az/' : '/de/');
+				}
+			} catch (e) {}
+		})();
+	</script>
+</body>
+</html>

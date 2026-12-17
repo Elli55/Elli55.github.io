@@ -1,0 +1,167 @@
+<!--
+title: Kadr Dövriyyəsi Paneli - Power BI | Elli
+description: Power BI kadr dövriyyəsi paneli: məlumat modeli, HR göstəriciləri və dövriyyənin səbəblərini görünən edən çevik geri dönüş dövrələri.
+main: dark
+-->
+		<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+					<a href="SocialBusiness" class="chois-template" >Sosial biznes kontenti</a>
+					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >AI əsaslı IELTS bazar analizi</a>
+					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
+					<a href="WhiskeyCase" class="chois-template" >Viski məhsulu</a>
+					<a href="Turnover" class="chois-template active-link">Kadr dövriyyəsi</a>
+					<a href="RecruitingKanban" class="chois-template" >Rekrutinq-Kanban</a>
+					<a href="SylterFish" class="chois-template" >Sylter Fish</a>
+
+				</section>
+
+				<section class="choised-content">
+					
+					<div class="content">
+						<h1 class="titles_dark"> Metod və Tətbiq: Kadr Dövriyyəsi Paneli (Power BI)</h1>
+
+						<p class="description_dark">İlk panelin (İcmal) praktik tətbiqi kadr dövriyyəsini görünən etməyi, eyni zamanda çevik elementləri 								inteqrasiya etməyi hədəfləyirdi. Məqsəd idarə oluna bilən səylə funksional HR panelinin necə hazırlana biləcəyini göstərmək idi. Proses üç hissədən ibarət idi: Python-da məlumat hazırlığı (ETL), Power BI-da aydın məlumat modelinin qurulması və ən mühüm əsas göstəricilərin 							vizuallaşdırılması. Bundan əlavə, çevik funksiyalar əlavə etdim: "What-If" 								parametri (“Target Attrition %”), Gap-to-Target metriki, sadə Risk Score və 								xəbərdarlıq göstəriciləri olan status kartı. Nəticədə panel iterativ şəkildə genişləndirildi 							və birinci sprintə uyğundur.						
+						</p>
+
+						<h5 class="subtitle_dark">Kaggle-da Məlumat Hazırlığı</h5>
+
+						<p class="description_dark">Məlumat mənbəyi olaraq Kaggle-dan açıq HR məlumat dəstindən istifadə etdim. Burada yaş, gəlir, şöbə və ya işdən çıxma statusu kimi işçi məlumatları var idi. Bir 							Kaggle notebook-da Python (Pandas və NumPy) ilə əsas məlumat təmizləmə addımları etdim.
+						</p>
+
+						<a href="https://www.kaggle.com/code/lrhmanelliverdiyev/turnover-seminararbeit-u-akademei" 								target="_blank">https://www.kaggle.com/code/lrhmanelliverdiyev/turnover-seminararbeit-u-							akademei
+						</a>
+
+						<div class="ul-with-title">
+							<p class="ul-li-title">Buraya aşağıdakılar daxil idi:</p>
+
+							<ul>
+								<li>Sonrakı emalı asanlaşdırmaq üçün sütun adlarının standartlaşdırılması</li>
+
+								<li>Müvafiq dəyişənlərin kateqoriyalara çevrilməsi</li>
+
+								<li>Yaş, iş stajı və gəlir aralıqlarının yaradılması</li>
+
+								<li>Həmçinin bayraqların yaradılması, məsələn işdən çıxma (0/1) və əlavə iş vaxtı (0/1) üçün								</li>
+							</ul>
+						</div>
+
+						<p class="description_dark">Nəticə təmizlənmiş hr_clean.csv faylı oldu və Power BI üçün əsas 							rolunu oynadı. Qeyd etmək vacibdir ki, Kaggle yalnız məlumat 								təmizlənməsi üçün istifadə olundu, vizuallaşdırma sonradan Power BI-da həyata keçirildi.
+						</p>
+		
+						
+						<h5 class="subtitle_dark">ETL Prosesi (Praktik Prosedur)</h5>
+
+						<p class="description_dark"> İşim üçün HR məlumatlarını Power BI-da sadə ETL prosesi ilə hazırladım. Əvvəlcə xam məlumatları Excel və ya CSV faylından Power BI-ya idxal etdim. Sonra 							sütun adlarını aydın və ardıcıl olması üçün adlandırdım, məsələn “EmpID,” 								“Attrition” və ya “OvertimeHours.” Bundan sonra məlumat növlərini tənzimlədim, 							yəni ədəd, mətn və ya tarix dəyəri olub-olmadığını. Növbəti addımda məlumatları təmizlədim. Bu o deməkdir 							ki, çatışmayan və ya yanlış dəyərləri çıxardım və ya düzəltdim. Sonra yeni 								dəyişənlər yaratdım, məsələn hansı işçilərin şirkətdən çıxdığını aydın görmək üçün “Attrition = 1” bayrağı. Bundan əlavə, müəyyən atributları qruplaşdırdım, məsələn əmək haqqı sinifləri və ya yaş 							qrupları. Bu, məlumatları müqayisə etməyi asanlaşdırır.
+						</p>
+
+						<p class="description_dark">Məlumat modeli də çox vacib idi. Bunun üçün fakt və ölçü cədvəlləri arasındakı əlaqəni göstərən 							ulduz sxemi qurdum. Nəhayət, məlumatları modelə yüklədim və sonra panellərdə 							vizuallaşdırmalar və təhlillər yarada bildim.
+						</p>
+
+						
+							
+						<h5 class="subtitle_dark">Power BI-da Məlumat Modeli</h5>
+						
+
+						<p class="description_dark">Təmizlənmiş CSV faylını Power BI-ya idxal etdikdən sonra ulduz 								sxemi qurdum. Mərkəzi fakt cədvəli (Fact_HR) bütün işçi məlumatlarını ehtiva edir. Bundan əlavə, 								ölçü cədvəlləri yaratdım, məsələn Dim_Department, Dim_JobRole, Dim_AgeBand, 								Dim_TenureBand və Dim_IncomeBand.
+						</p>
+
+						<p class="description_dark">Əlaqələr (1: n) kimi yaradıldı. Yaş və staj 								aralıqları üçün sıralama üçün köməkçi sütunlar əlavə etdim, buna görə də bəzi vizuallaşdırmalarda sıra 							əl ilə tənzimlənməli oldu. Bu yanaşma modeli aydın və eyni zamanda 							çevik edir. Kiçik bir _Measures cədvəli də var. O, bilərəkdən əlaqəsiz yaradılıb və 							yalnız bütün DAX ölçüləri üçün konteyner rolunu oynayır. Yer tutucu sütun 							gizlədilib; hesabatda yalnız ölçülər görünür. Bu, modeli aydın saxlayır və 								eyni zamanda çevik edir.
+						</p>
+			
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/DataModel.png"
+								alt="Ulduz sxemli məlumat modeli"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> HR məlumat modelinin ulduz sxemi. </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark"> Əsas Göstəricilər (DAX)</h5>
+
+						<div class="ul-with-title">
+							<p class="ul-li-title"> Təhlil üçün DAX ilə mərkəzi əsas göstəriciləri hesabladım. 									Bunlara aşağıdakılar daxildir:</p>
+
+							<ul>
+								<li>Headcount = Ümumi işçi sayı</li>
+
+								<li>Attrition Count = İşdən çıxmış işçilərin sayı</li>
+
+								<li>Attrition Rate = İşdən çıxmış işçilərin ümumi işçilərə nisbəti</li>
+
+								<li>Overtime Rate = Əlavə iş vaxtı olan işçilərin payı</li>
+
+								<li>Avg Income = Orta aylıq gəlir.</li>
+							</ul>
+						</div>
+
+						<p class="description_dark">Bu əsas göstəricilər həm ümumi icmal, həm də şöbələr, vəzifələr və ya işçi qrupları üzrə ətraflı 								təhlillər imkanı verir.
+						</p>
+
+<h5 class="subtitle_dark">Power BI-da Hesabat Səhifələri</h5>
+
+						<p class="description_dark"> Panel üç səhifədən ibarətdir.</p>
+				
+						<p class="description_dark">İcmal: Mərkəzi əsas göstəricilərə (Headcount, 								Attrition Rate, Overtime Rate, Avg Income) əlavə olaraq çevik genişləndirmələr inteqrasiya edildi. Bunlara 								işdən çıxma hədəfi üçün What-If parametri, Gap-to-Target 								əsas göstəricisi, sadə Risk Score və status kartı daxildir. Bu yolla dövriyyə yalnız təsvir olunmur, 								həm də hədəf dəyərlərlə müqayisə edilir və risk göstəriciləri ilə əlaqələndirilir.
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side1.png"
+								alt="Power BI-da öz təsvirim"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Hesabat səhifəsi 1: İcmal / Mənbə: Power BI-da öz 								təsvirim (bax: GitHub 2025). </figcaption>
+						</figure>
+	
+
+						<p class="description_dark">Dərin Təhlil (Decomposition Tree): Burada işdən çıxma dərəcəsi 								müxtəlif təsir amillərinə (məs., şöbə, əlavə iş vaxtı, gəlir, staj) uyğun addım-addım bölünə bilərdi. Təhlilin sərbəst kəşfiyyatlı qalması üçün slicer-lər bilərəkdən azaldıldı.  Bundan əlavə, hədəf dəyərlərin 								itməməsi üçün iki kiçik KPI (Attrition Rate və Gap-to-Target) görünən qaldı. Bu, 							interaktiv kəşfiyyatın çevik ideyasını aydın əks etdirir.
+						</P>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side2.png"
+								alt="Power BI-da öz təsvirim"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Hesabat səhifəsi 2: Dərin təhlil (bölmə ağacı). / 								Mənbə: Power BI-da öz təsvirim (bax: GitHub 2025). </figcaption>
+						</figure>
+
+		
+						<p class="description_dark">Qərar Dəstəyi (Genişləndirilmiş Drillthrough): Üçüncü səhifə 							çevik qərar panelinə genişləndirildi. Şöbə üzrə ətraflı təhlillərə əlavə olaraq, o, 								fərqli vəziyyətləri simulyasiya edən üç ssenari düyməsini (Status Quo, Overtime-Cap, Onboarding-Boost) ehtiva edir. Tövsiyə kartı avtomatik olaraq təkliflər təqdim edir 							(məs., əlavə iş vaxtını məhdudlaşdırın, onboarding-i gücləndirin). Cədvəl yeni “Risk Score” ölçüsü əsasında ən yüksək 5 riskli vəzifəni göstərir. Demoqrafik vizuallaşdırmalar (yaş, staj) dərhal 								seçilmiş ssenariyə uyğunlaşır. Bu, bu səhifəni Çevik BI-ın ən aydın nümunəsi edir. 
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side3.png"
+								alt="Power BI-da öz təsvirim"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Hesabat səhifəsi 3: Drillthrough – Şöbə Detalı. / 								Mənbə: Power BI-da öz təsvirim (bax: GitHub 2025) </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark">Təsviri Nəticələr</h5>
+
+						<p class="description_dark">Panel ədəbiyyatda da təsvir olunan tipik kadr dövriyyəsi 								nümunələrini göstərir. Gənc işçilər (məs., 18–25 yaş 								aralığında) və qısa təşkilati staja malik şəxslər (≤ 1 il) əhəmiyyətli dərəcədə yüksək 							çıxış dərəcəsinə malikdir. Əlavə iş vaxtı müntəzəm yerinə yetirildikdə də risk artır. Satış sahəsindəki 							vəzifələr xüsusilə təsirlənir.
+						</p>
+
+						<p class="description_dark">Burada yeni olan o idi ki, nəticələr yalnız 								təsviri şəkildə görünmür, həm də çevik elementlərlə əlaqələndirilirdi. What-If parametri ilə 							dövriyyə üçün hədəf dəyər təyin etmək olurdu və Gap-to-Target metriki dərhal 							faktiki ilə hədəf arasındakı sapmanı göstərirdi. Sadə Risk Score əlavə iş vaxtı, staj və gəlir kimi amilləri birləşdirirdi və bununla da risk seqmentlərini aydın tanınan edirdi. Beləliklə, 							sırf təsviri təhlil yalnız nümunələri müəyyən edən deyil, həm də qərar qəbulu üçün imkanlar açan çevik alətə çevrildi. 
+						</p>						
+
+					</div>
+
+			</section>	
+
+		</article>
+
+						
+
+	

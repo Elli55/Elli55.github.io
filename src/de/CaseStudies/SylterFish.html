@@ -1,0 +1,557 @@
+<!--
+title: Sylter Fisch - BI-Prototyp Fallstudie | Elli
+description: Business-Intelligence-Prototyp für Sylter Fisch: Datenmodell, KPI-Auswahl und Dashboard-Design für Sortiments- und Kundenentscheidungen.
+main: dark
+-->
+		<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+					<a href="SocialBusiness" class="chois-template" >Social-Business-Inhalte</a>
+					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >KI-basierte IELTS-Marktanalyse</a>
+					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
+					<a href="WhiskeyCase" class="chois-template" >Whiskey-Produkt</a>
+					<a href="Turnover" class="chois-template">Mitarbeiterfluktuation</a>
+					<a href="RecruitingKanban" class="chois-template " >Recruiting-Kanban</a>
+					<a href="SylterFish" class="chois-template  active-link" >Sylter Fisch</a>
+
+				</section>
+
+				<section class="choised-content">
+					
+					<div class="content">
+	
+						<h1 class="titles_dark"> Sylter Fisch Fallstudie</h1>
+
+						<p class="description_dark">Unser Held „Business Intelligence“ ermöglicht heute datenbasierte Entscheidungen 							und die Anpassung an dynamische Marktbedingungen. Auch dieses Unternehmen hat einen solchen 								Bedarf erkannt, insbesondere im Bereich Sortimentsgestaltung und Kundenverhalten. Der zunehmende 							Wettbewerbsdruck im Einzelhandel sowie steigende Anforderungen an Sortimentsstruktur 							und Kundenorientierung verstärken diese Notwendigkeit.
+						</p>
+
+						<p class="description_dark">Moderne Märkte sind schnelllebig, und infolgedessen ist der Wettbewerb im Einzelhandel 							sehr stark geworden. Aus diesem Grund hat der Logistikleiter von „Sylter Fisch“ die 								Initiative ergriffen, dass ein neues BI-System erforderlich ist. Nach einer Anforderungsanalyse mit 							der IT-Abteilung hat die Geschäftsführung das Projekt genehmigt; sie möchte jedoch zeitnahe Ergebnisse sehen. Sylter Fisch ist ein für seine Meeresfrüchteprodukte bekanntes Unternehmen. Es betreibt 								über 400 Filialen in ganz Deutschland. Sie müssen ihre Versorgungsstruktur so 							organisieren, dass jede Filiale frische Produkte erhält und das Controlling einen klaren Überblick behalten kann.
+						</p>
+
+					
+						<p class="description_dark"> Derzeit werden die Daten manuell verarbeitet, was sehr zeit-								intensiv ist. Beispielsweise werden Verkaufsdaten ohne ein automatisiertes System verwendet. Die Ergebnisse von 								Kampagnen sind kaum messbar. Der Wettbewerb zwischen Filialen ist schwer zu analysieren und 							es mangelt an Transparenz. Mit dem BI-System werden wir ein neues System aufbauen, das Verkaufsanalysen klar 								visualisiert und automatisiert. Kampagnenergebnisse werden präzise gemessen, und 							neue Kampagnen können datenbasiert geplant werden. Die Leistung der Filialen wird 								vergleichbar und die Gesamtleistung wird steigen.	
+						</p>
+
+						<p class="description_dark">In dieser Fallstudie beschreibe ich einen BI-Prototyp, mit dem wir 							Verkaufsdaten, Zeittrends, Produktaktivitäten und Kampagnenergebnisse klar analysieren können. Mein 								Hauptziel ist es, ein neues System zu entwickeln, in dem Entscheidungen auf Basis von Daten getroffen werden
+						</p>
+
+						<h5 class="subtitle_dark"> Identifikation der operativen Systeme und Datenanforderungen</h5>
+
+						<p class="description_dark">In diesem Projekt nutzen wir drei operative Quellen: POS, ERP und 								Marketing-Excel. Ziel ist es, vollständige Verkaufsinformationen mit Umsatzbezug 								zu liefern und sie so aufzubereiten, dass spätere Analysen in Power BI klar 								nachvollziehbar sind (Zeit × Produkt × Filiale × Kampagne).
+						</p>
+
+						<p class="subtitle_dark">POS (Point of Sale)</p>
+					
+						<p class="description_dark">Die Kassensysteme liefern alle einzelnen Verkaufstransaktionen. 							Für die Analytik benötigen wir mindestens die folgenden Felder:</p>
+
+						<div class="ul-with-title">
+							
+
+							<ul>
+								<li>VerkaufsID (eindeutig)</li>
+
+								<li>FilialID</li>
+
+								<li>Datum (im ISO-Format yyyy-mm-dd)</li>
+
+								<li>ProduktID</li>
+
+								<li>Menge (verkaufte Einheiten)</li>
+					
+								<li>Einzelpreis (zum Verkaufszeitpunkt)</li>
+
+								<li>Umsatz (= Menge * Einzelpreis, als Dezimalzahl)</li>
+							</ul>
+						</div>
+
+						<p class="description_dark">Dies stellt sicher, dass die Herkunft des Umsatzes für den Prüfer transparent und nachvollziehbar 							ist.</p>
+
+						<p class="subtitle_dark">ERP (Produkt- und Stammdaten)</p>
+			
+						<div class="ul-with-title">
+							<p class="ul-li-title">Das ERP-System liefert Produkt- und Filialstammdaten:</p>
+
+							<ol>
+								<li>Produkt: ProduktID, Produktname, Kategorie, Herkunft</li>
+
+								<li>Filiale: FilialID, Standort, optional Region, Flaeche_qm</li>
+
+							</ol>
+						</div>	
+					
+						<p class="description_dark">Diese Daten dienen als Dimensionstabellen für die spätere Modellierung (relational 							und in Power BI).
+						</p>
+
+						<p class="subtitle_dark"> Marketing-Excel (Kampagnen)</p>
+
+						<div class="ul-with-title">
+							<p class="ul-li-title">Die Marketingabteilung pflegt Kampagnen in Excel/CSV. Für die 									Verbindung mit der Faktentabelle sind zwei Varianten möglich:</p>
+
+							<ol>
+								<li>Variante A: Kampagnen auf Produktebene<br>
+									KampagnenID, Kampagnenname, Startdatum, Enddatum, ProduktID, 											Rabatt_prozent</li>
+
+								<li>Variante B (flexibel): Kampagnen mit Brückentabelle<br>
+									dim_campaign (KampagnenID, Name, Startdatum, Enddatum)<br>
+									bridge_campaign_product (KampagnenID, ProduktID, optional 											Rabatt_prozent)</li>
+
+							</ol>
+						</div>	
+		
+		
+						<p class="description_dark">Mit Variante B können mehrere Produkte pro Kampagne dargestellt 								werden, ohne das Datenmodell zu verletzen. Später im ETL-Prozess markieren wir Verkäufe innerhalb des 								Kampagnenzeitraums mit einem Flag, damit Berichte sauber zwischen „mit/ohne Kampagne“ unterscheiden können.
+						</p>
+
+			
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Datenqualitätsregeln (Minimum)</p>					
+							
+
+							<ul>
+								<li>Datumsformat durchgängig ISO (yyyy-mm-dd).</li>
+
+								<li>Menge ≥ 0; Einzelpreis ≥ 0; Umsatz wird berechnet, nicht 											manuell eingegeben.</li>
+								
+								<li>Fehlende Herkunft in dim_product wird vorläufig als „Unbekannt“ 											klassifiziert (transparente Regel).</li>
+
+								<li>Duplikate in POS-Zeilen werden entfernt; Primärschlüssel verifiziert.</li>
+
+							</ul>
+						</div>	
+
+			
+						<p class="subtitle_dark"> Minimale Beispiele (CSV-Strukturen)</p>
+
+						<p class="ul-li-title">POS – Verkäufe</p>
+
+						<p class="code-text">
+							VerkaufsID,FilialID,Datum,ProduktID,Menge,Einzelpreis (€),Rabatt (%),Umsatz (€)<br>
+							2001,F002,2025-06-22,P127,1,9.99,10,<br>
+							2002,,2025-06-17,P130,2,13.49,10,<br>
+							2003,F004,2025-06-09,P130,3,11.49,10,<br>
+							2004,F003,2025-06-01,P125,4,9.99,0,<br>
+							2005,F001,2025-06-21,P130,2,9.99,5,<br>
+						</p>
+					
+						
+						<p class="ul-li-title">ERP – Produkt</p>
+
+						<p class="code-text">
+							ProduktID,Produktname,Kategorie,Herkunft<br>
+							P100,Produkt_0,Ersatzprodukt,Niederlande<br>
+							P101,Produkt_1,Feinkost,Deutschland<br>
+							P102,Produkt_2,Ersatzprodukt,Niederlande<br>
+							P103,Produkt_3,Dessert,Norwegen<br>
+							P104,Produkt_4,Ersatzprodukt,<br>
+						</p>
+
+						
+						<p class="ul-li-title">Marketing – Kampagne (Variante A)</p>
+				
+						<p class="code-text">
+
+							KampagnenID,Name der Kampagne,Startdatum,Enddatum,ProduktID,Rabatt (%)<br>
+							K2025-01,Kampagne_1,2025-06-01,2025-06-11,P135,20<br>
+							K2025-01,Kampagne_1,2025-06-01,2025-06-11,P124,20<br>
+							K2025-02,Kampagne_2,2025-06-03,2025-06-13,P156,20<br>
+							K2025-02,Kampagne_2,2025-06-03,2025-06-13,P151,20<br>
+							K2025-02,Kampagne_2,2025-06-03,2025-06-13,P122,20<br>
+						</p>
+
+						<h5 class="subtitle_dark">. Konzeption und Implementierung des Datenmodells</h5>
+
+						<p class="description_dark">Die operativen Systeme, aus denen die Daten für das BI-Projekt 								stammen, wurden nun beschrieben. Auf dieser Basis wurde ein Modell entwickelt, das die Informationen strukturiert und für die Analyse in Power BI aufbereitet. Ziel war es, ein Modell zu schaffen, 							das leicht zu verstehen ist und gleichzeitig alle wichtigen Zusammenhänge 								zwischen den Daten darstellt.
+						</p>
+
+						<p class="subtitle_dark">Grundidee des Modells</p>
+
+						<p class="description_dark">Für das Projekt wurde das Sternschema gewählt. Dieses Schema ist klar 							strukturiert und gut für BI-Anwendungen geeignet, da es schnelle Abfragen und klare 							Beziehungen ermöglicht. Im Zentrum steht eine Faktentabelle, in der die Verkaufsdaten gespeichert sind. Sie 							enthält alle Kennzahlen, die später in Analysen verwendet werden, zum Beispiel die verkaufte Menge, 							den Einzelpreis, den Rabatt und den berechneten Umsatz.
+						</p>
+
+						<p class="description_dark">Der Umsatz wurde nach der zuvor definierten 									Formel berechnet:<br>
+
+							<em>Umsatz = Menge × Einzelpreis × (1 − Rabatt / 100)</em>
+						</p>
+
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Rund um die Faktentabelle gibt es mehrere Dimensionstabellen, die 									zusätzliche Informationen enthalten. Dazu gehören:</p>					
+							
+
+							<ul>
+								<li>Produktdimension: Produktname, Kategorie und Herkunft</li>
+
+								<li>Filialdimension: Standort, Region und Größe der Filiale</li>
+								
+								<li>Zeitdimension: Datum, Monat, Jahr und Wochentag.</li>
+
+							</ul>
+						</div>	
+				
+						<p class="description_dark">Durch diese Struktur können Verkäufe aus verschiedenen 								Perspektiven analysiert werden, zum Beispiel nach Zeitraum, Produkt oder Standort.</p>
+
+						<h5 class="subtitle_dark">Implementierung des Modells</h5>
+
+						<p class="description_dark">Das Modell wurde zunächst logisch entworfen und dann technisch 								umgesetzt. Jede Tabelle hat einen eindeutigen Schlüssel, damit die Beziehungen eindeutig bleiben. 								Die Verbindungen folgen dem klassischen Sternmuster. Eine zentrale Faktentabelle steht im 								Zentrum und ist über Schlüsselwerte mit den drei Dimensionstabellen verbunden. In Power BI werden diese 							Verbindungen automatisch erkannt, sobald die Dateien importiert sind. In der Modellansicht 							ergibt sich dadurch eine klare Sternform, die die Beziehungen zwischen den Tabellen zeigt.
+						</p>
+			
+															
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Ein kurzer Auszug aus der Struktur:</p>					
+							
+
+							<ul>
+								<li>fact_sales - dim_product: Verbindung über ProduktID</li>
+
+								<li>fact_sales - dim_branch: Verbindung über FilialID</li>
+								
+								<li>fact_sales - dim_date: Verbindung über Datum</li>
+
+							</ul>
+						</div>	
+						
+						<p class="description_dark">Diese einfache Struktur ermöglicht es, Daten aus 								verschiedenen Quellen zu kombinieren, ohne komplizierte Joins oder lange SQL-Abfragen zu benötigen.
+						</p>
+
+						
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/DataModel1.png"
+								alt="Datenmodell"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Datenmodell in Power BI </figcaption>
+						</figure>
+
+			
+						<h5 class="subtitle_dark">Berechnung und Nutzung von Kennzahlen</h5>
+
+						<p class="description_dark"> Der Umsatz kann entweder direkt in der Datenbank gespeichert oder in Power BI berechnet 							werden. In dieser Arbeit wurde die zweite Variante verwendet, da sie flexibler ist. Die 								Berechnung erfolgte in Power BI mit einer einfachen Formel, die automatisch 								für jede Zeile ausgeführt wird. Dadurch bleibt das Modell dynamisch: Wenn sich Preise oder Mengen 								ändern, passt sich der Umsatzwert automatisch an.
+						</p>
+		
+						<p class="description_dark">Mit diesem Datenmodell wurde die Grundlage für den anschließenden ETL-Prozess 							geschaffen. Die Daten sind nun so strukturiert, dass sie im nächsten Schritt in Power BI bereinigt, 								kombiniert und analysiert werden können.
+						</p>
+
+						
+
+						<h5 class="subtitle_dark">ETL-Prozess (Extract, Transform, Load)</h5>
+
+						<p class="description_dark">Der ETL-Prozess ist ein zentraler Bestandteil jeder Business-Intelligence-							Lösung. Er stellt sicher, dass Daten aus verschiedenen Quellen gesammelt, bereinigt und 								für die Analyse aufbereitet werden. Bei Sylter Fisch besteht der ETL-Prozess aus drei Schritten: 								Extraktion, Transformation und Laden.
+						</p>
+
+						<p class="subtitle_dark">Extract (Datenextraktion)</p>
+
+						<p class="description_dark"> In diesem Schritt werden die Daten aus den operativen Systemen entnommen.
+							Bei Sylter Fisch stammen sie aus drei Quellen. Dem POS-System (Verkäufe), dem ERP-System 								(Produkt- und Bestandsdaten) und den Excel-Dateien aus dem Marketing (Kampagnen). Alle Daten 								werden als CSV-Dateien exportiert, da dieses Format leicht zu verarbeiten ist. Die Dateien werden in 							einem sogenannten Staging-Bereich abgelegt, wo sie später weiterverarbeitet werden können.
+						</p>
+
+						<p class="subtitle_dark">Transform (Datenbereinigung und Harmonisierung)</p>
+
+						<p class="description_dark">In der Transformationsphase werden die Daten geprüft, bereinigt und 								standardisiert.
+							Ziel ist es, saubere und konsistente Informationen für die Analyse zu erhalten.
+						</p>
+
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Die wichtigsten Schritte umfassen:</p>					
+							
+
+							<ul>
+								<li>Formatanpassung: Datumsformate werden standardisiert (z. B. „2025-06-10“).</li>
+
+								<li>Fehlerkorrektur: Nullwerte und Duplikate werden entfernt.</li>
+								
+								<li>Umsatzberechnung: Der Umsatz wird aus Menge und Einzelpreis berechnet.</li>
+							</ul>
+						</div>	
+						<p class="description_dark">Auf diese Weise entsteht kein Durcheinander hinsichtlich der Herkunft der 								Zahlen.</p>
+
+					
+						<p class="description_dark">Zur Veranschaulichung wurde ein kleines Python-Skript erstellt, das die 									Bereinigung automatisch durchführt. Durch dieses einfache Verfahren wird 									sichergestellt, dass alle Umsatzzahlen korrekt und nachvollziehbar sind.			
+						</p>
+
+						
+
+						<h5 class="subtitle_dark">BI-Prototyp</h5>
+				
+						<p class="description_dark">In diesem Kapitel beschreibe ich die praktische Umsetzung meines 								Business-Intelligence-Prototyps für das Unternehmen Sylter Fisch. Das Ziel war es, 								die theoretischen Grundlagen aus den vorherigen Kapiteln – insbesondere das Daten-								modell und den ETL-Prozess – in einer funktionierenden BI-Lösung zu demonstrieren. Ich arbeitete mit Python (Pandas) 								und Power BI.
+						</p>
+
+						<p class="description_dark">Alle Skripte, Datensätze und Screenshots sind in meinem GitHub-									Repository dokumentiert:<br>
+							<a href="https://github.com/Elli55/BI-Prototyp">https://github.com/Elli55/BI-Prototyp</a>
+						</p>
+
+						<h5 class="subtitle_dark">ETL-Implementierung mit Python</h5>
+
+						<p class="description_dark">Die Ausgangsdaten bestanden aus vier CSV-Dateien: verkauf.csv, 									produkt.csv, filiale.csv und kampagne.csv.  Ich verarbeitete diese Dateien in Google Colab mit 							Python, um sie zu bereinigen, zu standardisieren und für Power BI aufzubereiten.
+						</p>
+
+						<p class="ul-li-title">Ein Beispiel aus meinem Code:</p>
+
+						<p class="code-text">import pandas as pd <br>
+ 
+								verkauf = pd.read_csv("verkauf.csv") <br>
+								verkauf['Datum'] = pd.to_datetime(verkauf['Datum'], format='%Y-%m-%d') <br>
+								verkauf.dropna(inplace=True) <br>
+								verkauf.drop_duplicates(inplace=True) <br>
+								verkauf['Umsatz'] = verkauf['Menge'] * verkauf['Einzelpreis'] <br>
+								verkauf['Kampagne_Flag'] = verkauf['Datum'].between('2025-06-01', '2025-06-14')									
+						</p>
+
+						<p class="description_dark">Mit diesem ETL-Prozess wurden alle Daten automatisch bereinigt. Die 								automatische Umsatzberechnung war besonders wichtig, da sie manuelle Fehler verhindert. Ich 							habe die bereinigten Daten dann als neue Dateien gespeichert (produkte_clean, filialen_clean, 									verkauf_powerbi, Kampaniyalar_zr) und sie in Power BI importiert.
+						</p>
+
+					
+						<p class="subtitle_dark">Relationales Datenmodell</p>
+
+						<p class="description_dark">Das Datenmodell wurde in Power BI nach dem Sternschema-Prinzip 								aufgebaut, jedoch in einer kompakten, praxisorientierten Variante. Im Zentrum steht die Faktentabelle 								verkauf_powerbi, die alle Verkaufs- und Rabattinformationen enthält. Umliegend befinden sich 							drei Hauptdimensionen sowie eine ergänzende Kampagnentabelle, in der zusätzliche DAX-							basierte Kennzahlen gespeichert sind.
+						</p>
+
+			
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Die Beziehungen wurden in Power BI automatisch erkannt:</p>					
+							
+
+							<ul>
+								<li>produkte_clean[ProduktID] - verkauf_powerbi[ProduktID]</li>
+
+								<li>filialen_clean[FilialID] - verkauf_powerbi[FilialID]</li>
+								
+								<li>Kampaniyalar_zr[ProduktID] → verkauf_powerbi[ProduktID]</li>
+							</ul>
+						</div>	
+
+	
+						<p class="description_dark">Eine separate Zeitdimension (dim_date) wurde nicht erstellt, da das Datums-							feld direkt in die Faktentabelle integriert ist. Dadurch wird das Modell kompakter, bleibt aber 							dennoch vollständig für Analysen nach Zeitraum, Produkt, Region und Kampagne geeignet.
+						</p>
+
+						<p class="subtitle_dark">Datenladen und Validierung</p>
+			
+						<p class="description_dark">Nach der Bereinigung lud ich alle vier Dateien in Power BI. Die 								Beziehungen wurden automatisch erkannt und in der Modellansicht angezeigt.
+						</p>
+
+			
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/DataModel2.png"
+								alt="Datenmodell in Power BI"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Erste Seite des BI-Prototyps</figcaption>
+						</figure>
+
+						<p class="description_dark">Zur Überprüfung erstellte ich einfache DAX-Formeln, um sicherzustellen, dass alle 								Umsatzzahlen korrekt übertragen wurden:
+						</p>
+		
+						<p class="code-text">Umsatz_Total = SUM(verkauf_powerbi[Umsatz])<br>
+							Avg_Warenkorb = DIVIDE(SUM(verkauf_powerbi[Umsatz]),<br>
+							COUNTROWS(verkauf_powerbi))<br>
+						</p>
+
+						<p class="subtitle_dark">Visualisierung im Power BI Dashboard</p>
+
+						<p class="description_dark">Der fertige BI-Prototyp besteht aus vier Berichtsseiten, die 								unterschiedliche Analyseziele abdecken. Alle Seiten wurden nach den IBCS- und Hichert-								SUCCESS-Prinzipien gestaltet, um die Informationen klar und konsistent zu visualisieren.
+						</p>
+
+						<p class="subtitle_dark">Seite 1 - KPI-Übersicht</p>
+						
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Diese Seite dient als Management-Cockpit und zeigt die wichtigsten 									Leistungskennzahlen auf einen Blick:</p>					
+							
+
+							<ul>
+								<li>Gesamtumsatz</li>
+
+								<li>Durchschnittlicher Warenkorbwert</li>
+								
+								<li>Monatliches Umsatzwachstum (MoM)</li>
+
+								<li>Top 3 Produkte nach Umsatz</li>
+							</ul>
+						</div>	
+
+						<p class="ul-li-title">Beispiel-DAX-Formel für das monatliche Wachstum:</p>
+
+						<p class="code-text">Umsatz_MoM =<br>
+							VAR PrevMonth =<br>
+							CALCULATE([Umsatz_Total], DATEADD(verkauf_powerbi[Datum], -1, MONTH))<br>
+							RETURN DIVIDE([Umsatz_Total] - PrevMonth, PrevMonth)<br>
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/Side1.png"
+								alt="KPI-Übersicht im Power BI Dashboard"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Erste Seite des BI-Prototyps</figcaption>
+						</figure>
+						
+	
+						<p class="description_dark">Ein Liniendiagramm zeigt den Umsatztrend, und daneben liefern KPI-Karten 								schnelle Entscheidungsunterstützung. Diese Seite gibt der Geschäftsführung einen Überblick über den aktuellen 								Geschäftstrend.
+						</p>
+
+						
+						<p class="subtitle_dark">Seite 2 - Produktanalyse</p>
+
+						<p class="description_dark">Produkt_Umsatz = SUMX(verkauf_powerbi, verkauf_powerbi[Menge] * 									verkauf_powerbi[Einzelpreis])
+						</p>						
+
+						<p class="ul-li-title">Beispiel-DAX:</p>
+
+						<p class="code-text">Umsatz_Pro_Qm = DIVIDE(SUM(verkauf_powerbi[Umsatz]), 												SUM(filialen_clean[Flaeche_qm]))<br>
+						</p>
+				
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/Side2.png"
+								alt="Produktanalyse im Power BI Dashboard"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Zweite Seite des BI-Prototyps </figcaption>
+						</figure>
+
+						<p class="description_dark">Durch Filter (z. B. Kategorie oder Produktname) kann man leicht 								erkennen, welche Produkte den meisten Umsatz generieren oder saisonale Schwankungen zeigen.
+						</p>
+
+						<p class="subtitle_dark">Seite 3 - Geografische Analyse</p>
+
+						<p class="description_dark">Diese Seite zeigt regionale Unterschiede zwischen Filialen. Zu diesem 								Zweck wurde die Tabelle filialen_clean verwendet.
+						</p>
+
+						<div class="ul-with-title">							
+
+							<ul>
+								<li>Kartenvisualisierung: Umsatz pro Filiale</li>
+
+								<li>Tabelle: Umsatz pro Quadratmeter (Flaeche_qm)</li>
+								
+							</ul>
+						</div>	
+
+						<p class="ul-li-title">DAX-Formel:</p>
+
+						<p class="code_dark">Umsatz_Pro_Qm = DIVIDE(SUM(verkauf_powerbi[Umsatz]), 											SUM(filialen_clean[Flaeche_qm]))
+						</p>
+
+						<figure class="figur-for-fotos-center">
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/Side3.png"
+								alt="Geografische Analyse im Power BI Dashboard"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Dritte Seite des BI-Prototyps </figcaption>
+						</figure>
+
+						<p class="description_dark">Mit dieser Analyse wird sofort sichtbar, welche Regionen 								besser oder schwächer abschneiden. Dies ist besonders hilfreich für die Logistik und Standort-								optimierung.
+						</p>
+
+						<p class="subtitle_dark">Seite 4 - Kampagnenanalyse</p>
+
+						<p class="description_dark">Diese Seite analysiert den Erfolg von Rabattkampagnen. Verkäufe während einer 								Kampagne (Kampagne_Flag = TRUE) werden mit Verkäufen außerhalb von Kampagnen verglichen.
+						</p>
+
+						<p class="code-text">Kampagnen_Umsatz =<br>
+							CALCULATE(SUM(verkauf_powerbi[Umsatz]),<br>
+							verkauf_powerbi[Kampagne_Flag] = TRUE)<br><br>
+
+							NichtKampagnen_Umsatz =<br>
+							CALCULATE(SUM(verkauf_powerbi[Umsatz]),<br>
+							verkauf_powerbi[Kampagne_Flag] = FALSE)<br><br>
+
+							Rabatt_Durchschnitt = AVERAGE(Kampaniyalar_zr[Rabatt (%)])<br>
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/Side4.png"
+								alt="Kampagnenanalyse im Power BI Dashboard"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Vierte Seite des BI-Prototyps</figcaption>
+						</figure>
+
+						<p class="description_dark">Die Visualisierungen bestehen aus Säulendiagrammen, KPI-Karten und einer Produkt-								tabelle mit den besten Aktionsartikeln. Auf diese Weise kann das Marketingteam direkt sehen, 							welche Kampagnen tatsächlich zu Umsatzsteigerungen geführt haben.
+						</p>
+
+						
+					
+						<p class="subtitle_dark">Ergebnis und Nutzen</p>
+
+						<p class="description_dark">Der entwickelte BI-Prototyp für Sylter Fisch zeigt, wie operative 								Daten aus verschiedenen Quellen in einem kompakten, klar strukturierten Modell kombiniert werden können. 								Durch die Kombination von Python (für ETL) und Power BI (für die Visualisierung) entsteht ein flexibles 							System, das:
+						</p>
+
+						<div class="ul-with-title">							
+
+							<ul>
+								<li>Umsatzzahlen transparent darstellt,</li>
+
+								<li>regionale Unterschiede hervorhebt,</li>
+
+								<li>Kampagnen messbar macht,</li>
+
+								<li>datenbasierte Entscheidungen unterstützt.</li>
+								
+							</ul>
+						</div>	
+
+						<p class="description_dark">Das Projekt belegt, dass auch mit überschaubaren Ressourcen eine 									professionelle, agile BI-Lösung möglich ist – ein erster Schritt hin zu einer datengetriebenen 								Unternehmenskultur bei Sylter Fisch.
+						</p>
+
+						
+						
+	
+	
+						<h5 class="subtitle_dark">Reflexion und Antwort auf die Aufgabenstellung</h5>
+
+						<p class="description_dark">In dieser Fallstudie wurde gezeigt, wie ein Business-Intelligence-System 							für das Unternehmen Sylter Fisch aufgebaut werden kann. Ziel war es, eine Lösung zu entwickeln, die 								Verkaufsdaten aus verschiedenen Quellen kombiniert und dadurch datenbasierte Entscheidungen ermöglicht. 							Im Folgenden wird kurz reflektiert, wie die Aufgabenstellung erfüllt wurde und welche 								Ergebnisse erzielt wurden.
+						</p>
+
+						<p class="subtitle_dark">Identifikation der operativen Systeme:</p>
+
+						<p class="description_dark">Die drei verwendeten Quellen (POS, ERP und Marketing) wurden klar definiert 							und beschrieben. Die POS-Daten lieferten die Verkaufsinformationen, das ERP-System stellte die 							Produkt- und Filialdaten bereit, und die Marketing-Excel-Datei lieferte die Kampagnen. Damit 								wurde eine vollständige Grundlage für die spätere Analyse geschaffen.
+						</p>
+
+						<p class="subtitle_dark">Datenmodellierung:</p>
+
+						<p class="description_dark">Als logisches Modell wurde das Sternschema gewählt. Es enthält eine Faktentabelle 							für Verkaufsdaten und mehrere Dimensionstabellen (Produkt, Filiale, Datum, Kampagne). Diese 							Struktur wurde technisch in Power BI umgesetzt und ermöglicht klare und schnelle Auswertungen.
+						</p>
+
+						<p class="subtitle_dark">ETL-Prozess:</p>
+
+						<p class="description_dark">Der ETL-Prozess wurde mit Python (Pandas) umgesetzt. Die Daten wurden 							bereinigt, standardisiert und um zusätzliche Kennzahlen ergänzt (z. B. Umsatz, 								Kampagne_Flag). Der Code zeigt transparent, wie die Daten verarbeitet und für Power BI aufbereitet wurden.
+						</p>
+
+						<p class="subtitle_dark">Visualisierung und Analyse:</p>
+
+						<p class="description_dark">Das Power BI Dashboard besteht aus vier Seiten: KPI-Übersicht, Produkt-							analyse, geografische Analyse und Kampagnenanalyse. Jede Seite präsentiert unterschiedliche 								Perspektiven und ermöglicht datenbasierte Managemententscheidungen. Besonders der 								Vergleich der Filialumsätze und der Kampagnenleistung bietet einen hohen Mehrwert.
+						</p>
+
+						
+						<p class="subtitle_dark">Bewertung der Umsetzung:</p>
+
+						<p class="description_dark">Der gewählte Ansatz war bewusst pragmatisch und einfach umzusetzen. 							Python und Power BI ergänzen sich gut, um ein funktionierendes, agiles BI-System zu schaffen. 							Für eine zukünftige Version wäre die Nutzung einer SQL-Datenbank als physische Grundlage 							nützlich, um die Datenspeicherung noch professioneller zu gestalten.
+						</p>					
+
+					</div>
+
+			</section>	
+
+		</article>
+
+						
+	

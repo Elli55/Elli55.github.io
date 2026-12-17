@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="Power BI kadr dövriyyəsi paneli: məlumat modeli, HR göstəriciləri və dövriyyənin səbəblərini görünən edən çevik geri dönüş dövrələri.">
+	<title>Kadr Dövriyyəsi Paneli - Power BI | Elli</title>
+	<link rel="icon" href="../../elli.ico" type="image/x-icon">
+	<link rel="stylesheet" href="../../style.css" type="text/css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<article id="head" class="container_head">
+			<section class="description-text">
+				<h1>Alrahman Elli Verdiyev</h1>
+			</section>
+			<nav class="right">
+				<ul class="line_ul">
+					<li><a href="../index">Ana səhifə</a></li>
+					<li><a href="../about">Haqqımda</a></li>
+					<li><a href="../CaseStudies/AiBasedIelsCoursMarktAnalys">Nümunə Analizlər</a></li>
+					<li><a href="../Projects/EscVol">Layihələr/Proqramlar</a></li>
+				</ul>
+				<div class="lang-switch" aria-label="Dil">
+					<a href="/CaseStudies/Turnover" hreflang="en" lang="en" title="English" data-lang="en">EN</a>
+					<a href="/az/CaseStudies/Turnover" hreflang="az" lang="az" title="Azərbaycanca" data-lang="az" class="active-lang" aria-current="page">AZ</a>
+					<a href="/de/CaseStudies/Turnover" hreflang="de" lang="de" title="Deutsch" data-lang="de">DE</a>
+				</div>
+			</nav>
+		</article>
+	</header>
+
+	<main class="dark">
+		<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+					<a href="SocialBusiness" class="chois-template" >Sosial biznes kontenti</a>
+					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >AI əsaslı IELTS bazar analizi</a>
+					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
+					<a href="WhiskeyCase" class="chois-template" >Viski məhsulu</a>
+					<a href="Turnover" class="chois-template active-link">Kadr dövriyyəsi</a>
+					<a href="RecruitingKanban" class="chois-template" >Rekrutinq-Kanban</a>
+					<a href="SylterFish" class="chois-template" >Sylter Fish</a>
+
+				</section>
+
+				<section class="choised-content">
+					
+					<div class="content">
+						<h1 class="titles_dark"> Metod və Tətbiq: Kadr Dövriyyəsi Paneli (Power BI)</h1>
+
+						<p class="description_dark">İlk panelin (İcmal) praktik tətbiqi kadr dövriyyəsini görünən etməyi, eyni zamanda çevik elementləri 								inteqrasiya etməyi hədəfləyirdi. Məqsəd idarə oluna bilən səylə funksional HR panelinin necə hazırlana biləcəyini göstərmək idi. Proses üç hissədən ibarət idi: Python-da məlumat hazırlığı (ETL), Power BI-da aydın məlumat modelinin qurulması və ən mühüm əsas göstəricilərin 							vizuallaşdırılması. Bundan əlavə, çevik funksiyalar əlavə etdim: "What-If" 								parametri (“Target Attrition %”), Gap-to-Target metriki, sadə Risk Score və 								xəbərdarlıq göstəriciləri olan status kartı. Nəticədə panel iterativ şəkildə genişləndirildi 							və birinci sprintə uyğundur.						
+						</p>
+
+						<h5 class="subtitle_dark">Kaggle-da Məlumat Hazırlığı</h5>
+
+						<p class="description_dark">Məlumat mənbəyi olaraq Kaggle-dan açıq HR məlumat dəstindən istifadə etdim. Burada yaş, gəlir, şöbə və ya işdən çıxma statusu kimi işçi məlumatları var idi. Bir 							Kaggle notebook-da Python (Pandas və NumPy) ilə əsas məlumat təmizləmə addımları etdim.
+						</p>
+
+						<a href="https://www.kaggle.com/code/lrhmanelliverdiyev/turnover-seminararbeit-u-akademei" 								target="_blank">https://www.kaggle.com/code/lrhmanelliverdiyev/turnover-seminararbeit-u-							akademei
+						</a>
+
+						<div class="ul-with-title">
+							<p class="ul-li-title">Buraya aşağıdakılar daxil idi:</p>
+
+							<ul>
+								<li>Sonrakı emalı asanlaşdırmaq üçün sütun adlarının standartlaşdırılması</li>
+
+								<li>Müvafiq dəyişənlərin kateqoriyalara çevrilməsi</li>
+
+								<li>Yaş, iş stajı və gəlir aralıqlarının yaradılması</li>
+
+								<li>Həmçinin bayraqların yaradılması, məsələn işdən çıxma (0/1) və əlavə iş vaxtı (0/1) üçün								</li>
+							</ul>
+						</div>
+
+						<p class="description_dark">Nəticə təmizlənmiş hr_clean.csv faylı oldu və Power BI üçün əsas 							rolunu oynadı. Qeyd etmək vacibdir ki, Kaggle yalnız məlumat 								təmizlənməsi üçün istifadə olundu, vizuallaşdırma sonradan Power BI-da həyata keçirildi.
+						</p>
+		
+						
+						<h5 class="subtitle_dark">ETL Prosesi (Praktik Prosedur)</h5>
+
+						<p class="description_dark"> İşim üçün HR məlumatlarını Power BI-da sadə ETL prosesi ilə hazırladım. Əvvəlcə xam məlumatları Excel və ya CSV faylından Power BI-ya idxal etdim. Sonra 							sütun adlarını aydın və ardıcıl olması üçün adlandırdım, məsələn “EmpID,” 								“Attrition” və ya “OvertimeHours.” Bundan sonra məlumat növlərini tənzimlədim, 							yəni ədəd, mətn və ya tarix dəyəri olub-olmadığını. Növbəti addımda məlumatları təmizlədim. Bu o deməkdir 							ki, çatışmayan və ya yanlış dəyərləri çıxardım və ya düzəltdim. Sonra yeni 								dəyişənlər yaratdım, məsələn hansı işçilərin şirkətdən çıxdığını aydın görmək üçün “Attrition = 1” bayrağı. Bundan əlavə, müəyyən atributları qruplaşdırdım, məsələn əmək haqqı sinifləri və ya yaş 							qrupları. Bu, məlumatları müqayisə etməyi asanlaşdırır.
+						</p>
+
+						<p class="description_dark">Məlumat modeli də çox vacib idi. Bunun üçün fakt və ölçü cədvəlləri arasındakı əlaqəni göstərən 							ulduz sxemi qurdum. Nəhayət, məlumatları modelə yüklədim və sonra panellərdə 							vizuallaşdırmalar və təhlillər yarada bildim.
+						</p>
+
+						
+							
+						<h5 class="subtitle_dark">Power BI-da Məlumat Modeli</h5>
+						
+
+						<p class="description_dark">Təmizlənmiş CSV faylını Power BI-ya idxal etdikdən sonra ulduz 								sxemi qurdum. Mərkəzi fakt cədvəli (Fact_HR) bütün işçi məlumatlarını ehtiva edir. Bundan əlavə, 								ölçü cədvəlləri yaratdım, məsələn Dim_Department, Dim_JobRole, Dim_AgeBand, 								Dim_TenureBand və Dim_IncomeBand.
+						</p>
+
+						<p class="description_dark">Əlaqələr (1: n) kimi yaradıldı. Yaş və staj 								aralıqları üçün sıralama üçün köməkçi sütunlar əlavə etdim, buna görə də bəzi vizuallaşdırmalarda sıra 							əl ilə tənzimlənməli oldu. Bu yanaşma modeli aydın və eyni zamanda 							çevik edir. Kiçik bir _Measures cədvəli də var. O, bilərəkdən əlaqəsiz yaradılıb və 							yalnız bütün DAX ölçüləri üçün konteyner rolunu oynayır. Yer tutucu sütun 							gizlədilib; hesabatda yalnız ölçülər görünür. Bu, modeli aydın saxlayır və 								eyni zamanda çevik edir.
+						</p>
+			
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/DataModel.png"
+								alt="Ulduz sxemli məlumat modeli"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> HR məlumat modelinin ulduz sxemi. </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark"> Əsas Göstəricilər (DAX)</h5>
+
+						<div class="ul-with-title">
+							<p class="ul-li-title"> Təhlil üçün DAX ilə mərkəzi əsas göstəriciləri hesabladım. 									Bunlara aşağıdakılar daxildir:</p>
+
+							<ul>
+								<li>Headcount = Ümumi işçi sayı</li>
+
+								<li>Attrition Count = İşdən çıxmış işçilərin sayı</li>
+
+								<li>Attrition Rate = İşdən çıxmış işçilərin ümumi işçilərə nisbəti</li>
+
+								<li>Overtime Rate = Əlavə iş vaxtı olan işçilərin payı</li>
+
+								<li>Avg Income = Orta aylıq gəlir.</li>
+							</ul>
+						</div>
+
+						<p class="description_dark">Bu əsas göstəricilər həm ümumi icmal, həm də şöbələr, vəzifələr və ya işçi qrupları üzrə ətraflı 								təhlillər imkanı verir.
+						</p>
+
+<h5 class="subtitle_dark">Power BI-da Hesabat Səhifələri</h5>
+
+						<p class="description_dark"> Panel üç səhifədən ibarətdir.</p>
+				
+						<p class="description_dark">İcmal: Mərkəzi əsas göstəricilərə (Headcount, 								Attrition Rate, Overtime Rate, Avg Income) əlavə olaraq çevik genişləndirmələr inteqrasiya edildi. Bunlara 								işdən çıxma hədəfi üçün What-If parametri, Gap-to-Target 								əsas göstəricisi, sadə Risk Score və status kartı daxildir. Bu yolla dövriyyə yalnız təsvir olunmur, 								həm də hədəf dəyərlərlə müqayisə edilir və risk göstəriciləri ilə əlaqələndirilir.
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side1.png"
+								alt="Power BI-da öz təsvirim"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Hesabat səhifəsi 1: İcmal / Mənbə: Power BI-da öz 								təsvirim (bax: GitHub 2025). </figcaption>
+						</figure>
+	
+
+						<p class="description_dark">Dərin Təhlil (Decomposition Tree): Burada işdən çıxma dərəcəsi 								müxtəlif təsir amillərinə (məs., şöbə, əlavə iş vaxtı, gəlir, staj) uyğun addım-addım bölünə bilərdi. Təhlilin sərbəst kəşfiyyatlı qalması üçün slicer-lər bilərəkdən azaldıldı.  Bundan əlavə, hədəf dəyərlərin 								itməməsi üçün iki kiçik KPI (Attrition Rate və Gap-to-Target) görünən qaldı. Bu, 							interaktiv kəşfiyyatın çevik ideyasını aydın əks etdirir.
+						</P>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side2.png"
+								alt="Power BI-da öz təsvirim"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Hesabat səhifəsi 2: Dərin təhlil (bölmə ağacı). / 								Mənbə: Power BI-da öz təsvirim (bax: GitHub 2025). </figcaption>
+						</figure>
+
+		
+						<p class="description_dark">Qərar Dəstəyi (Genişləndirilmiş Drillthrough): Üçüncü səhifə 							çevik qərar panelinə genişləndirildi. Şöbə üzrə ətraflı təhlillərə əlavə olaraq, o, 								fərqli vəziyyətləri simulyasiya edən üç ssenari düyməsini (Status Quo, Overtime-Cap, Onboarding-Boost) ehtiva edir. Tövsiyə kartı avtomatik olaraq təkliflər təqdim edir 							(məs., əlavə iş vaxtını məhdudlaşdırın, onboarding-i gücləndirin). Cədvəl yeni “Risk Score” ölçüsü əsasında ən yüksək 5 riskli vəzifəni göstərir. Demoqrafik vizuallaşdırmalar (yaş, staj) dərhal 								seçilmiş ssenariyə uyğunlaşır. Bu, bu səhifəni Çevik BI-ın ən aydın nümunəsi edir. 
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side3.png"
+								alt="Power BI-da öz təsvirim"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Hesabat səhifəsi 3: Drillthrough – Şöbə Detalı. / 								Mənbə: Power BI-da öz təsvirim (bax: GitHub 2025) </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark">Təsviri Nəticələr</h5>
+
+						<p class="description_dark">Panel ədəbiyyatda da təsvir olunan tipik kadr dövriyyəsi 								nümunələrini göstərir. Gənc işçilər (məs., 18–25 yaş 								aralığında) və qısa təşkilati staja malik şəxslər (≤ 1 il) əhəmiyyətli dərəcədə yüksək 							çıxış dərəcəsinə malikdir. Əlavə iş vaxtı müntəzəm yerinə yetirildikdə də risk artır. Satış sahəsindəki 							vəzifələr xüsusilə təsirlənir.
+						</p>
+
+						<p class="description_dark">Burada yeni olan o idi ki, nəticələr yalnız 								təsviri şəkildə görünmür, həm də çevik elementlərlə əlaqələndirilirdi. What-If parametri ilə 							dövriyyə üçün hədəf dəyər təyin etmək olurdu və Gap-to-Target metriki dərhal 							faktiki ilə hədəf arasındakı sapmanı göstərirdi. Sadə Risk Score əlavə iş vaxtı, staj və gəlir kimi amilləri birləşdirirdi və bununla da risk seqmentlərini aydın tanınan edirdi. Beləliklə, 							sırf təsviri təhlil yalnız nümunələri müəyyən edən deyil, həm də qərar qəbulu üçün imkanlar açan çevik alətə çevrildi. 
+						</p>						
+
+					</div>
+
+			</section>	
+
+		</article>
+
+	</main>
+
+	<article id="contact" class="container_dark">
+		<section>
+			<h1>Sualınız var?</h1>
+		</section>
+
+		<section class="center">
+			<ul class="contact_ul">
+				<li>
+					<a href="mailto:mr.elrehman@gmail.com" class="icon-link" aria-label="Email">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M2 4h20v16H2V4zm2 2v.511l8 5.334 8-5.334V6H4zm16 12V8.489l-8 5.334-8-5.334V18h16z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.linkedin.com/in/alrahman-elli-verdiyev/" target="_blank" class="icon-link" aria-label="LinkedIn">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M20.45 20.45h-3.554v-5.568c0-1.328-.027-3.037-1.851-3.037-1.853 0-2.136 1.446-2.136 2.939v5.666H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.851 3.369-1.851 3.602 0 4.267 2.37 4.267 5.455v6.285zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.999 20.45H3.674V9h3.325v11.45z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://github.com/Elli55" target="_blank" class="icon-link" aria-label="GitHub">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.205 11.385c.6.111.82-.261.82-.579 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.609-4.042-1.609-.546-1.386-1.333-1.754-1.333-1.754-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.418-1.305.761-1.605-2.665-.303-5.466-1.333-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.49 11.49 0 016.006 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.805 5.625-5.475 5.921.43.37.814 1.102.814 2.222 0 1.606-.014 2.901-.014 3.296 0 .321.216.694.825.576A12.003 12.003 0 0024 12c0-6.63-5.37-12-12-12z"/>
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</section>
+
+		<section>
+			<h1>Alrahman Elli Verdiyev</h1>
+		</section>
+	</article>
+
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-HW5HM89F5T"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-HW5HM89F5T');
+	</script>
+
+	<!-- Dil seçimi: son seçilmiş dil yadda saxlanılır və yalnız əsas EN səhifəsi açılanda həmin dilə yönləndirir -->
+	<script>
+		(function () {
+			try {
+				var links = document.querySelectorAll('.lang-switch a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function () {
+						localStorage.setItem('elli_lang', this.getAttribute('data-lang'));
+					});
+				}
+				var saved = localStorage.getItem('elli_lang');
+				var isEnglishIndex = 'az' === 'en' && 'CaseStudies/Turnover.html' === 'index.html';
+				var isRootPath = location.pathname === '/' || location.pathname === '/index' || location.pathname === '/index.html';
+				if (isEnglishIndex && isRootPath && (saved === 'az' || saved === 'de')) {
+					window.location.replace(saved === 'az' ? '/az/' : '/de/');
+				}
+			} catch (e) {}
+		})();
+	</script>
+</body>
+</html>

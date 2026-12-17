@@ -832,9 +832,33 @@ a {
 	color: #fff;	
 }
 
+/* --Dil secicisi / Language switcher-- */
 
+.lang-switch {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.4rem;
+	margin-top: 0.5rem;
+}
 
+.lang-switch a {
+	font-family: 'Montserrat', sans-serif;
+	font-weight: 600;
+	font-size: 0.9rem;
+	line-height: 1.2;
+	color: #3A783C;
+	text-decoration: none;
+	border: 1px solid #3A783C;
+	border-radius: 6px;
+	padding: 0.2rem 0.5rem;
+}
 
+.lang-switch a:hover {
+	background-color: #3A783C;
+	color: #fff;
+}
 
-
-
+.lang-switch a.active-lang {
+	background-color: #3A783C;
+	color: #fff;
+}

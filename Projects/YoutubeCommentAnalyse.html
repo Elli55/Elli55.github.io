@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-
 <html lang="en-GB">
-
 <head>
 	<meta charset="UTF-8">
-	<meta name="description" content="Elli's Projects">
-	<title>Progressing App - Desktop Finance Tool | Elli</title>
-	<link rel="stylesheet" href="../style.css" type="text/css">
+	<meta name="description" content="AI-assisted analysis of YouTube comments: a data collection pipeline, sentiment and topic analysis built as a terminal application.">
+	<title>YouTube Comment Analysis - Terminal App | Elli</title>
 	<link rel="icon" href="../elli.ico" type="image/x-icon">
-
+	<link rel="stylesheet" href="../style.css" type="text/css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-	
 <body>
-
 	<header>
 		<article id="head" class="container_head">
 			<section class="description-text">
@@ -20,18 +19,21 @@
 			</section>
 			<nav class="right">
 				<ul class="line_ul">
-					<li><a href="../index.html">Home</a></li>
-					<li><a href="../about.html">About</a></li>	
-					<li><a href="../CaseStudies/WhiskeyCase.html">Case Stadiess</a></li>
-					<li><a href="YoutubeCommentAnalyse.html">Projects/Programs</a></li>
-					
+					<li><a href="../index">Home</a></li>
+					<li><a href="../about">About</a></li>
+					<li><a href="../CaseStudies/AiBasedIelsCoursMarktAnalys">Case Studies</a></li>
+					<li><a href="../Projects/EscVol">Projects/Programs</a></li>
 				</ul>
+				<div class="lang-switch" aria-label="Language">
+					<a href="/Projects/YoutubeCommentAnalyse" hreflang="en" lang="en" title="English" data-lang="en" class="active-lang" aria-current="page">EN</a>
+					<a href="/az/Projects/YoutubeCommentAnalyse" hreflang="az" lang="az" title="Azərbaycanca" data-lang="az">AZ</a>
+					<a href="/de/Projects/YoutubeCommentAnalyse" hreflang="de" lang="de" title="Deutsch" data-lang="de">DE</a>
+				</div>
 			</nav>
 		</article>
-					
 	</header>
 
-		<main class="dark">
+	<main class="dark">
 			<article id="board" class="container_dark">
 				<section class="name-of-choised-content">
 
@@ -75,7 +77,6 @@
 						<p class="description_dark">First, the algorithm performs a YouTube search using the 'keywords' 							it has received from you. It then shares the relevant video results with you and also 								keeps them ready in a 'stack'. After, it analyses the categories to which these videos 								belong and shows them to you. This is because sometimes the same keyword can yield videos 							from very different and unrelated categories. If you wish, you can remove certain 								categories from the search. After this, the comments for the videos in the remaining 								categories are collected. The collected comments then undergo several stages of logical 							cleaning to ensure that unnecessary or meaningless comments do not interfere with the 								AI's analysis. The cleaned-up comments are sent to the AI in batches of 500 , and the 								result of each 'branch' is written to a text file. You can see the address and name of 								that file in the terminal. After this, the txt file containing the results of all the 								branches is sent to the AI again, and the final overall result is analysed. It should be 							noted that all prompts sent to the AI are pre-templated and are fully customised to your 							topic with a few parameters provided by you.
 						</p>
 
-
 						<p  class="description_dark">To launch the application, you simply need to run the main Python 								file. After that, questions will appear in the terminal, giving you the chance to select 							the 'keywords', 'country', 'language', 'categories', 'objects', and 'topic'. With all 								these inputs, the algorithm automatically gathers the most suitable comments for you and 							also prepares the most optimal prompt for the AI. 
 						</p>
 
@@ -87,7 +88,7 @@
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Projects/YoutubeTerminalApp/screen_youtube_1.png"
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_1.png"
 								alt="Desktop App"
   								loading="lazy"
   								decoding="async">
@@ -95,11 +96,10 @@
 							<figcaption class="description-text">1. Just configuration and start </figcaption>
 						</figure>
 
-
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Projects/YoutubeTerminalApp/screen_youtube_2.png"
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_2.png"
 								alt="Desktop App"
   								loading="lazy"
   								decoding="async">
@@ -107,11 +107,10 @@
 							<figcaption class="description-text">2. Chosing the ordner and max result count 									</figcaption>
 						</figure>
 
-
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Projects/YoutubeTerminalApp/screen_youtube_3.png"
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_3.png"
 								alt="Desktop App"
   								loading="lazy"
   								decoding="async">
@@ -122,7 +121,7 @@
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Projects/YoutubeTerminalApp/screen_youtube_4.png"
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_4.png"
 								alt="Terminal App"
   								loading="lazy"
   								decoding="async">
@@ -133,7 +132,7 @@
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Projects/YoutubeTerminalApp/screen_youtube_5.png"
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_5.png"
 								alt="Terminal App"
   								loading="lazy"
   								decoding="async">
@@ -144,7 +143,7 @@
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Projects/YoutubeTerminalApp/screen_youtube_6.png"
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_6.png"
 								alt="Terminal App"
   								loading="lazy"
   								decoding="async">
@@ -155,7 +154,7 @@
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Projects/YoutubeTerminalApp/screen_youtube_7.png"
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_7.png"
 								alt="Terminal App"
   								loading="lazy"
   								decoding="async">
@@ -174,7 +173,6 @@
 						</p>
 
 						<p class="code-text"># Overall Public Awareness</p>
-
 
 						<p class="code-text"> Public awareness and understanding of Python tutorials are generally high 							regarding introductory mechanics, though proficiency varies significantly across user 								groups.
 						</p>
@@ -225,13 +223,12 @@
 							attendance notes, and organizational indexes.
 						</p>
 
-						<p class="code-text">- **Negative Attitudes (<1%–10%):** Primarily focused on setup roadblocks, 							technical frustration, or criticism of structural issues (e.g., audio problems or broken 							links).
+						<p class="code-text">- **Negative Attitudes (&lt;1%–10%):** Primarily focused on setup roadblocks, 							technical frustration, or criticism of structural issues (e.g., audio problems or broken 							links).
 						</p>
 
 						<p>---</p>
 
 						<p class="code-text"># Cross-Branch Theme Synthesis</p>
-
 
 						<p class="code-text">The data reveals several dominant themes that appear consistently across 								multiple branch reports:
 						</p>
@@ -398,72 +395,72 @@
 				</section>
 			</article>
 
-			<article id="contact" class="container_dark">
-			
-				<section >	
-  					<h1>Have a question?</h1>
-				</section>	
-		
-			
-				<section class="center">
-  					<ul class="contact_ul">
+	</main>
 
- 					<li>
- 					   	<a href="mailto:mr.elrehman@gmail.com" class="icon-link" aria-label="Email">
-        						<svg class="icon" viewBox="0 0 24 24">
-       						<path d="M2 4h20v16H2V4zm2 2v.511l8 5.334 8-5.334V6H4zm16 12V8.489l-8 5.334-8-5.334V18h16z"/>
-        					</svg>
-      						</a>
-    					</li>
+	<article id="contact" class="container_dark">
+		<section>
+			<h1>Have a question?</h1>
+		</section>
 
-    					<li>
-      						<a href="https://www.linkedin.com/in/alrahman-elli-verdiyev/" target="_blank" class="icon-link" 								aria-label="LinkedIn">
-        						<svg class="icon" viewBox="0 0 24 24">
-        					<path d="M20.45 20.45h-3.554v-5.568c0-1.328-.027-3.037-1.851-3.037-1.853 0-2.136 1.446-2.136 								2.939v5.666H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.851 3.369-1.851 3.602 0 4.267 2.37 							4.267 5.455v6.285zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.999 								20.45H3.674V9h3.325v11.45z"/>
-        					</svg>
-      						</a>
-    					</li>
-	
-    					<li>
-      						<a href="https://github.com/Elli55" target="_blank" class="icon-link" aria-label="GitHub">
-        					<svg class="icon" viewBox="0 0 24 24">
-          						<path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.205 11.385c.6.111.82-.261.82-.579 			0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.609-4.042-1.609-.546-1.386-1.333-1.754-1.333-1.754-1.09-.745.083-.729.083-.729 							1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 								3.492.998.108-.775.418-1.305.761-1.605-2.665-.303-5.466-1.333-5.466-5.93 0-1.31.469-2.381 											1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.49 11.49 0 016.006 			0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.805 5.625-5.475 							5.921.43.37.814 1.102.814 2.222 0 1.606-.014 2.901-.014 3.296 0 .321.216.694.825.576A12.003 			12.003 0 0024 12c0-6.63-5.37-12-12-12z"/>
-        					</svg>
-      						</a>
-    					</li>
+		<section class="center">
+			<ul class="contact_ul">
+				<li>
+					<a href="mailto:mr.elrehman@gmail.com" class="icon-link" aria-label="Email">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M2 4h20v16H2V4zm2 2v.511l8 5.334 8-5.334V6H4zm16 12V8.489l-8 5.334-8-5.334V18h16z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.linkedin.com/in/alrahman-elli-verdiyev/" target="_blank" class="icon-link" aria-label="LinkedIn">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M20.45 20.45h-3.554v-5.568c0-1.328-.027-3.037-1.851-3.037-1.853 0-2.136 1.446-2.136 2.939v5.666H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.851 3.369-1.851 3.602 0 4.267 2.37 4.267 5.455v6.285zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.999 20.45H3.674V9h3.325v11.45z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://github.com/Elli55" target="_blank" class="icon-link" aria-label="GitHub">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.205 11.385c.6.111.82-.261.82-.579 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.609-4.042-1.609-.546-1.386-1.333-1.754-1.333-1.754-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.418-1.305.761-1.605-2.665-.303-5.466-1.333-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.49 11.49 0 016.006 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.805 5.625-5.475 5.921.43.37.814 1.102.814 2.222 0 1.606-.014 2.901-.014 3.296 0 .321.216.694.825.576A12.003 12.003 0 0024 12c0-6.63-5.37-12-12-12z"/>
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</section>
 
-  				</ul>
-				</section>
-
-		
-			
-				<section>	
-					<h1> Alrahman Elli Verdiyev</h1>
-				</section>
-			</article>
+		<section>
+			<h1>Alrahman Elli Verdiyev</h1>
+		</section>
+	</article>
 
 
-		</main>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-HW5HM89F5T"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-HW5HM89F5T');
+	</script>
 
-
-
-	<!-- Google tag (gtag.js) --> 
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-HW5HM89F5T"></script> 
-
-	<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-HW5HM89F5T'); </script>
-
-
-
+	<!-- Dil seçimi: son seçilmiş dil yadda saxlanılır və yalnız əsas EN səhifəsi açılanda həmin dilə yönləndirir -->
+	<script>
+		(function () {
+			try {
+				var links = document.querySelectorAll('.lang-switch a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function () {
+						localStorage.setItem('elli_lang', this.getAttribute('data-lang'));
+					});
+				}
+				var saved = localStorage.getItem('elli_lang');
+				var isEnglishIndex = 'en' === 'en' && 'Projects/YoutubeCommentAnalyse.html' === 'index.html';
+				var isRootPath = location.pathname === '/' || location.pathname === '/index' || location.pathname === '/index.html';
+				if (isEnglishIndex && isRootPath && (saved === 'az' || saved === 'de')) {
+					window.location.replace(saved === 'az' ? '/az/' : '/de/');
+				}
+			} catch (e) {}
+		})();
+	</script>
 </body>
-				
-
-						
 </html>
-
-
-
-
-
-
-
-

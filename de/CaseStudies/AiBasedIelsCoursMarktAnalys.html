@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="Fallstudie zum Markteintritt für einen KI-gestützten IELTS-Vorbereitungskurs: Google-Trends-, YouTube- und Udemy-Daten, analysiert mit einer Python-Pipeline und Gemini.">
+	<title>KI-basierte IELTS-Markteintrittsanalyse – Fallstudie | Elli</title>
+	<link rel="icon" href="../../elli.ico" type="image/x-icon">
+	<link rel="stylesheet" href="../../style.css" type="text/css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<article id="head" class="container_head">
+			<section class="description-text">
+				<h1>Alrahman Elli Verdiyev</h1>
+			</section>
+			<nav class="right">
+				<ul class="line_ul">
+					<li><a href="../index">Startseite</a></li>
+					<li><a href="../about">Über mich</a></li>
+					<li><a href="../CaseStudies/AiBasedIelsCoursMarktAnalys">Fallstudien</a></li>
+					<li><a href="../Projects/EscVol">Projekte/Programme</a></li>
+				</ul>
+				<div class="lang-switch" aria-label="Sprache">
+					<a href="/CaseStudies/AiBasedIelsCoursMarktAnalys" hreflang="en" lang="en" title="English" data-lang="en">EN</a>
+					<a href="/az/CaseStudies/AiBasedIelsCoursMarktAnalys" hreflang="az" lang="az" title="Azərbaycanca" data-lang="az">AZ</a>
+					<a href="/de/CaseStudies/AiBasedIelsCoursMarktAnalys" hreflang="de" lang="de" title="Deutsch" data-lang="de" class="active-lang" aria-current="page">DE</a>
+				</div>
+			</nav>
+		</article>
+	</header>
+
+	<main class="dark">
+		<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+					<a href="SocialBusiness" class="chois-template" >Social-Business-Inhalte</a>
+					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template active-link" >KI-basierte IELTS-Marktanalyse</a>
+					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
+					<a href="WhiskeyCase" class="chois-template" >Whiskey-Produkt</a>
+					<a href="Turnover" class="chois-template">Mitarbeiterfluktuation</a>
+					<a href="RecruitingKanban" class="chois-template " >Recruiting-Kanban</a>
+					<a href="SylterFish" class="chois-template" >Sylter Fisch</a>
+
+				</section>
+
+				<section class="choised-content">
+					
+					<div class="content">
+
+						
+						<h1 class="titles_dark">Markteintrittsanalyse: KI-gestützte IELTS-Vorbereitung</h1>
+
+						
+						<h5 class="subtitle_dark">Abschnitt 1. Problemstellung</h5>
+
+						<p class="subtitle_dark_3">Kunde: <span class="description_dark"> Unabhängiger Kursersteller 								(anonymisiert)</span> </p>
+
+						<p class="subtitle_dark_3">Erhebung durchgeführt: <span class="description_dark">März 2026</span>								</p>
+
+						<p class="subtitle_dark_3">Analyse: <span class="description_dark">Marktanalyse</span></p>
+
+						<p class="description_dark">Der Kunde musste eine Geschäftsfrage klären, bevor er in die Kursproduktion investierte: Gibt es eine echte, monetarisierbare Nachfrage nach einem KI-gestützten IELTS-Vorbereitungskurs – und was braucht diese Zielgruppe tatsächlich? Die Entscheidung, mit Nutzertests, Werbung oder einer vollständigen Produktion weiterzumachen, hing vollständig von der Antwort ab. Der Kurs sollte als Produkt für Selbstentwicklung und Produktivität positioniert werden, nicht als Sprachschule.
+						</p>
+
+						<div class="ul-with-title">
+							<p class="ul-li-title">Drei Entscheidungen brauchten Belege:</p>
+
+						<ul>
+							<li>Wächst der Markt oder ist er gesättigt?</li>
+							<li>Was sind die genauen Pain Points zahlender Lernender?</li>
+							<li>Welche Plattform und welche Positionierung bieten den besten Einstiegspunkt?</li>
+						</ul></div>
+
+						<p class="subtitle_dark_2">Technischer Überblick</p>
+
+						<p class="description_dark">
+							Diese Untersuchung basierte auf einer eigens entwickelten Python-Pipeline. Datenerhebung, Bereinigung und KI-Analyse wurden jeweils von eigenen Skripten übernommen – keine Research-Tools von Drittanbietern und keine manuelle Aggregation.
+						</p>
+
+						<p class="description_dark">
+							Vollständige Codebasis: <a href="https://github.com/Elli55/ielts-with-ai-market-research" 								target="_blank" >github.com/Elli55/ielts-with-ai-market-research</a></p>
+
+						<div class="ul-with-title">
+    						<p class="ul-li-title">Pipeline-Dateien:</p>
+							<ul>
+								<li><span class="code-text">config.py</span> — Zentrale Konfiguration</li>
+	        
+								<li><span class="code-text">scram_google_trends_statistic.py</span> — Google 									Trends-Zeitreihe</li>
+        
+								<li><span class="code-text">scram_google_trends_topics_and_risig.py</span> — 									Verwandte Suchanfragen</li>
+        
+								<li><span class="code-text">scram_youtube.py</span> — Sammler für YouTube-Videostatistiken 									</li>
+        
+								<li><span class="code-text">youtube_comment_total.py</span> — Sammler für den vollständigen 									Kommentar-Datensatz</li>
+        
+								<li><span class="code-text">youtube_comment_ai.py</span> — Sammler für KI-gefilterte 									Kommentare</li>
+        
+								<li><span class="code-text">ai_analys_youtube.py</span> — Gemini-Batch-Analyse — 								YouTube</li>
+        
+								<li><span class="code-text">ai_analys_udemy.py</span> — Gemini-Analyse — 									Udemy</li>
+    
+							</ul>
+						</div>
+
+					
+						<h5 class="subtitle_dark">Abschnitt 2. Forschungsstrategie</h5>
+
+						<p class="subtitle_dark_3">Vier Quellen. Jede beantwortete eine andere Geschäftsfrage.</p>
+
+						<p class="description_dark">Google Trends bildete die Suchnachfrage über 12 Monate ab und zeigte, wann KI in großem Umfang im IELTS-Umfeld auftauchte – ein entscheidendes Timing-Signal für die Launch-Entscheidung des Kunden. Verwandte Suchanfragen offenbarten angrenzende Interessen der Zielgruppe und informierten sowohl die Positionierung als auch die Content-Architektur.
+						</p>
+
+						<p class="description_dark">YouTube lieferte ungefiltertes, öffentliches Nutzerverhalten. IELTS-Lernende dokumentieren in Kommentarbereichen echte Misserfolge und konkrete Frustrationen – qualitative Daten, die Umfragen selten erfassen. Videostatistiken zeigten, welche Content-Formate Engagement erzeugen, und machten Lücken im bestehenden Angebot sichtbar.
+						</p>
+
+						<p class="description_dark">Udemy diente als kommerzieller Benchmark. Kommentare von zahlenden Kunden – nicht nur von Zuschauern – gaben direkten Einblick in Kauferwartungen und Produktenttäuschungen auf genau der Plattform, auf die der Kunde zielt. 
+						</p>
+
+						<p class="description_dark">Die Google Gemini API verarbeitete über 3.000 gesammelte Kommentare systematisch. Bei diesem Umfang führt manuelle Analyse zu Inkonsistenzen. Die Batch-Verarbeitung stellte sicher, dass jeder Kommentar das gleiche analytische Gewicht erhielt. Alle KI-Ergebnisse wurden geprüft und interpretiert, bevor Schlussfolgerungen gezogen wurden.
+						</p>
+						
+						
+
+						<h5 class="subtitle_dark">Abschnitt 3. Suchnachfrage – Was sagt der Markt?</h5>
+
+						<p class="subtitle_dark_2">Befund 1. Verwandte Suchanfragen – Was will die Zielgruppe?</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/AiBasedIelsMarktAnalys/related_quers.png"
+								alt="Google-Trends-Suchanfragen zu KI-basiertem IELTS"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Wer nach „AI based IELTS“ sucht, sucht auch 								nach „ielts online course free“, „preparation for ielts“ und „best ielts course 								online“.</figcaption>
+						</figure>
+
+						<p class="description_dark">Das zeigt zwei Dinge. Erstens wollen die Menschen einen Kurs, nicht nur Informationen. Zweitens hat das Keyword „free“ ein sehr hohes Suchvolumen. Der Kurs wird kostenpflichtig sein, aber es ist gut, etwas Kostenloses im Kurs zu integrieren. Zum Beispiel: Template, Prompt-Paket oder Checkliste. Wenn wir im Titel oder in der Beschreibung schreiben, dass der Kurs „kostenlose“ Materialien enthält, klicken mehr Menschen. Das Wort „free“ wirkt auch psychologisch. Wenn Menschen „free inside“ sehen, wirkt der Kurs wertvoller. Das kann die Klicks und auch die Verkäufe erhöhen. Deshalb sollte die Preisstrategie diesen Punkt ebenfalls berücksichtigen. 
+						</p>
+
+						<p class="description_dark">Traditionelle IELTS-Suchen – Saisonalitätssignal</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/AiBasedIelsMarktAnalys/traditional_searchs.png"
+								alt="Saisonaler Verlauf traditioneller IELTS-Suchanfragen" 
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Suchen wie „IELTS preparation“ und „IELTS online 								course“ erreichen von Mai bis August ihren Höchststand.</figcaption>
+						</figure>
+						
+
+						<p class="description_dark">Im Winter ist die Suche geringer. Das liegt daran, dass in dieser Zeit die Bewerbungsphase der Universitäten liegt. Für das Marketing sollte die Promotion im März oder April beginnen. Dann ist der Kurs fertig, wenn die Nachfrage steigt. Diese Saisonalität ist auch für den Content-Plan nützlich. Botschaften wie „3 Monate vor der Prüfung“ oder „die letzten Wochen vor dem IELTS“ funktionieren in dieser Zeit besser. 
+						</p>
+
+						<p class="description_dark">KI-basierte IELTS-Suchen – der Trend beginnt</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/AiBasedIelsMarktAnalys/ai_based_searchs.png"
+								alt="Wachsende Suchanfragen zu KI-basiertem IELTS" 
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> „AI for IELTS“, „IELTS writing with AI“ und „IELTS 								reading with AI“ .</figcaption>
+						</figure>
+			
+						<p class="description_dark"> Suchen wie „AI for IELTS“, „IELTS writing with AI“ und „IELTS 								reading with AI“ beginnen in der zweiten Hälfte von 2025 zu wachsen. Der Trend ist noch nicht stabil, aber die Richtung ist klar. YouTube-Videos zu diesem Thema starteten zur gleichen Zeit. Das bedeutet, dass Content-Creator bereits beginnen, Nachfrage aufzubauen, aber der Markt ist noch nicht gesättigt.
+						</p>
+
+						<p class="subtitle_dark_2">Befund 2. YouTube-Wettbewerbslandschaft</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/AiBasedIelsMarktAnalys/table_for_youtube.png"
+								alt="YouTube-Wettbewerbsstatistik zu IELTS-Videos"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Videostatistiken – Größe der Nachfrage.</figcaption>
+						</figure>
+
+						<p class="description_dark">Erstens wird das Keyword „free“ systematisch in Titeln verwendet – „Best 								Free IELTS websites“, „Register for the FREE IELTS Course“, „How I prepare IELTS for 								FREE“. Das bestätigt das Signal, das wir in Google Trends gesehen haben: Die Zielgruppe sucht nach kostenlosen Ressourcen, und Content-Creator setzen dieses Wort bewusst in ihre Titel. 								Zweitens konzentriert sich der bestehende Wettbewerb im KI-Thema fast vollständig auf 							ChatGPT – „ChatGPT Scoring IELTS Task 2“, „How I Scored 8.5 Using ChatGPT“, „ChatGPT vs. 							IELTS Examiner“. Es gibt keinen starken Wettbewerber, der um Gemini, Claude oder eine 								strukturierte Prompt-Methodik aufgebaut ist. Diese Lücke ist eine direkte Chance zur Differenzierung.
+						</p>
+
+						<p class="description_dark">Videos, die bei den wichtigsten IELTS-Keywords erscheinen, haben insgesamt mehr als 16 							Millionen Aufrufe, 422K Likes und 9.596 Kommentare gesammelt. Diese Zahlen zeigen deutlich die 								Größe der Nachfrage im Markt. Zwei Schlussfolgerungen lassen sich direkt aus der Tabelle ablesen.
+						</p>
+
+						<p class="description_dark">Kommentaranteile nach Kanälen – der Fastrack-IELTS-Effekt</p>
+						
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/AiBasedIelsMarktAnalys/comments_count_rpo_chanel.png"
+								alt="Verteilung der Kommentare nach YouTube-Kanälen"
+  								loading="lazy"
+  								decoding="async">
+
+						</figure>
+
+						<p class="description_dark">Ross IELTS Academy hat 33 % der Gesamtkommentare, und Fastrack IELTS 							hat 29 %. YouTube ist eine kostenlose Plattform – die Zahl der Aufrufe zeigt Interesse, aber die Zahl der 								Kommentare misst die tatsächliche Aktivität der Zielgruppe. Diese beiden Zahlen zeigen, dass Fastrack ein 								dominanter Wettbewerber im Markt ist. Von den 7 Videos, die Fastrack geteilt hat, handeln 4 direkt 								von der KI-Integration bei IELTS. Die Titel der anderen 3 sind direkt, ehrlich und versprechensbasiert – 								kein irreführendes Clickbait. Die Zielgruppe reagiert deutlich auf diesen Ansatz: 							hohe Kommentaraktivität beweist dies.
+						</p>
+
+						<p class="description_dark">Bei der Kursbenennung, der Beschreibung und im Titel jedes Moduls sollte 							dieses Modell berücksichtigt werden: Sagen Sie klar, was Sie vermitteln, und halten Sie, was Sie versprechen. 							Fastracks Erfolg ist kein Markeneffekt, sondern das Ergebnis einer Content-Design-Entscheidung. 								Jeder Titel ist für sich ein Mini-Versprechen. Das lässt sich auch auf die Kursarchitektur übertragen – 							der Name jedes Moduls sollte die Frage „Was werden Sie lernen“ beantworten und nicht nur 							das Thema zeigen.
+						</p>
+
+						<p class="subtitle_dark_2">Befund 3.  KI-Analyse der YouTube-Kommentare</p>
+
+						<p class="description_dark"> <span class="subtitle_dark_3">Technische Anmerkung: </span> Die in diesem Abschnitt 								analysierten Daten wurden über die YouTube Data API v3 aus den Kommentarbereichen 							der Videos gewonnen, deren Statistiken im vorherigen Abschnitt gezeigt wurden.
+						</p>
+
+						<p class="description_dark">Mehr als 2.500 gesammelte YouTube-Kommentare waren für die Analyse nicht direkt nutzbar. 							In der ersten Stufe wurden die Daten bereinigt: Einträge mit weniger als 10 								Zeichen, Kommentare, die nur aus Emojis bestanden, und bedeutungslose Textfragmente wurden 								entfernt. Der bereinigte Datensatz wurde über die Gemini-3-flash-preview API in 								Batches von 200 verarbeitet. Jeder Batch wurde unabhängig analysiert, anschließend wurden alle Ergebnisse in 								der zweiten Stufe zu einem einzigen Abschlussbericht zusammengeführt. Das Ziel war einfach: Bei 								diesem Umfang an Nutzergeschichten ist es praktisch unmöglich, dass ein Mensch jeden 								Kommentar einzeln liest und in Use Cases übersetzt. Die KI standardisierte diesen Prozess – 								jeder Kommentar erhielt das gleiche analytische Gewicht, weder die ersten 200 Kommentare noch die letzten 								200 hatten einen Vorteil.
+						</p>
+		
+						<p class="description_dark">Die Ergebnisse finden Sie unten:</p>
+
+						<p class="code-text">Business-Analysebericht: IELTS-Vorbereitungsmarkt & Nutzererkenntnisse</p>
+	
+						<p class="code-text">1. Zusammenfassung (Executive Summary)</p>
+
+						<p class="code-text">Die IELTS-Vorbereitungslandschaft ist geprägt von einer Umgebung mit hohem Einsatz und hoher 								Anspannung, in der sich Nutzende zunehmend digitalen Lösungen zuwenden, dabei aber auf
+							erhebliche Reibungsverluste stoßen. Bei aller großen Dankbarkeit für hochwertige 									Lerninhalte besteht eine massive Lücke zwischen automatisiertem KI-Feedback und den tatsächlichen 
+							Prüfungsstandards. Die Zielgruppe besteht vor allem aus internationalen Studierenden und 									Fachkräften, die Band 7,0–9,0 anstreben; viele von ihnen arbeiten unter extremem Zeitdruck und finanziellen Einschränkungen. 
+						</p>
+						
+						<p class="code-text">2. Größte Probleme (taktische Hürden)</p>
+
+						<p class="code-text">Ungenauigkeit und Inkonsistenz beim KI-Scoring: Ein kritisches Problem, da Tools wie 								ChatGPT als „zu streng“ oder „knauserig“ wahrgenommen werden und Nutzende häufig mit 6,0 bewerten, obwohl sie 							auf einem Niveau von 7,5+ performen. Dadurch entsteht eine „falsche Decke“, die Lernende entmutigt. Extreme Zeitrestriktionen: Ein wiederkehrendes Muster der „Notfallvorbereitung“, bei dem 								Nutzende 24 Stunden bis 2 Wochen vor der Prüfung mit dem Lernen beginnen, was zu „Brain 								Shutdown“ und Panik führt. Technische und administrative Reibung: Fehlerhafte Links zu Ressourcen 								(insbesondere Cambridge Books 18–20), SSL-Sicherheitsprobleme auf Übungsseiten und zurückgehaltene 							Ergebnisse in bestimmten Regionen (z. B. Kanada), die Visumverzögerungen verursachen.
+						</p>
+
+						<ol class="code-text">
+							
+							<p>Spezifische Plateaus bei den Fertigkeiten:</p>
+							
+							<li>Reading: Schwierigkeiten mit „Headings“, „Yes/No/Not Given“ und dem Zeitmanagement in 									Passage 3. </li>
+							<li>Writing: Verwirrung bei Flussdiagrammen/Prozessen in Task 1 und bei der Frage, wann „akademischer“ und wann 									„natürlicher“ Wortschatz zu verwenden ist.</li>
+							<li>Speaking: Hohe Anspannung und „Buchstabier-Krankheit“ (nervöse Fehler) in der 									Live-Interaktion.</li>
+						</ol>
+
+						<p class="code-text">3. Zentrale Pain Points (emotional & systemisch)</p>
+
+						<p class="code-text">Psychisches Burnout & „IELTS-Trauma“: Wiederholte Versuche und niedrige KI-Bewertungen 							führen zu Depressionen, Unsicherheit und dem Wunsch aufzugeben. Die Prüfung wird von vielen als 								„Geldmacherei“ statt als faire Sprachbewertung gesehen. Finanzielle Zugangsbarrieren: Die hohen Kosten 							für Prüfungen, Tutorinnen und Tutoren sowie Vorbereitungsmaterialien schaffen eine Hürde für Nutzende in Entwicklungsregionen 								(Pakistan, Bangladesch, Usbekistan), denen Kreditkarten oder ein hohes verfügbares 								Einkommen fehlen. Informationsüberflutung & Verwirrung: Lernende sind überfordert von widersprüchlichen Ratschlägen 							zur Prüfungsmechanik (z. B. britisches vs. amerikanisches Spelling, Großschreibungsregeln und die Formatänderungen 2026). Die „Authentizitäts“-Lücke: Eine Debatte darüber, ob 										„raffinierter/gekünstelter“ Wortschatz (den KI belohnt) oder „natürliches/muttersprachliches“ Englisch 								(das Prüfende bevorzugen) verwendet werden soll.
+						</p>
+
+						<p class="code-text">4. Zentrale Bedürfnisse (Marktanforderungen)</p>
+
+						<p class="code-text"> Zuverlässige Bewertung auf menschlichem Niveau:** Ein dringender Bedarf an einem bezahlbaren 								„Pre-Examiner“-Service oder einem KI-Tool, das speziell auf die IELTS Band Descriptors abgestimmt ist und nicht 							auf allgemeine Prosa. Strukturierte Roadmaps für Anfänger: „Absolute Anfänger“ brauchen Schritt-								für-Schritt-Anleitungen (z. B. „Von A1 zu Band 7 in 4 Monaten“) statt fragmentierter Tipps. 								Direkter Zugang zu Ressourcen: Große Nachfrage nach Downloads von Cambridge-Übungsbüchern mit einem Klick, 							Notion-Lernvorlagen und „copy-paste-fähigen“ KI-Prompts. Lokalisierte Inhalte: Unterstützung in 								Muttersprachen (Hindi, Bengali, Punjabi, Thai), um die Lücke für Lernende zu schließen, deren 								Grundenglisch zu schwach für rein englischsprachigen Unterricht ist. Community & moralische Unterstützung: Ein 								starker Wunsch nach Lernpartnerinnen und Lernpartnern sowie „Glück/Gebeten“ aus der Community, um die Angst am Prüfungstag zu mildern.
+						</p>
+
+						<p class="code-text">5. Produkt- & Geschäftschancen</p>
+
+						<p class="code-text"> Spezialisierter IELTS-KI-Evaluator: Es gibt eine massive Marktlücke für ein KI-								Tool, das die Logik echter Prüfender abbildet (und damit das Problem der „KI-Knauserigkeit“ reduziert) und 							Audio-Feedback für das Speaking-Modul bietet. „Emergency-Prep“-Kits: Spezialisierte 1-Tage-, 3-Tage- 							und 7-Tage-„Fast-Track“-Module für Teilnehmende, die sich in letzter Minute vorbereiten. Lokalisierte Mikro-								Kurse: Kostengünstige „Brücken“-Kurse in der Muttersprache für Lernende in bestimmten Regionen 								(z. B. „IELTS for Bengali speakers“). Human-in-the-Loop-Feedback-Services: Gestaffelte Preise 							für die Bewertung von Aufsätzen – von der einfachen KI-Korrektur bis zum Premium-„Native Examiner“-Deep-Dive.
+						</p>
+
+						<ol class="code-text">
+							<p>Operative & Barrierefreiheits-Tools:</p>
+
+							<li>Alternative Zahlungswege (lokale Überweisungen/Bargeld) für Regionen mit hoher Nachfrage.</li>
+
+							<li>Visuelle Barrierefreiheitsfunktionen (Dark Mode gegen Augenbelastung).</li>
+
+							<li>Mobil optimierte Recherche-Tools ( Olovka) für Lernende, die keinen eigenen Laptop besitzen.</li>
+						</ol>
+
+						
+						<p class="code-text">6. Gesamtstimmung</p>
+
+						<p class="code-text">Primäre Stimmung: Sehr positiv, aber ängstlich. Die Community ist den 								Creators gegenüber äußerst loyal und dankbar (oft mit Mantras wie „I am a star“) und sieht sie als 							„Lebensretter“. Sekundäre Stimmung: Erleichtert. Es gibt ein „kollektives Aufatmen“, wenn 							Nutzende feststellen, dass ihre niedrigen KI-Bewertungen verbreitet sind und nicht unbedingt ein Abbild 								ihrer tatsächlichen Fähigkeit. Unterströmung: Skeptisch & frustriert. Eine wachsende Minderheit ist 								vom „IELTS-Geschäftsmodell“ desillusioniert und misstraut gestellten Mock-Tests oder 								„gefälschten“ Bewertungsvideos.
+						</p>
+
+						<p class="subtitle_dark_2">Befund 4.  KI-Analyse der Udemy-Kommentare</p>
+
+						<p class="description_dark"><span class="subtitle_dark_3">Technische Anmerkung: </span>Die Daten in 							diesem Abschnitt stammen aus bestehenden IELTS-Vorbereitungskursen auf Udemy. Die Methode 								war bewusst bipolar: Es wurden Kommentare der 1.000 am höchsten bewerteten Lernenden und Kommentare der 							1.000 am niedrigsten bewerteten Lernenden ausgewählt. Das Ziel war nicht, ein Bild zu erzeugen, in dem 							„alles gut“ oder „alles schlecht“ ist, sondern gleichzeitig zu sehen, was im Markt funktioniert und 							was nicht funktioniert. Die Kommentare wurden mit der Gemini-3-flash-preview 							API und Claude Sonnet 4.6 Extended analysiert.
+						</p>
+	
+						<p class="description_dark">Anders als das YouTube-Publikum sind die Menschen, die Udemy-Kommentare schreiben, 							Lernende, die Geld bezahlt haben. Dieser Unterschied verändert die Qualität der Daten – die Erwartungen sind 							höher, die Enttäuschung ist konkreter, und hinter positiven Bewertungen steht ein reales 								Ergebnis.
+						</p>
+
+						<p class="code-text">Business-Analysebericht: IELTS-Vorbereitungsmarkt auf Udemy – Erkenntnisse aus 2.000 Nutzenden </p>
+	
+						<p class="code-text">1. Zusammenfassung (Executive Summary)</p>
+
+						<p class="code-text"> Der IELTS-Vorbereitungsmarkt auf Udemy besteht aus einer hoch motivierten, aber 								zutiefst frustrierten Zielgruppe internationaler Studierender und Fachkräfte. Das dominierende 								Problem liegt nicht in der Inhaltsqualität selbst, sondern im Verhältnis von Wert zu Preis 							der Kurse: Nutzende zahlen für einen Kurs und finden dann Informationen, die sie kostenlos 								auf YouTube hätten finden können. Gleichzeitig gibt es praktisch kein ernsthaftes Produkt auf dem Markt 								für fortgeschrittene Lernende, die die „Band-6-Decke“ durchbrechen wollen. Die Formel 							für ein erfolgreiches Produkt ist einfach: professionelle Produktion + konkrete 								Strategien + ein personalisierter Feedback-Mechanismus.	
+						</p>
+
+						<p class="code-text">2. Größte Probleme (taktische Hürden)</p>
+
+						<p class="code-text"> Schlechte Produktionsqualität: Die am weitesten verbreitete Beschwerde auf Udemy betrifft 							die audiovisuelle Qualität — unscharfes Video, unlesbare Schriften, Atemgeräusche, Hintergrund-								geräusche und Schmatzen. Für einen Sprachprüfungskurs ist das ein besonders schädlicher Mangel, 							da Lernende vor allem eine professionelle Umgebung erwarten. Füllinhalte: Kurse 							werden künstlich aufgebläht — Wiederholung derselben Sätze, unnötige Einführungs-								videos und „motivierende“ Segmente. Die überwiegende Mehrheit der Nutzenden fühlt sich gezwungen, 							mit 1,5- bis 2-facher Geschwindigkeit zu schauen, nur um die Inhalte erträglich zu machen. Die „Upsell“-Falle: Während eines bezahlten 							Kurses wird wiederholt für externe Bücher, Websites Dritter und 								zusätzliche Services geworben. Nutzende empfinden das als unehrlich. Lücke zwischen Academic und General Training: Die 							überwiegende Mehrheit der Kurse ist ausschließlich auf Academic IELTS ausgerichtet. Für 								General Training — insbesondere das Schreiben von Briefen (Task 1) — gibt es eine ernsthafte Lücke im 							Markt. Die „Band-6-Decke“: Eine große Zahl von Nutzenden steckt zwischen 5,5 und 6,5 fest und braucht 							einen spezifischen Kurs, um diese Decke zu durchbrechen. Bestehende Kurse bleiben entweder zu 								elementar oder es fehlt ihnen die Glaubwürdigkeit, Band-8+-Beispielmaterialien wirklich zu validieren. 								Veraltete Inhalte: Eine Reihe von Kursen basiert auf älteren Cambridge-Büchern, deckt 								das Format des Computer-Based Test (CBT) nicht ab und wurde nicht an die Formatänderungen 2026 								angepasst. Nicht reagierender Support: Nutzende erhalten im Q&A-Bereich nie Antworten auf ihre Fragen; 							das untergräbt das Vertrauen in den Kurs vollständig.
+						</p>
+
+						<p class="code-text">3. Zentrale Pain Points (emotional & systemisch)</p>
+
+						<p class="code-text">Das Gefühl „verschwendetes Geld“: Der Gedanke „Das hätte ich kostenlos 							auf YouTube gefunden“ nach dem Bezahlen eines Kurses ist die stärkste negative Emotion im Markt. 								Nutzende sprechen offen über das Geld, das sie für frühere Kurse und private 								Tutorinnen und Tutoren ausgegeben haben. „Band-6-Depression“: Nach mehreren Versuchen auf demselben Band zu bleiben — 								besonders im Writing — führt zu ernsthafter Demotivation und einem Verlust an Selbstvertrauen. 								Panik in letzter Minute: Ein großer Teil der Nutzenden kauft einen Kurs 3–14 Tage vor der 							Prüfung. Für diese Gruppe ist die Struktur bestehender Kurse völlig ungeeignet — weil 							Zeit ihre kritischste Ressource ist. Der Verdacht auf „gefälschtes Band 9“: Wenn Nutzende 								grammatische Fehler in Materialien finden, die der Kurs selbst als „Band-9-Beispiele“ präsentiert, stellen sie 							die gesamte Glaubwürdigkeit der Lehrperson infrage. Regionale Sprachbarriere: Ein Teil 							der Lernenden mit türkischem, spanischem, arabischem und portugiesischem Hintergrund kann 								rein englischsprachigen Unterricht nicht vollständig aufnehmen; das verlangsamt den Erwerb von 								Strategien erheblich.
+						</p>
+
+						<p class="code-text">Bandspezifische Strategien für 7–9: Das ist die größte Lücke im Markt. Nutzende 							wollen nicht „Anfängerenglisch lernen“ — sie wollen genau wissen, was nötig ist, um die Prüfung zu bestehen. 								Konkrete Templates, „Skelett“-Strukturen und das Verständnis der Logik der Prüfenden. In sich geschlossene Materialien: Nutzende wollen keine externen Bücher kaufen. PDFs, Mock-							Tests, Lösungsschlüssel — alles sollte im Kurs selbst enthalten sein. Personalisierter 							Feedback-Mechanismus: Individuelles Feedback zu geschriebenen Aufsätzen und Speaking-Aufgaben ist 							das am stärksten nachgefragte und zugleich am wenigsten erfüllte Bedürfnis im Markt. Strukturierte Roadmap: Ein klarer 							Lernplan — „von Tag 1 bis Tag 30“ — mit einer klaren Antwort auf die Frage, welchen Abschnitt man wann 							angeht. Zeiteffizienz (Micro-Learning): Hochverdichtete Lektionen von 5–10 Minuten. Berufstätige 								lernen in der Mittagspause. Mobile Optimierung: Ein großer Teil der Lernenden 							lernen auf mobilen Geräten; Schriftgrößen in Slides, Kontrast und Audioqualität müssen separat für Mobilgeräte 							optimiert werden. Regionale Sprachunterstützung: Strategien in der Muttersprache der Lernenden zu erklären 								(Türkisch, Arabisch, Spanisch, Portugiesisch) ist entscheidend, besonders für Lernende auf B1–							B2-Niveau.
+						</p>
+
+						<p class="code-text">5. Produkt- & Geschäftschancen</p>
+
+						<p class="code-text">Der „Anti-Langeweile“-Kurs mit hoher Produktionsqualität: Hier liegt die größte 							Lücke im Markt. Ein professionell geschnittener Kurs — frei von „Ähs“ und „Hmms“, mit klarem Audio, 							großen Schriften und mobilfreundlichem Design — würde sich sofort differenzieren. Der 								„Band-7+-Accelerator“: Ein spezialisierter, intensiver Kurs für Lernende, die bei Band 6–6,5 feststecken. 							Kein Einführungsinhalt — nur „marginale Gewinne“: Was ist der Unterschied zwischen Band 6 							und 7,5, und worauf achten die Prüfenden tatsächlich. General-Training-Spezialist: In 							einem Markt, in dem über 90 % der bestehenden Kurse auf Academic IELTS ausgerichtet sind, würde ein hoch-								wertiger, eigens dem General Training gewidmeter Kurs die Zielgruppe der Migrantinnen, Migranten und Arbeitskräfte 							unmittelbar erschließen. Mock-Test-Hub: Statt eines videolastigen Kurses eine praktische Simulationsplattform 							mit zeitlich begrenzten Tests, Lösungsschlüsseln und Band-9-Musteraufsätzen. KI-gestützter Aufsatz-Evaluator: Nutzende 							sehnen sich nach personalisiertem Feedback. Ein KI-Tool, das Aufsätze nach den 							spezifischen Templates der Lehrperson bewertet — über ein gestaffeltes „Human-in-the-Loop“-Modell ausgerollt — 							könnte das stärkste Differenzierungselement eines Kurses sein. „72-Stunden/1-Woche“-Crash-							Kits: Es gibt einen großen Anteil an Kurzentschlossenen. Für sie: „80/20“-Inhalte — 20 % 							des Materials, 80 % des Ergebnisses. Modulare Mikro-Kurse: Statt eines einzigen massiven 70-								Stunden-Kurses: einzelne, bezahlbare, fokussierte Module wie „Matching Headings 								Masterclass“, „Skelett für Writing Task 2“ und „CBT-Simulator“. Zweisprachige „Brücken“-								Kurse: Brückenkurse, die IELTS-Strategien in der Muttersprache der Lernenden erklären 								(Türkisch, Arabisch, Spanisch) — ein separates und unterversorgtes Marktsegment.
+						</p>
+
+						<p class="code-text">6. Gesamtstimmung</p>
+						
+						<p class="code-text">Dominante Stimmung: Bedingt positiv. Nutzende zeigen hohe Loyalität gegenüber 							qualitativ guten Lehrpersonen (Vanessa, Keino, Asiya usw.) — doch diese Loyalität ist direkt an 							die Kursqualität gebunden. Sobald eine Lücke zwischen dem Versprochenen und dem Gelieferten entsteht, bricht das 							Vertrauen sofort zusammen. Zweitwichtigste Stimmung: Skeptisch & frustriert. Das 								Gefühl des finanziellen Verlusts, vergangene negative Erfahrungen und ein allgemeines Misstrauen gegenüber dem IELTS-							„Geschäftsmodell“ kehren als starke Unterströmung in allen Batches wieder. Die Erwartungen sind hoch. 							„Band 9“ wird überall genannt — das ist ein starkes emotionales Verkaufsargument im 								Markt. Nutzende wollen die Prüfung nicht nur bestehen; sie wollen ein atemberaubendes Ergebnis. Der 								positive „Entdeckungs“-Effekt. Wenn Nutzende auf einen wirklich guten Kurs stoßen, ist ihre 								Reaktion extrem stark (der Wechsel von „Das hätte ich kostenlos auf YouTube gefunden“ 							zu „Jeder Cent war es wert“). Das zeigt, dass eine echte Qualitätslücke in der Praxis 							nur sehr selten im Markt anzutreffen ist.
+						</p>
+
+						
+						
+			
+
+						<h5 class="subtitle_dark">Abschnitt 3.  Entscheidungsrahmen – 7 Empfehlungen</h5>
+
+						<p class="subtitle_dark_2">Empfehlung 1 – Welche Plattform?</p>
+
+						<p class="description_dark"><span class="subtitle_dark_3">Entscheidung: </span>Udemy als Hauptkanal, YouTube 							als Tunnel.</p>
+
+						<p class="description_dark">Die Daten zu verwandten Suchanfragen zeigen, dass die Zielgruppe aktiv nach 								einem Kurs sucht. Das Fastrack-Beispiel belegt jedoch, dass YouTube ein starker Tunnel 								sein kann, der zu Udemy führt. Nur auf Udemy präsent zu sein, begrenzt die Sichtbarkeit.
+						</p>
+
+						<p class="subtitle_dark_2">Empfehlung 2 – Wie positionieren?</p>
+
+						<p class="description_dark"><span class="subtitle_dark_3">Entscheidung: </span>„KI-Prüferlogik“ – 							nicht ChatGPT, sondern Methodik.</p>
+
+						<p class="description_dark">Sowohl die YouTube- als auch die Udemy-Daten zeigten die gleiche Lücke: Der bestehende Wettbewerb 							ist vollständig um ChatGPT herum aufgebaut, und die Zielgruppe vertraut ihm nicht vollständig. Der Kurs 							sollte nicht als „IELTS mit KI“, sondern als „strukturierte KI-Methodik, die mit echter Prüferlogik arbeitet“ positioniert werden.
+						</p>
+
+						
+						<p class="subtitle_dark_2">Empfehlung 3 –  Wie das Keyword „Free“ nutzen?</p>
+
+						<p class="description_dark"><span class="subtitle_dark_3">Entscheidung: </span>Bezahlter Kurs, kostenloses Zusatz-							produkt.</p>
+
+						<p class="description_dark">Sowohl Google Trends als auch die YouTube-Titeldaten zeigten, dass das Keyword 								„free“ ein dominantes Suchsignal ist. Wenn ein Prompt-Paket, ein Template oder eine Checkliste 							kostenlos angeboten und im Titel hervorgehoben wird, werden sowohl SEO als auch Conversion stärker.
+						</p>
+
+						<p class="subtitle_dark_2">Empfehlung 4 – Wann launchen?</p>
+
+						<p class="description_dark"><span class="subtitle_dark_3">Entscheidung: </span>März – April, bereit 								für den Höhepunkt sein.</p>
+
+						<p class="description_dark">Traditionelle Suchdaten zeigen, dass die Nachfrage im Mai –								 August ihren Höhepunkt erreicht. Die Kurs-Promotion sollte im März–April beginnen, damit sie bereit ist, wenn die Nachfrage 								steigt. Die Botschaft „X Monate vor der Prüfung“ erzielt in diesem 								Zeitraum die höchste Resonanz.
+						</p>
+
+			
+						<p class="subtitle_dark_2">Empfehlung 5 – Wie soll das Inhaltsformat sein?</p>
+
+						<p class="description_dark"><span class="subtitle_dark_3">Entscheidung: </span>Aktives Übungssystem – 							keine Inhaltsbibliothek.</p>
+
+						<p class="description_dark">Die Udemy-Daten zeigten, dass der Markt eine Verschiebung vom „Anschauen“-Format 								zum Format „üben und Ergebnis erhalten“ erwartet. Aufsatz einsenden, Bewertung erhalten – dieses Format ist ein 								Differenzierungspunkt, den fast keiner der bestehenden Wettbewerber bieten kann.
+						</p>
+
+						<p class="subtitle_dark_2">Empfehlung 6 –  Wie soll die Namensstrategie sein?</p>
+
+						<p class="description_dark"><span class="subtitle_dark_3">Entscheidung: </span>Ehrliche, direkte, 								versprechensbasierte Titel.</p>
+
+						<p class="description_dark">Das Beispiel Fastrack IELTS zeigte, dass in einem Markt voller Clickbait-							Titel ehrliche und klare Titel höhere Kommentaraktivität erzeugen. Der Kursname und jeder 							Modultitel müssen die Frage „Was werden Sie lernen“ beantworten.
+						</p>
+
+		
+						<p class="subtitle_dark_2">Empfehlung 7 – Welches andere und interessante Zielgruppensegment?
+						</p>
+			
+						<p class="description_dark"><span class="subtitle_dark_3">Entscheidung: </span>Kurzentschlossene Lernende 							sind die erste Zielgruppe.</p>
+
+						<p class="description_dark">Ein erheblicher Teil der YouTube-Kommentare stammt von Nutzenden, die 1–14 Tage vor der Prüfung 								mit der Vorbereitung beginnen. Dieses Segment ist sowohl die größte als auch die am wenigsten 								bediente Gruppe. Ein Modul „7-Tage-Schnellvorbereitung“ ist ein direktes Einstiegsprodukt für diese 								Zielgruppe.
+						</p>
+
+						
+					
+							
+
+					</div>
+
+			</section>	
+
+		</article>
+
+	</main>
+
+	<article id="contact" class="container_dark">
+		<section>
+			<h1>Haben Sie Fragen?</h1>
+		</section>
+
+		<section class="center">
+			<ul class="contact_ul">
+				<li>
+					<a href="mailto:mr.elrehman@gmail.com" class="icon-link" aria-label="Email">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M2 4h20v16H2V4zm2 2v.511l8 5.334 8-5.334V6H4zm16 12V8.489l-8 5.334-8-5.334V18h16z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.linkedin.com/in/alrahman-elli-verdiyev/" target="_blank" class="icon-link" aria-label="LinkedIn">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M20.45 20.45h-3.554v-5.568c0-1.328-.027-3.037-1.851-3.037-1.853 0-2.136 1.446-2.136 2.939v5.666H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.851 3.369-1.851 3.602 0 4.267 2.37 4.267 5.455v6.285zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.999 20.45H3.674V9h3.325v11.45z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://github.com/Elli55" target="_blank" class="icon-link" aria-label="GitHub">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.205 11.385c.6.111.82-.261.82-.579 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.609-4.042-1.609-.546-1.386-1.333-1.754-1.333-1.754-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.418-1.305.761-1.605-2.665-.303-5.466-1.333-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.49 11.49 0 016.006 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.805 5.625-5.475 5.921.43.37.814 1.102.814 2.222 0 1.606-.014 2.901-.014 3.296 0 .321.216.694.825.576A12.003 12.003 0 0024 12c0-6.63-5.37-12-12-12z"/>
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</section>
+
+		<section>
+			<h1>Alrahman Elli Verdiyev</h1>
+		</section>
+	</article>
+
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-HW5HM89F5T"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-HW5HM89F5T');
+	</script>
+
+	<!-- Dil seçimi: son seçilmiş dil yadda saxlanılır və yalnız əsas EN səhifəsi açılanda həmin dilə yönləndirir -->
+	<script>
+		(function () {
+			try {
+				var links = document.querySelectorAll('.lang-switch a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function () {
+						localStorage.setItem('elli_lang', this.getAttribute('data-lang'));
+					});
+				}
+				var saved = localStorage.getItem('elli_lang');
+				var isEnglishIndex = 'de' === 'en' && 'CaseStudies/AiBasedIelsCoursMarktAnalys.html' === 'index.html';
+				var isRootPath = location.pathname === '/' || location.pathname === '/index' || location.pathname === '/index.html';
+				if (isEnglishIndex && isRootPath && (saved === 'az' || saved === 'de')) {
+					window.location.replace(saved === 'az' ? '/az/' : '/de/');
+				}
+			} catch (e) {}
+		})();
+	</script>
+</body>
+</html>

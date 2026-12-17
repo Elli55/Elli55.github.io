@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="Power-BI-Dashboard zur Mitarbeiterfluktuation: Datenmodell, HR-Kennzahlen und agile Feedbackschleifen, die die Treiber der Fluktuation sichtbar machen.">
+	<title>Dashboard zur Mitarbeiterfluktuation – Power BI | Elli</title>
+	<link rel="icon" href="../../elli.ico" type="image/x-icon">
+	<link rel="stylesheet" href="../../style.css" type="text/css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<article id="head" class="container_head">
+			<section class="description-text">
+				<h1>Alrahman Elli Verdiyev</h1>
+			</section>
+			<nav class="right">
+				<ul class="line_ul">
+					<li><a href="../index">Startseite</a></li>
+					<li><a href="../about">Über mich</a></li>
+					<li><a href="../CaseStudies/AiBasedIelsCoursMarktAnalys">Fallstudien</a></li>
+					<li><a href="../Projects/EscVol">Projekte/Programme</a></li>
+				</ul>
+				<div class="lang-switch" aria-label="Sprache">
+					<a href="/CaseStudies/Turnover" hreflang="en" lang="en" title="English" data-lang="en">EN</a>
+					<a href="/az/CaseStudies/Turnover" hreflang="az" lang="az" title="Azərbaycanca" data-lang="az">AZ</a>
+					<a href="/de/CaseStudies/Turnover" hreflang="de" lang="de" title="Deutsch" data-lang="de" class="active-lang" aria-current="page">DE</a>
+				</div>
+			</nav>
+		</article>
+	</header>
+
+	<main class="dark">
+		<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+					<a href="SocialBusiness" class="chois-template" >Social-Business-Inhalte</a>
+					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >KI-basierte IELTS-Marktanalyse</a>
+					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
+					<a href="WhiskeyCase" class="chois-template" >Whiskey-Produkt</a>
+					<a href="Turnover" class="chois-template active-link">Mitarbeiterfluktuation</a>
+					<a href="RecruitingKanban" class="chois-template" >Recruiting-Kanban</a>
+					<a href="SylterFish" class="chois-template" >Sylter Fisch</a>
+
+				</section>
+
+				<section class="choised-content">
+					
+					<div class="content">
+						<h1 class="titles_dark"> Methodik und Umsetzung: Dashboard zur Mitarbeiterfluktuation (Power BI)</h1>
+
+						<p class="description_dark">Die praktische Umsetzung des ersten Dashboards (Übersicht) zielte darauf ab, die Mitarbeiterfluktuation sichtbar zu machen und gleichzeitig agile Elemente zu integrieren. Die Absicht war zu zeigen, wie ein funktionsfähiges HR-Dashboard mit überschaubarem Aufwand entwickelt werden kann. Der Prozess bestand aus drei Teilen: der Datenvorbereitung (ETL) in Python, dem Aufbau eines klaren Datenmodells in Power BI und der Visualisierung der wichtigsten Kennzahlen. Zusätzlich habe ich agile Funktionen integriert: einen What-If-Parameter („Ziel-Attrition-%“), die Kennzahl Gap-to-Target, einen einfachen Risk Score und eine Statuskarte mit Warnindikatoren. Das Dashboard wurde dadurch iterativ erweitert und entspricht dem ersten Sprint.
+						</p>
+
+						<h5 class="subtitle_dark">Datenvorbereitung in Kaggle</h5>
+
+						<p class="description_dark">Als Datenquelle habe ich einen offenen HR-Datensatz von Kaggle verwendet. Dieser enthielt Mitarbeiterinformationen wie Alter, Einkommen, Abteilung oder Attrition-Status. In einem Kaggle-Notebook habe ich grundlegende Schritte der Datenbereinigung mit Python (Pandas und NumPy) durchgeführt.
+						</p>
+
+						<a href="https://www.kaggle.com/code/lrhmanelliverdiyev/turnover-seminararbeit-u-akademei" 								target="_blank">https://www.kaggle.com/code/lrhmanelliverdiyev/turnover-seminararbeit-u-							akademei
+						</a>
+
+						<div class="ul-with-title">
+							<p class="ul-li-title">Dazu gehörten:</p>
+
+							<ul>
+								<li>Vereinheitlichung der Spaltennamen für eine einfachere Weiterverarbeitung</li>
+
+								<li>Umwandlung relevanter Variablen in Kategorien</li>
+
+								<li>Bildung von Alters-, Betriebszugehörigkeits- und Einkommensklassen</li>
+
+								<li>sowie das Anlegen von Flags, zum Beispiel für Attrition (0/1) und Überstunden (0/1)								</li>
+							</ul>
+						</div>
+
+						<p class="description_dark">Das Ergebnis war eine bereinigte Datei hr_clean.csv, die als Grundlage für Power BI diente. Wichtig ist, dass Kaggle ausschließlich zur Datenbereinigung genutzt wurde; die Visualisierung erfolgte später in Power BI.
+						</p>
+		
+						
+						<h5 class="subtitle_dark">ETL-Prozess (praktisches Vorgehen)</h5>
+
+						<p class="description_dark"> Für meine Arbeit habe ich die HR-Daten in einem einfachen ETL-Prozess in Power BI aufbereitet. Zuerst habe ich die Rohdaten aus einer Excel- oder CSV-Datei in Power BI importiert. Danach habe ich die Spaltennamen so umbenannt, dass sie klar und konsistent waren, zum Beispiel „EmpID“, „Attrition“ oder „OvertimeHours“. Anschließend habe ich die Datentypen angepasst, also ob es sich um Zahlen-, Text- oder Datumswerte handelt. Im nächsten Schritt habe ich die Daten bereinigt. Das bedeutet, dass ich fehlende oder fehlerhafte Werte entfernt oder korrigiert habe. Danach habe ich neue Variablen erstellt, zum Beispiel ein Flag „Attrition = 1“, um klar zu sehen, welche Mitarbeitenden das Unternehmen verlassen haben. Zusätzlich habe ich bestimmte Attribute gruppiert, zum Beispiel Gehaltsklassen oder Altersgruppen. Dadurch lassen sich die Daten leichter vergleichen.
+						</p>
+
+						<p class="description_dark">Das Datenmodell war ebenfalls sehr wichtig. Dafür habe ich ein Sternschema aufgebaut, das die Verbindung zwischen Fakt- und Dimensionstabellen zeigt. Abschließend habe ich die Daten in das Modell geladen und konnte danach die Visualisierungen und Analysen in den Dashboards erstellen.
+						</p>
+
+						
+							
+						<h5 class="subtitle_dark">Datenmodell in Power BI</h5>
+						
+
+						<p class="description_dark">Nach dem Import der bereinigten CSV-Datei in Power BI habe ich ein Sternschema aufgebaut. Die zentrale Faktentabelle (Fact_HR) enthält alle Mitarbeiterdaten. Zusätzlich habe ich Dimensionstabellen erstellt, zum Beispiel Dim_Department, Dim_JobRole, Dim_AgeBand, Dim_TenureBand und Dim_IncomeBand.
+						</p>
+
+						<p class="description_dark">Die Beziehungen wurden als (1:n) angelegt. Für die Alters- und Betriebszugehörigkeitsklassen habe ich Hilfsspalten zur Sortierung eingefügt, wobei die Reihenfolge in einigen Visualisierungen manuell angepasst werden musste. Dieser Ansatz macht das Modell übersichtlich und gleichzeitig flexibel. Zusätzlich gibt es eine kleine Tabelle _Measures. Sie ist bewusst ohne Beziehungen angelegt und dient nur als Container für alle DAX-Measures. Die Platzhalterspalte ist ausgeblendet; im Bericht sind nur die Measures sichtbar. So bleibt das Modell übersichtlich und dennoch flexibel.
+						</p>
+			
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/DataModel.png"
+								alt="Sternschema des HR-Datenmodells"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Sternschema des HR-Datenmodells. </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark"> Kennzahlen (DAX)</h5>
+
+						<div class="ul-with-title">
+							<p class="ul-li-title"> Für die Analyse habe ich zentrale Kennzahlen mit DAX berechnet. Dazu gehören:</p>
+
+							<ul>
+								<li>Headcount = Gesamtzahl der Mitarbeitenden</li>
+
+								<li>Attrition Count = Anzahl der Mitarbeitenden, die das Unternehmen verlassen haben</li>
+
+								<li>Attrition Rate = Anteil der ausgeschiedenen Mitarbeitenden an der Gesamtzahl der Mitarbeitenden</li>
+
+								<li>Overtime Rate = Anteil der Mitarbeitenden mit Überstunden</li>
+
+								<li>Avg Income = Durchschnittliches Monatseinkommen.</li>
+							</ul>
+						</div>
+
+						<p class="description_dark">Diese Kennzahlen ermöglichen sowohl eine Gesamtübersicht als auch detaillierte Analysen nach Abteilungen, Rollen oder Mitarbeitergruppen.
+						</p>
+
+						<h5 class="subtitle_dark">Berichtsseiten in Power BI</h5>
+
+						<p class="description_dark"> Das Dashboard besteht aus drei Seiten.</p>
+				
+						<p class="description_dark">Übersicht: Neben den zentralen Kennzahlen (Headcount, Attrition Rate, Overtime Rate, Avg Income) wurden agile Erweiterungen integriert. Dazu gehören ein What-If-Parameter für das Attrition-Ziel, die Kennzahl Gap-to-Target, ein einfacher Risk Score und eine Statuskarte. Auf diese Weise wird die Fluktuation nicht nur beschrieben, sondern auch mit Zielwerten verglichen und mit Risikoindikatoren verknüpft.
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side1.png"
+								alt="Power-BI-Berichtsseite 1: Übersicht"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Berichtsseite 1: Übersicht / Quelle: Eigene Darstellung in Power BI (vgl. GitHub 2025). </figcaption>
+						</figure>
+	
+
+						<p class="description_dark">Deep Dive (Dekompositionsbaum): Hier konnte die Attrition Rate schrittweise nach verschiedenen Einflussfaktoren (z. B. Abteilung, Überstunden, Einkommen, Betriebszugehörigkeit) aufgeschlüsselt werden. Slicer wurden bewusst reduziert, um die Analyse frei explorativ zu halten. Zusätzlich blieben zwei kleine KPIs (Attrition Rate und Gap-to-Target) sichtbar, damit die Zielwerte nicht verloren gehen. Das spiegelt die agile Idee der interaktiven Exploration deutlich wider.
+						</P>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side2.png"
+								alt="Power-BI-Berichtsseite 2: Deep Dive mit Dekompositionsbaum"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Berichtsseite 2: Deep Dive (Aufschlüsselungsbaum). / Quelle: Eigene Darstellung in Power BI (vgl. GitHub 2025). </figcaption>
+						</figure>
+
+		
+						<p class="description_dark">Entscheidungsunterstützung (erweitertes Drillthrough): Die dritte Seite wurde zu einem agilen Entscheidungs-Dashboard ausgebaut. Neben detaillierten Analysen je Abteilung enthält sie drei Szenariobuttons (Status Quo, Overtime-Cap, Onboarding-Boost), die verschiedene Situationen simulieren. Eine Empfehlungskarte liefert automatisch Vorschläge (z. B. Überstunden begrenzen, Onboarding stärken). Eine Tabelle zeigt die Top 5 der Risikorollen auf Basis der neuen Kennzahl „Risk Score“. Demografische Visualisierungen (Alter, Betriebszugehörigkeit) passen sich unmittelbar an das gewählte Szenario an. Damit ist diese Seite das deutlichste Beispiel für Agile BI.
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/Turnover/Side3.png"
+								alt="Power-BI-Berichtsseite 3: Drillthrough zur Abteilungsanalyse"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text"> Berichtsseite 3: Drillthrough – Abteilungsdetail. / Quelle: Eigene Darstellung in Power BI (vgl. GitHub 2025) </figcaption>
+						</figure>
+
+						<h5 class="subtitle_dark">Deskriptive Ergebnisse</h5>
+
+						<p class="description_dark">Das Dashboard zeigt typische Muster der Mitarbeiterfluktuation, die auch in der Literatur beschrieben werden. Jüngere Mitarbeitende (z. B. in der Altersklasse 18–25 Jahre) und Personen mit kurzer Betriebszugehörigkeit (≤ 1 Jahr) weisen eine deutlich höhere Austrittsquote auf. Das Risiko steigt ebenfalls, wenn regelmäßig Überstunden geleistet werden. Besonders betroffen sind Jobrollen im Vertriebsbereich.
+						</p>
+
+						<p class="description_dark">Neu war hier, dass die Ergebnisse nicht nur deskriptiv sichtbar waren, sondern auch mit agilen Elementen verbunden wurden. Mit dem What-If-Parameter konnte ein Zielwert für die Fluktuation festgelegt werden, und die Kennzahl Gap-to-Target zeigte unmittelbar die Abweichung zwischen Ist und Ziel. Der einfache Risk Score kombinierte Faktoren wie Überstunden, Betriebszugehörigkeit und Einkommen und machte Risikosegmente dadurch klar erkennbar. So wurde aus einer rein deskriptiven Analyse ein agiles Instrument, das Muster nicht nur identifiziert, sondern auch Entscheidungsspielräume eröffnet.
+						</p>						
+
+					</div>
+
+			</section>	
+
+		</article>
+
+	</main>
+
+	<article id="contact" class="container_dark">
+		<section>
+			<h1>Haben Sie Fragen?</h1>
+		</section>
+
+		<section class="center">
+			<ul class="contact_ul">
+				<li>
+					<a href="mailto:mr.elrehman@gmail.com" class="icon-link" aria-label="Email">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M2 4h20v16H2V4zm2 2v.511l8 5.334 8-5.334V6H4zm16 12V8.489l-8 5.334-8-5.334V18h16z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.linkedin.com/in/alrahman-elli-verdiyev/" target="_blank" class="icon-link" aria-label="LinkedIn">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M20.45 20.45h-3.554v-5.568c0-1.328-.027-3.037-1.851-3.037-1.853 0-2.136 1.446-2.136 2.939v5.666H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.851 3.369-1.851 3.602 0 4.267 2.37 4.267 5.455v6.285zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.999 20.45H3.674V9h3.325v11.45z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://github.com/Elli55" target="_blank" class="icon-link" aria-label="GitHub">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.205 11.385c.6.111.82-.261.82-.579 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.609-4.042-1.609-.546-1.386-1.333-1.754-1.333-1.754-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.418-1.305.761-1.605-2.665-.303-5.466-1.333-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.49 11.49 0 016.006 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.805 5.625-5.475 5.921.43.37.814 1.102.814 2.222 0 1.606-.014 2.901-.014 3.296 0 .321.216.694.825.576A12.003 12.003 0 0024 12c0-6.63-5.37-12-12-12z"/>
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</section>
+
+		<section>
+			<h1>Alrahman Elli Verdiyev</h1>
+		</section>
+	</article>
+
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-HW5HM89F5T"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-HW5HM89F5T');
+	</script>
+
+	<!-- Dil seçimi: son seçilmiş dil yadda saxlanılır və yalnız əsas EN səhifəsi açılanda həmin dilə yönləndirir -->
+	<script>
+		(function () {
+			try {
+				var links = document.querySelectorAll('.lang-switch a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function () {
+						localStorage.setItem('elli_lang', this.getAttribute('data-lang'));
+					});
+				}
+				var saved = localStorage.getItem('elli_lang');
+				var isEnglishIndex = 'de' === 'en' && 'CaseStudies/Turnover.html' === 'index.html';
+				var isRootPath = location.pathname === '/' || location.pathname === '/index' || location.pathname === '/index.html';
+				if (isEnglishIndex && isRootPath && (saved === 'az' || saved === 'de')) {
+					window.location.replace(saved === 'az' ? '/az/' : '/de/');
+				}
+			} catch (e) {}
+		})();
+	</script>
+</body>
+</html>

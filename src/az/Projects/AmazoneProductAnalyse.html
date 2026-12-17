@@ -1,0 +1,110 @@
+<!--
+title: Amazon Məhsul Analizatoru - Terminal Tətbiqi | Elli
+description: Amazon məhsul məlumatlarını analiz edən masaüstü terminal tətbiqi: məlumat toplama, bal vermə məntiqi və hesabatlıq.
+main: dark
+-->
+			<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+
+					<h2>DEV Proqramları</h2>
+
+					<section class="titels_of_content">
+	    					<a href="YoutubeCommentAnalyse" class="chois-template" >YouTube şərh analizi</a>
+	    					<a href="AmazoneProductAnalyse" class="chois-template active-link" >Amazon məhsul analizi</a>
+	    					<a href="ProgressingApp" class="chois-template" >Progressing-App</a>
+					</section>
+					
+					<h2>Sosial/Təhsil proqramları</h2>
+					<section class="titels_of_content">
+						<a href="ContentManagement" class="chois-template" >Kontent idarəetməsi</a>
+						<a href="hackathon" class="chois-template" >LoopLab hakatonu</a>
+						<a href="EscVol" class="chois-template" >ESC könüllülüyü</a>
+						<a href="HighProfiling" class="chois-template" >Karyera strategiyası və High Profiling®</a>
+						<a href="Communication" class="chois-template" >Ünsiyyət gücü</a>
+						<a href="Lead" class="chois-template" >Liderlik proqramı</a>
+						<a href="Save" class="chois-template" >Əmanət oyunu</a>
+					</section>
+
+					<h2 >Kommersiya layihələri</h2>
+					<section class="titels_of_content">
+						<a href="BeSavad" class="chois-template" >Be!Savad</a>
+						<a href="AcOldun" class="chois-template" >Ac Oldun?</a>
+	
+					</section>
+
+				</section>
+				<section class="choised-content">
+
+					<div class="content">
+						<h1 class="titles_dark"> Amazon Məhsul Analizatoru / Terminal-TƏTBİQ </h1>
+
+						<h5 class="subtitle_dark">Real müştəri rəyləri, YouTube əks-sədası və Gemini AI istifadə edilərək 							Amazon məhsulunun və onun rəqiblərinin analizi, sonda vizual panellə.</h5>
+
+						<p class="description_dark">GitHub Repo: <a 														href="https://github.com/Elli55/amazon_product_analys" target="_blank">Elli55/amazon_product_analys</a> 
+						</p>
+
+						<p class="description_dark">Terminala istənilən Amazon məhsul linkini yapışdırırsınız. Alqoritm 								dərhal URL-dən ASIN-i çıxarır və SerpAPI Amazon mühərriki vasitəsilə məhsulun tam 								məlumatlarını, qiymət, reytinq, ümumi rəy sayı, aylıq satış sayı, məhsul təsviri və 							müştəri şərhləri, əldə edir. Eyni zamanda səhifədə göstərilən bütün əlaqəli məhsulları 								müəyyən edir və onları potensial alternativlər kimi qiymətləndirməyə başlayır.
+						</p>
+
+						<p  class="description_dark">Alqoritm əlaqəli məhsulları qiymətə görə filtrləyir; yalnız əsas 								məhsuldan 25% daha baha olanlar müqayisəyə layiq sayılır. Keçən hər məhsul üçün tam 							məlumatlar əldə edilir və bütün ulduz reytinqi aralığında müştəri şərhləri toplanır. 							Sonra alqoritm bir səviyyə daha dərinə gedir, həmin alternativlərin də əlaqəli 								məhsullarını tapır və eyni filtrləmə və məlumat toplama prosesini təkrarlayır. 							Ümumilikdə, hər hansı AI analizi başlamazdan əvvəl 20-dən çox məhsul 								qiymətləndirilir. Şərhlər, qiymətlər, reytinqlər və məhsul təsvirləri daxil olmaqla 								bütün bu məlumatlar vahid strukturlaşdırılmış prompta yığılır və Gemini AI-ya 								göndərilir. AI müqayisəli alış analizi yazır, gizli riskləri müəyyən edir və ən 								əsası, bütün müqayisədən yeganə ən yaxşı məhsulu seçir. Bu seçim ilkin olaraq 								daxil etdiyiniz məhsul ola da bilər, olmaya da.
+						</p>
+
+						<p class="description_dark"> Ən yaxşı məhsul seçildikdən sonra alqoritm YouTube-da həmin 								konkret məhsulun icmal videolarını axtarır. Ən yaxşı nəticələrdən şərhləri 								toplayır, çox qısa və ya mənasız olanları filtrləyir və təmizlənmiş şərh hovuzunu 								ikinci Gemini AI mərhələsinə göndərir. Bu ikinci analiz reallıq yoxlaması rolunu 								oynayır: real istifadəçilərin video şərh bölmələrində dediklərinə əsaslanaraq Amazon 								rəylərindən çıxarılan nəticələri təsdiqləyir və ya onlara zidd gəlir. Hər iki AI 								mərhələsi tamamlandıqdan sonra panelli HTML faylı yaradılır və avtomatik olaraq 								brauzerinizdə açılır. Panel əsas göstəriciləri, qiymət və reytinq müqayisə 								qrafiklərini, ulduz paylanması qrafikini və hər iki AI hesabatını tam şəkildə 								göstərir.
+
+						</p>
+							
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_1.png"
+								alt="Amazon məhsul linkinin terminala daxil edilməsi"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">1. Amazon məhsul linkinin daxil edilməsi</figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_2.png"
+								alt="Amazon rəylərinin analizi ekranı"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">2. Amazone rəy analizindən nümunə</figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_3.png"
+								alt="YouTube şərh analizi ekranı"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">3. Youtube maraqlı tərəf analizindən 											nümunə</figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/AmazoneProductAnalyse/screen_amazone_4.png"
+								alt="Qiymət və rəy müqayisəsi qrafiki"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">4. Qiymət və rəy qrafiki </figcaption>
+						</figure>
+						
+
+					</div>
+						
+
+											
+				
+				</section>
+			</article>
+
+		

@@ -1,0 +1,558 @@
+<!--
+title: Sylter Fisch - BI prototipi nümunə analizi | Elli
+description: Sylter Fisch üçün Business Intelligence prototipi: məlumat modeli, KPI seçimi, çeşid və müştəri qərarları üçün panel dizaynı.
+main: dark
+-->
+		<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+					<a href="SocialBusiness" class="chois-template" >Sosial biznes kontenti</a>
+					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >AI əsaslı IELTS bazar analizi</a>
+					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
+					<a href="WhiskeyCase" class="chois-template" >Viski məhsulu</a>
+					<a href="Turnover" class="chois-template">Kadr dövriyyəsi</a>
+					<a href="RecruitingKanban" class="chois-template " >Rekrutinq-Kanban</a>
+					<a href="SylterFish" class="chois-template  active-link" >Sylter Fish</a>
+
+				</section>
+
+				<section class="choised-content">
+					
+					<div class="content">
+	
+						<h1 class="titles_dark"> Sylter Fisch nümunə analizi</h1>
+
+						<p class="description_dark">Bugün "qəhrəmanımız" “Business Intelligence” məlumat əsaslı qərarları 							və dinamik bazar şərtlərinə uyğunlaşmanı mümkün edir. Bu şirkət də belə bir 								ehtiyacı, xüsusilə çeşid dizaynı və müştəri davranışı sahəsində dərk edib. Pərakəndə 							satışda artan rəqabət təzyiqi, eləcə də çeşid strukturu 							və müştəri yönümlülüyü ilə bağlı artan tələblər bu zərurəti gücləndirir.
+						</p>
+
+						<p class="description_dark">Müasir bazarlar sürətlə dəyişir və nəticədə pərakəndə satışda rəqabət 							çox güclü olub. Bu səbəbdən “Sylter Fisch”-in logistika meneceri 								yeni BI sisteminin tələb olunduğu təşəbbüsü ilə çıxış edib. İT şöbəsi ilə 							tələblərin analizindən sonra rəhbərlik layihəni təsdiqləyib; lakin onlar 								vaxtında nəticə görmək istəyirlər. Sylter Fisch dəniz məhsulları ilə tanınan 								şirkətdir. Onlar Almaniya üzrə 400-dən çox filial idarə edirlər. Təchizat strukturunu elə 							təşkil etməlidirlər ki, hər filial təzə məhsul alsın və kontrollinq aydın icmalı saxlaya bilsin.
+						</p>
+
+					
+						<p class="description_dark"> Hazırda məlumatlar əl ilə emal olunur, bu isə çox vaxt 								aparan prosesdir. Məsələn, satış məlumatları avtomatlaşdırılmış sistem olmadan istifadə olunur. Kampaniyaların 								nəticələri demək olar ki, ölçülə bilmir. Filiallar arasındakı rəqabəti analiz etmək çətindir və 							şəffaflıq yoxdur. BI sistemi ilə satış analizlərini aydın 								vizuallaşdıran və avtomatlaşdıran yeni sistem quracağıq. Kampaniyaların nəticələri dəqiq ölçüləcək və 							yeni kampaniyalar məlumat əsaslı şəkildə planlaşdırıla biləcək. Filialların performansı 								müqayisə edilə bilən olacaq və ümumi performans artacaq.	
+						</p>
+
+						<p class="description_dark">Bu nümunə analizdə satış məlumatlarını, zaman tendensiyalarını, məhsul fəaliyyətlərini və kampaniya nəticələrini aydın analiz edə biləcəyimiz BI prototipini təsvir edəcəyəm. Əsas 								məqsədim qərarların məlumata əsaslanaraq verildiyi yeni sistem hazırlamaqdır
+						</p>
+
+						<h5 class="subtitle_dark"> Əməliyyat sistemlərinin və məlumat tələblərinin müəyyənləşdirilməsi</h5>
+
+						<p class="description_dark">Bu layihədə üç əməliyyat mənbəyindən istifadə edirik: POS, ERP və 								Marketinq Excel. Məqsəd gəlir istinadı ilə tam satış məlumatı təqdim etmək və onu 								elə hazırlamaqdır ki, sonradan Power BI-də aparılan analizlər aydın 								izlənə bilsin (Zaman × Məhsul × Filial × Kampaniya).
+						</p>
+
+						<p class="subtitle_dark">POS (Point of Sale)</p>
+					
+						<p class="description_dark">Kassa sistemləri bütün fərdi satış əməliyyatlarını təqdim edir. 							Analitika üçün ən azı aşağıdakı sahələrə ehtiyacımız var:</p>
+
+						<div class="ul-with-title">
+							
+
+							<ul>
+								<li>SalesID (unikal)</li>
+
+								<li>BranchID</li>
+
+								<li>Date (ISO formatında yyyy-mm-dd)</li>
+
+								<li>ProductID</li>
+
+								<li>Quantity (satılan vahid sayı)</li>
+					
+								<li>Vahid qiyməti (satış anında)</li>
+
+								<li>Revenue (= Quantity * Unit price, onluq ədəd kimi)</li>
+							</ul>
+						</div>
+
+						<p class="description_dark">Bu, gəlirin mənbəyinin rəyçi üçün şəffaf və izlənə bilən 							olmasını təmin edir.</p>
+
+						<p class="subtitle_dark">ERP (Məhsul və əsas məlumatlar)</p>
+			
+						<div class="ul-with-title">
+							<p class="ul-li-title">ERP sistemi məhsul və filial üzrə əsas məlumatları təqdim edir:</p>
+
+							<ol>
+								<li>Məhsul: ProductID, ProductName, Category, Origin</li>
+
+								<li>Filial: BranchID, Location, istəyə bağlı Region, Area_sqm</li>
+
+							</ol>
+						</div>	
+					
+						<p class="description_dark">Bu məlumatlar sonrakı modelləşdirmə üçün ölçü cədvəlləri rolunu oynayır (relyasion 							və Power BI-də).
+						</p>
+
+						<p class="subtitle_dark"> Marketinq Excel (Kampaniyalar)</p>
+
+						<div class="ul-with-title">
+							<p class="ul-li-title">Marketinq şöbəsi kampaniyaları Excel/CSV-də saxlayır. Fakt 									cədvəlinə qoşulma üçün iki variant mümkündür:</p>
+
+							<ol>
+								<li>Variant A: Məhsul səviyyəsində kampaniyalar<br>
+									CampaignID, CampaignName, StartDate, EndDate, ProductID, 											Discount_percent</li>
+
+								<li>Variant B (çevik): Körpü cədvəli ilə kampaniyalar<br>
+									dim_campaign (CampaignID, Name, StartDate, EndDate)<br>
+									bridge_campaign_product (CampaignID, ProductID, istəyə bağlı 											Discount_percent)</li>
+
+							</ol>
+						</div>	
+		
+		
+						<p class="description_dark">Variant B ilə bir kampaniya üzrə çoxsaylı məhsullar məlumat modelini 								pozmadan təmsil oluna bilər. Sonradan ETL prosesində kampaniya dövründəki 								satışları bayraqla işarələyirik ki, hesabatlar "kampaniya ilə/kampaniyasız" satışları təmiz şəkildə ayıra bilsin.
+						</p>
+
+			
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Məlumat keyfiyyəti qaydaları (minimum)</p>					
+							
+
+							<ul>
+								<li>Tarix formatı davamlı olaraq ISO (yyyy-mm-dd).</li>
+
+								<li>Quantity ≥ 0; Vahid qiyməti ≥ 0; Revenue hesablanır, 											əl ilə daxil edilmir.</li>
+								
+								<li>dim_product-da çatışmayan mənşə müvəqqəti olaraq "Unknown" 											kimi təsnif edilir (şəffaf qayda).</li>
+
+								<li>POS sətirlərindəki dublikatlar silinir; əsas açar yoxlanılır.</li>
+
+							</ul>
+						</div>	
+
+			
+						<p class="subtitle_dark"> Minimal nümunələr (CSV strukturları)</p>
+
+						<p class="ul-li-title">POS – Satışlar</p>
+
+						<p class="code-text">
+							VerkaufsID,FilialID,Datum,ProduktID,Menge,Einzelpreis (€),Rabatt (%),Umsatz (€)<br>
+							2001,F002,2025-06-22,P127,1,9.99,10,<br>
+							2002,,2025-06-17,P130,2,13.49,10,<br>
+							2003,F004,2025-06-09,P130,3,11.49,10,<br>
+							2004,F003,2025-06-01,P125,4,9.99,0,<br>
+							2005,F001,2025-06-21,P130,2,9.99,5,<br>
+						</p>
+					
+						
+						<p class="ul-li-title">ERP – Məhsul</p>
+
+						<p class="code-text">
+							ProduktID,Produktname,Kategorie,Herkunft<br>
+							P100,Produkt_0,Ersatzprodukt,Niederlande<br>
+							P101,Produkt_1,Feinkost,Deutschland<br>
+							P102,Produkt_2,Ersatzprodukt,Niederlande<br>
+							P103,Produkt_3,Dessert,Norwegen<br>
+							P104,Produkt_4,Ersatzprodukt,<br>
+						</p>
+
+						
+						<p class="ul-li-title">Marketinq – Kampaniya (Variant A)</p>
+				
+						<p class="code-text">
+
+							KampagnenID,Name der Kampagne,Startdatum,Enddatum,ProduktID,Rabatt (%)<br>
+							K2025-01,Kampagne_1,2025-06-01,2025-06-11,P135,20<br>
+							K2025-01,Kampagne_1,2025-06-01,2025-06-11,P124,20<br>
+							K2025-02,Kampagne_2,2025-06-03,2025-06-13,P156,20<br>
+							K2025-02,Kampagne_2,2025-06-03,2025-06-13,P151,20<br>
+							K2025-02,Kampagne_2,2025-06-03,2025-06-13,P122,20<br>
+						</p>
+
+						<h5 class="subtitle_dark">. Məlumat modelinin konsepsiyası və tətbiqi</h5>
+
+						<p class="description_dark">BI layihəsi üçün məlumatların əldə olunduğu əməliyyat sistemləri 								artıq təsvir edilib. Bu əsasda məlumatı strukturlaşdıran və Power BI-də analiz üçün 							hazırlayan model hazırlanıb. Məqsəd asan başa düşülən və eyni zamanda məlumatlar arasındakı 								bütün vacib əlaqələri təmsil edən model yaratmaq idi.
+						</p>
+
+						<p class="subtitle_dark">Modelin əsas ideyası</p>
+
+						<p class="description_dark">Layihə üçün ulduz sxemi seçildi. Bu sxem aydın 							strukturlaşdırılıb və BI tətbiqləri üçün yaxşı uyğundur, çünki sürətli sorğular və aydın 							əlaqələr imkanı verir. Mərkəzdə satış məlumatlarının saxlandığı fakt cədvəli dayanır. O, 							sonradan analizlərdə istifadə olunan bütün əsas göstəriciləri ehtiva edir: satılan miqdar, 							vahid qiyməti, endirim və hesablanmış gəlir.
+						</p>
+
+						<p class="description_dark">Gəlir əvvəlcədən müəyyən edilmiş 									düstura əsasən hesablanmışdı:<br>
+
+							<em>Revenue = Quantity × Unit price × (1 − Discount / 100)</em>
+						</p>
+
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Fakt cədvəlinin ətrafında əlavə məlumat saxlayan 									bir neçə ölçü cədvəli var. Bunlara aşağıdakılar daxildir:</p>					
+							
+
+							<ul>
+								<li>Məhsul ölçüsü: Məhsulun adı, kateqoriyası və mənşəyi</li>
+
+								<li>Filial ölçüsü: Filialın yeri, regionu və ölçüsü</li>
+								
+								<li>Zaman ölçüsü: Tarix, ay, il və həftənin günü.</li>
+
+							</ul>
+						</div>	
+				
+						<p class="description_dark">Bu struktur sayəsində satışları müxtəlif 								perspektivlərdən, məsələn dövr, məhsul və ya yer üzrə analiz etmək mümkündür.</p>
+
+						<h5 class="subtitle_dark">Modelin tətbiqi</h5>
+
+						<p class="description_dark">Model əvvəlcə məntiqi olaraq dizayn edildi, sonra texniki 								olaraq tətbiq olundu. Hər cədvəlin unikal açarı var ki, əlaqələr birmənalı qalsın. 								Əlaqələr klassik ulduz sxeminə uyğundur. Mərkəzdə mərkəzi fakt cədvəli dayanır və 								açar dəyərlər vasitəsilə üç ölçü cədvəlinə qoşulur. Power BI-də bu 							əlaqələr fayllar idxal edildikdən sonra avtomatik tanınır. Model görünüşündə 							bu, cədvəllər arasındakı əlaqələri göstərən aydın ulduz forması yaradır.
+						</p>
+			
+															
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Strukturun qısa bir hissəsi:</p>					
+							
+
+							<ul>
+								<li>fact_sales - dim_product: ProductID vasitəsilə əlaqə</li>
+
+								<li>fact_sales - dim_branch: BranchID vasitəsilə əlaqə</li>
+								
+								<li>fact_sales - dim_date: Date vasitəsilə əlaqə</li>
+
+							</ul>
+						</div>	
+						
+						<p class="description_dark">Bu sadə struktur müxtəlif mənbələrdən gələn məlumatları 								mürəkkəb birləşdirmələr və ya uzun SQL sorğuları tələb etmədən birləşdirməyə imkan verir.
+						</p>
+
+						
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/DataModel1.png"
+								alt="Power BI-də ulduz sxemli məlumat modeli"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">Power BI-də məlumat modeli </figcaption>
+						</figure>
+
+			
+						<h5 class="subtitle_dark">Əsas göstəricilərin hesablanması və istifadəsi</h5>
+
+						<p class="description_dark"> Gəlir ya birbaşa verilənlər bazasında saxlanıla, ya da Power BI-də hesablana bilər. Bu işdə ikinci variant istifadə olundu, çünki daha çevikdir. 								Hesablama Power BI-də hər sətir üçün avtomatik 								icra olunan sadə düsturla aparıldı. Nəticədə model dinamik qalır: qiymətlər və ya miqdarlar 								dəyişərsə, gəlir dəyəri avtomatik uyğunlaşır.
+						</p>
+		
+						<p class="description_dark">Bu məlumat modeli ilə sonrakı ETL prosesi üçün 							əsas yaradıldı. Məlumatlar artıq elə strukturlaşdırılıb ki, növbəti mərhələdə 								Power BI-də təmizlənə, birləşdirilə və analiz edilə bilsin.
+						</p>
+
+						
+
+						<h5 class="subtitle_dark">ETL prosesi (Extract, Transform, Load)</h5>
+
+						<p class="description_dark">ETL prosesi hər biznes intellekti həllinin mərkəzi komponentidir. O, müxtəlif mənbələrdən gələn məlumatların toplanmasını, təmizlənməsini və 								analiz üçün hazırlanmasını təmin edir. Sylter Fisch-də ETL prosesi üç addımdan ibarətdir: 								çıxarılma, çevrilmə və yüklənmə.
+						</p>
+
+						<p class="subtitle_dark">Extract (Məlumatların çıxarılması)</p>
+
+						<p class="description_dark"> Bu addımda məlumatlar əməliyyat sistemlərindən götürülür.
+							Sylter Fisch-də onlar üç mənbədən gəlir. POS sistemi (satışlar), ERP sistemi 								(məhsullar və ehtiyat məlumatları) və marketinqdən gələn Excel faylları (kampaniyalar). Bütün məlumatlar 								CSV faylları kimi ixrac olunur, çünki bu format emal etmək üçün asandır. Fayllar sözdə 							staging sahəsində saxlanılır və orada sonradan əlavə emal oluna bilər.
+						</p>
+
+						<p class="subtitle_dark">Transform (Məlumatların təmizlənməsi və harmonizasiyası)</p>
+
+						<p class="description_dark">Çevrilmə mərhələsində məlumatlar yoxlanılır, təmizlənir və 								standartlaşdırılır.
+							Məqsəd analiz üçün təmiz və ardıcıl məlumat əldə etməkdir.
+						</p>
+
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Ən vacib addımlara aşağıdakılar daxildir:</p>					
+							
+
+							<ul>
+								<li>Formatın düzəlişi: Tarix formatları standartlaşdırılır (məs. "2025-06-10").</li>
+
+								<li>Səhvlərin düzəldilməsi: Boş dəyərlər və dublikatlar silinir.</li>
+								
+								<li>Gəlirin hesablanması: Gəlir miqdar və vahid qiymətindən hesablanır.</li>
+							</ul>
+						</div>	
+						<p class="description_dark">Bu yolla rəqəmlərin mənbəyi ilə bağlı 								qarışıqlıq yaranmır.</p>
+
+					
+						<p class="description_dark">İllüstrasiya məqsədi ilə təmizləməni avtomatik yerinə yetirən 									kiçik bir Python skripti yaradıldı. Bu sadə prosedur sayəsində bütün 									gəlir rəqəmlərinin düzgün və izlənə bilən olması təmin edilir.			
+						</p>
+
+						
+
+						<h5 class="subtitle_dark">BI prototipi</h5>
+				
+						<p class="description_dark">Bu fəsildə Sylter Fisch şirkəti üçün biznes intellekti prototipimin 								praktik tətbiqini təsvir edirəm. Məqsəd əvvəlki fəsillərdəki nəzəri əsasları, xüsusilə məlumat 								modelini və ETL prosesini, işlək BI həllində nümayiş etdirmək idi. Python (Pandas) 								və Power BI ilə işlədim.
+						</p>
+
+						<p class="description_dark">Bütün skriptlər, məlumat dəstləri və ekran görüntüləri GitHub 									repositoriyamda sənədləşdirilib:<br>
+							<a href="https://github.com/Elli55/BI-Prototyp">https://github.com/Elli55/BI-Prototyp</a>
+						</p>
+
+						<h5 class="subtitle_dark">Python ilə ETL tətbiqi</h5>
+
+						<p class="description_dark">İlkin məlumatlar dörd CSV faylından ibarət idi: verkauf.csv, 									produkt.csv, filiale.csv və kampagne.csv. Bu faylları Google Colab-də 							Python ilə emal etdim ki, onları təmizləyim, standartlaşdırım və Power BI üçün hazırlayım.
+						</p>
+
+						<p class="ul-li-title">Kodumdan bir nümunə:</p>
+
+						<p class="code-text">import pandas as pd <br>
+ 
+								verkauf = pd.read_csv("verkauf.csv") <br>
+								verkauf['Datum'] = pd.to_datetime(verkauf['Datum'], format='%Y-%m-%d') <br>
+								verkauf.dropna(inplace=True) <br>
+								verkauf.drop_duplicates(inplace=True) <br>
+								verkauf['Umsatz'] = verkauf['Menge'] * verkauf['Einzelpreis'] <br>
+								verkauf['Kampagne_Flag'] = verkauf['Datum'].between('2025-06-01', '2025-06-14')									
+						</p>
+
+						<p class="description_dark">Bu ETL prosesi ilə bütün məlumatlar avtomatik təmizləndi. 								Avtomatik gəlir hesablanması xüsusilə vacib idi, çünki əl səhvlərinin qarşısını alır. Sonra 							təmizlənmiş məlumatları yeni fayllar kimi saxladım (produkte_clean, filialen_clean, 									verkauf_powerbi, Kampaniyalar_zr) və onları Power BI-ə idxal etdim.
+						</p>
+
+					
+						<p class="subtitle_dark">Relyasion məlumat modeli</p>
+
+						<p class="description_dark">Məlumat modeli Power BI-də ulduz sxemi 								prinsipinə uyğun, lakin kompakt, praktikaya yönəlmiş variantda quruldu. Mərkəzdə bütün satış 								və endirim məlumatlarını ehtiva edən verkauf_powerbi fakt cədvəli dayanır. Onun ətrafında 							üç əsas ölçü, həmçinin əlavə DAX 							əsaslı göstəricilərin saxlandığı köməkçi kampaniya cədvəli var.
+						</p>
+
+			
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Əlaqələr Power BI-də avtomatik tanındı:</p>					
+							
+
+							<ul>
+								<li>produkte_clean[ProduktID] - verkauf_powerbi[ProduktID]</li>
+
+								<li>filialen_clean[FilialID] - verkauf_powerbi[FilialID]</li>
+								
+								<li>Kampaniyalar_zr[ProduktID] → verkauf_powerbi[ProduktID]</li>
+							</ul>
+						</div>	
+
+	
+						<p class="description_dark">Ayrı zaman ölçüsü (dim_date) yaradılmadı, çünki tarix 							sahəsi birbaşa fakt cədvəlinə inteqrasiya olunub. Bu, modeli daha kompakt edir, lakin 							hələ də dövr, məhsul, region və kampaniya üzrə analizlər üçün tam uyğundur.
+						</p>
+
+						<p class="subtitle_dark">Məlumatların yüklənməsi və validasiyası</p>
+			
+						<p class="description_dark">Təmizləmədən sonra dörd faylın hamısını Power BI-ə yüklədim. 								Əlaqələr avtomatik tanındı və model görünüşündə göstərildi.
+						</p>
+
+			
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/DataModel2.png"
+								alt="Power BI-də qurulmuş relyasion məlumat modeli"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">BI prototipinin birinci səhifəsi</figcaption>
+						</figure>
+
+						<p class="description_dark">Yoxlama üçün bütün 								gəlir rəqəmlərinin düzgün ötürüldüyünə əmin olmaq məqsədi ilə sadə DAX düsturları yaratdım:
+						</p>
+		
+						<p class="code-text">Umsatz_Total = SUM(verkauf_powerbi[Umsatz])<br>
+							Avg_Warenkorb = DIVIDE(SUM(verkauf_powerbi[Umsatz]),<br>
+							COUNTROWS(verkauf_powerbi))<br>
+						</p>
+
+						<p class="subtitle_dark">Power BI panelində vizuallaşdırma</p>
+
+						<p class="description_dark">Hazır BI prototipi müxtəlif analiz məqsədlərini əhatə edən dörd hesabat səhifəsindən ibarətdir. Bütün səhifələr məlumatı aydın və ardıcıl 								vizuallaşdırmaq üçün IBCS və Hichert 								SUCCESS prinsiplərinə uyğun dizayn edilib.
+						</p>
+
+						<p class="subtitle_dark">Səhifə 1 - KPI icmalı</p>
+						
+						<div class="ul-with-title">
+
+							<p class="ul-li-title">Bu səhifə idarəetmə kokpiti kimi xidmət edir və ən 									vacib performans göstəricilərini bir baxışda göstərir:</p>					
+							
+
+							<ul>
+								<li>Ümumi gəlir</li>
+
+								<li>Orta səbət dəyəri</li>
+								
+								<li>Aylıq gəlir artımı (MoM)</li>
+
+								<li>Gəlirə görə ilk 3 məhsul</li>
+							</ul>
+						</div>	
+
+						<p class="ul-li-title">Aylıq artım üçün nümunə DAX düsturu:</p>
+
+						<p class="code-text">Umsatz_MoM =<br>
+							VAR PrevMonth =<br>
+							CALCULATE([Umsatz_Total], DATEADD(verkauf_powerbi[Datum], -1, MONTH))<br>
+							RETURN DIVIDE([Umsatz_Total] - PrevMonth, PrevMonth)<br>
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/Side1.png"
+								alt="BI prototipinin KPI icmal səhifəsi"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">BI prototipinin birinci səhifəsi</figcaption>
+						</figure>
+						
+	
+						<p class="description_dark">Xətti diaqram gəlir tendensiyasını göstərir, yanında KPI kartları 								sürətli qərar dəstəyi təqdim edir. Bu səhifə rəhbərliyə cari 								biznes tendensiyası haqqında icmal verir.
+						</p>
+
+						
+						<p class="subtitle_dark">Səhifə 2 - Məhsul analizi</p>
+
+						<p class="description_dark">Produkt_Umsatz = SUMX(verkauf_powerbi, verkauf_powerbi[Menge] * 									verkauf_powerbi[Einzelpreis])
+						</p>						
+
+						<p class="ul-li-title">Nümunə DAX:</p>
+
+						<p class="code-text">Umsatz_Pro_Qm = DIVIDE(SUM(verkauf_powerbi[Umsatz]), 												SUM(filialen_clean[Flaeche_qm]))<br>
+						</p>
+				
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/Side2.png"
+								alt="BI prototipinin məhsul analizi səhifəsi"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">BI prototipinin ikinci səhifəsi </figcaption>
+						</figure>
+
+						<p class="description_dark">Filtrlər (məs. kateqoriya və ya məhsul adı) vasitəsilə hansı məhsulların ən çox 								gəlir gətirdiyini və ya mövsümi dalğalanmalar göstərdiyini asanlıqla 								görmək olar.
+						</p>
+
+						<p class="subtitle_dark">Səhifə 3 - Coğrafi analiz</p>
+
+						<p class="description_dark">Bu səhifə filiallar arasındakı regional fərqləri göstərir. Bunun 								üçün filialen_clean cədvəlindən istifadə olundu.
+						</p>
+
+						<div class="ul-with-title">							
+
+							<ul>
+								<li>Xəritə vizuallaşdırması: Filial üzrə gəlir</li>
+
+								<li>Cədvəl: Kvadrat metr üzrə gəlir (Flaeche_qm)</li>
+								
+							</ul>
+						</div>	
+
+						<p class="ul-li-title">DAX düsturu:</p>
+
+						<p class="code_dark">Umsatz_Pro_Qm = DIVIDE(SUM(verkauf_powerbi[Umsatz]), 											SUM(filialen_clean[Flaeche_qm]))
+						</p>
+
+						<figure class="figur-for-fotos-center">
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/Side3.png"
+								alt="BI prototipinin coğrafi analiz səhifəsi"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">BI prototipinin üçüncü səhifəsi </figcaption>
+						</figure>
+
+						<p class="description_dark">Bu analizlə hansı regionların daha yaxşı və ya zəif 								performans göstərdiyi dərhal görünür. Bu, xüsusilə logistika və yer seçiminin 								optimallaşdırılması üçün faydalıdır.
+						</p>
+
+						<p class="subtitle_dark">Səhifə 4 - Kampaniya analizi</p>
+
+						<p class="description_dark">Bu səhifə endirim kampaniyalarının uğurunu analiz edir. Kampaniya 								dövründəki satışlar (Kampagne_Flag = TRUE) kampaniyasız satışlarla müqayisə olunur.
+						</p>
+
+						<p class="code-text">Kampagnen_Umsatz =<br>
+							CALCULATE(SUM(verkauf_powerbi[Umsatz]),<br>
+							verkauf_powerbi[Kampagne_Flag] = TRUE)<br><br>
+
+							NichtKampagnen_Umsatz =<br>
+							CALCULATE(SUM(verkauf_powerbi[Umsatz]),<br>
+							verkauf_powerbi[Kampagne_Flag] = FALSE)<br><br>
+
+							Rabatt_Durchschnitt = AVERAGE(Kampaniyalar_zr[Rabatt (%)])<br>
+						</p>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Casestudies/SylterFisch/Side4.png"
+								alt="BI prototipinin kampaniya analizi səhifəsi"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">BI prototipinin dördüncü səhifəsi</figcaption>
+						</figure>
+
+						<p class="description_dark">Vizuallaşdırmalar sütun diaqramlarından, KPI kartlarından və ən yaxşı promosyon məhsulları ilə məhsul 							cədvəlindən ibarətdir. Bu yolla marketinq komandası hansı kampaniyaların həqiqətən gəlir artımına 							səbəb olduğunu birbaşa görə bilir.
+						</p>
+
+						
+					
+						<p class="subtitle_dark">Nəticə və fayda</p>
+
+						<p class="description_dark">Sylter Fisch üçün hazırlanmış BI prototipi müxtəlif mənbələrdən gələn əməliyyat 								məlumatlarının kompakt, aydın strukturlaşdırılmış modeldə necə birləşdirilə biləcəyini göstərir. 								Python (ETL üçün) və Power BI (vizuallaşdırma üçün) birləşməsi sayəsində 							aşağıdakıları edən çevik sistem yaranır:
+						</p>
+
+						<div class="ul-with-title">							
+
+							<ul>
+								<li>satış rəqəmlərini şəffaf təqdim edir,</li>
+
+								<li>regional fərqləri vurğulayır,</li>
+
+								<li>kampaniyaları ölçülə bilən edir,</li>
+
+								<li>məlumat əsaslı qərarları dəstəkləyir.</li>
+								
+							</ul>
+						</div>	
+
+						<p class="description_dark">Layihə sübut edir ki, idarə oluna bilən resurslarla belə peşəkar, 									çevik BI həlli mümkündür, bu, Sylter Fisch-də məlumat əsaslı korporativ 							mədəniyyətə doğru ilk addımdır.
+						</p>
+
+						
+						
+	
+	
+						<h5 class="subtitle_dark">Refleksiya və tapşırığa cavab</h5>
+
+						<p class="description_dark">Bu nümunə analizdə Sylter Fisch şirkəti üçün biznes intellekti sisteminin 							necə qurula biləcəyi göstərildi. Məqsəd müxtəlif mənbələrdən gələn satış məlumatlarını 								birləşdirən və bununla da məlumat əsaslı qərar qəbulunu mümkün edən həll hazırlamaq idi. 							Aşağıda tapşırığın necə yerinə yetirildiyi və hansı 								nəticələrin əldə olunduğu qısa şəkildə əks etdirilir.
+						</p>
+
+						<p class="subtitle_dark">Əməliyyat sistemlərinin müəyyənləşdirilməsi:</p>
+
+						<p class="description_dark">İstifadə olunan üç mənbə (POS, ERP və Marketinq) aydın şəkildə müəyyən edildi 							və təsvir olundu. POS məlumatları satış informasiyasını təqdim etdi, ERP sistemi 							məhsul və filial məlumatlarını verdi, marketinq Excel faylı isə kampaniyaları təmin etdi. Bu, 								sonrakı analiz üçün tam əsas yaratdı.
+						</p>
+
+						<p class="subtitle_dark">Məlumat modelləşdirməsi:</p>
+
+						<p class="description_dark">Məntiqi model kimi ulduz sxemi seçildi. O, satış məlumatları üçün fakt 							cədvəli və bir neçə ölçü cədvəli (məhsul, filial, tarix, kampaniya) ehtiva edir. Bu 							struktur Power BI-də texniki olaraq tətbiq olundu və aydın və sürətli qiymətləndirmələrə imkan verir.
+						</p>
+
+						<p class="subtitle_dark">ETL prosesi:</p>
+
+						<p class="description_dark">ETL prosesi Python (Pandas) ilə həyata keçirildi. Məlumatlar 							təmizləndi, standartlaşdırıldı və əlavə əsas göstəricilərlə (məs. gəlir, 								Kampagne_Flag) zənginləşdirildi. Kod məlumatların necə emal olunduğunu və Power BI üçün necə hazırlandığını şəffaf şəkildə göstərir.
+						</p>
+
+						<p class="subtitle_dark">Vizuallaşdırma və analiz:</p>
+
+						<p class="description_dark">Power BI paneli dörd səhifədən ibarətdir: KPI icmalı, məhsul 							analizi, coğrafi analiz və kampaniya analizi. Hər səhifə fərqli 								perspektivlər təqdim edir və məlumata əsaslanan idarəetmə qərarlarını mümkün edir. Xüsusilə 								filial gəlirlərinin və kampaniya performansının müqayisəsi yüksək əlavə dəyər yaradır.
+						</p>
+
+						
+						<p class="subtitle_dark">Tətbiqin qiymətləndirilməsi:</p>
+
+						<p class="description_dark">Seçilmiş yanaşma qəsdən praqmatik və tətbiqi asan idi. 							Python və Power BI işlək, çevik BI 							sistemi yaratmaq üçün bir-birini yaxşı tamamlayır. Gələcək versiya üçün fiziki əsas kimi SQL verilənlər bazasından istifadə 							faydalı olardı ki, məlumat saxlanması daha peşəkar dizayn edilsin.
+						</p>					
+
+					</div>
+
+			</section>	
+
+		</article>
+
+						
+
+	

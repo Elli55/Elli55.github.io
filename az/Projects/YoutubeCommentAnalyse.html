@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="YouTube şərhlərinin süni intellekt dəstəyi ilə analizi: məlumat toplama iş xətti, sentiment və mövzu analizi terminal tətbiqi kimi qurulub.">
+	<title>YouTube Şərh Analizi - Terminal Tətbiqi | Elli</title>
+	<link rel="icon" href="../../elli.ico" type="image/x-icon">
+	<link rel="stylesheet" href="../../style.css" type="text/css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<article id="head" class="container_head">
+			<section class="description-text">
+				<h1>Alrahman Elli Verdiyev</h1>
+			</section>
+			<nav class="right">
+				<ul class="line_ul">
+					<li><a href="../index">Ana səhifə</a></li>
+					<li><a href="../about">Haqqımda</a></li>
+					<li><a href="../CaseStudies/AiBasedIelsCoursMarktAnalys">Nümunə Analizlər</a></li>
+					<li><a href="../Projects/EscVol">Layihələr/Proqramlar</a></li>
+				</ul>
+				<div class="lang-switch" aria-label="Dil">
+					<a href="/Projects/YoutubeCommentAnalyse" hreflang="en" lang="en" title="English" data-lang="en">EN</a>
+					<a href="/az/Projects/YoutubeCommentAnalyse" hreflang="az" lang="az" title="Azərbaycanca" data-lang="az" class="active-lang" aria-current="page">AZ</a>
+					<a href="/de/Projects/YoutubeCommentAnalyse" hreflang="de" lang="de" title="Deutsch" data-lang="de">DE</a>
+				</div>
+			</nav>
+		</article>
+	</header>
+
+	<main class="dark">
+			<article id="board" class="container_dark">
+				<section class="name-of-choised-content">
+
+					<h2>DEV Proqramları</h2>
+
+					<section class="titels_of_content">
+	    					<a href="YoutubeCommentAnalyse" class="chois-template active-link" >YouTube şərh analizi</a>
+	    					<a href="AmazoneProductAnalyse" class="chois-template" >Amazon məhsul analizi</a>
+	    					<a href="ProgressingApp" class="chois-template" >Progressing-App</a>
+					</section>
+					
+					<h2>Sosial/Təhsil proqramları</h2>
+					<section class="titels_of_content">
+						<a href="ContentManagement" class="chois-template" >Kontent idarəetməsi</a>
+						<a href="hackathon" class="chois-template" >LoopLab hakatonu</a>
+						<a href="EscVol" class="chois-template" >ESC könüllülüyü</a>
+						<a href="HighProfiling" class="chois-template" >Karyera strategiyası və High Profiling®</a>
+						<a href="Communication" class="chois-template" >Ünsiyyət gücü</a>
+						<a href="Lead" class="chois-template" >Liderlik proqramı</a>
+						<a href="Save" class="chois-template" >Əmanət oyunu</a>
+					</section>
+
+					<h2 >Kommersiya layihələri</h2>
+					<section class="titels_of_content">
+						<a href="BeSavad" class="chois-template" >Be!Savad</a>
+						<a href="AcOldun" class="chois-template" >Ac Oldun?</a>
+	
+					</section>
+
+				</section>
+				<section class="choised-content">
+
+					<div class="content">
+						<h1 class="titles_dark"> YouTube Şərh Analizi / Terminal Tətbiqi </h1>
+
+						<h5 class="subtitle_dark">Müəyyən mövzu üzrə YouTube videolarından müvafiq istifadəçi şərhlərinin toplanması və onların Gemini AI ilə analizi.</h5>
+
+						<p class="description_dark">GitHub Repozitoriyası: <a 														href="https://github.com/Elli55/youtube_comment_analyse" target="_blank">									Elli55/youtube_comment_analyse</a> 
+						</p>
+
+						<p class="description_dark">Əvvəlcə alqoritm sizdən aldığı 'açar sözlər'dən istifadə edərək YouTube axtarışı həyata keçirir. Sonra müvafiq video nəticələrini sizinlə paylaşır və onları bir 'yığımda' (stack) hazır saxlayır. Daha sonra bu videoların aid olduğu kateqoriyaları analiz edir və sizə göstərir. Bunun səbəbi, bəzən eyni açar sözün tamamilə fərqli və əlaqəsiz kateqoriyalardan videolar verə bilməsidir. İstəsəniz, müəyyən kateqoriyaları axtarışdan çıxara bilərsiniz. Bundan sonra qalan kateqoriyalardakı videoların şərhləri toplanır. Toplanmış şərhlər bir neçə mərhələli məntiqi təmizləmədən keçir ki, lazımsız və ya mənasız şərhlər AI-nın analizinə mane olmasın. Təmizlənmiş şərhlər 500-lük qruplar şəklində AI-ya göndərilir və hər 'budaq'ın nəticəsi mətn faylına yazılır. Həmin faylın ünvanını və adını terminalda görə bilərsiniz. Bundan sonra bütün budaqların nəticələrini ehtiva edən txt faylı yenidən AI-ya göndərilir və yekun ümumi nəticə analiz olunur. Qeyd etmək lazımdır ki, AI-ya göndərilən bütün promptlar əvvəlcədən şablonlaşdırılıb və sizin təqdim etdiyiniz bir neçə parametrlə tamamilə mövzunuza uyğunlaşdırılıb.
+						</p>
+
+						<p  class="description_dark">Tətbiqi işə salmaq üçün sadəcə əsas Python faylını işə salmalısınız. Bundan sonra terminalda suallar görünəcək və sizə 'açar sözləri', 'ölkəni', 'dili', 'kateqoriyaları', 'obyektləri' və 'mövzunu' seçmək imkanı verəcək. Bütün bu girişlərlə alqoritm sizin üçün ən uyğun şərhləri avtomatik toplayır və AI üçün ən optimal promptu da hazırlayır. 
+						</p>
+
+						<p class="description_dark"> Aşağıda kiçik bir nümunə analizi və ondan alınan yekun nəticəni paylaşıram. Almaniyadakı YouTube istifadəçilərinin YouTube-dakı Python dərsləri barədə fikirlərini analiz etməyə çalışmışam. Nəticə aşağıdadır. 
+
+						</p>
+							
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_1.png"
+								alt="YouTube şərh analizi tətbiqinin konfiqurasiya ekranı"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">1. Sadəcə konfiqurasiya və başlatma </figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_2.png"
+								alt="Qovluq və maksimum nəticə sayının seçim ekranı"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">2. Qovluğun və maksimum nəticə sayının seçilməsi 									</figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_3.png"
+								alt="Mövzu və məqsədlərin seçim ekranı"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">3. Mövzunun və məqsədlərin seçilməsi </figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_4.png"
+								alt="Şərhlərin toplanmasının başladılması terminalda"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">4. Toplamanın başladılması </figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_5.png"
+								alt="Şərhlərin toplanması terminalda"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">5. Toplama </figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_6.png"
+								alt="Budaqların yaradılması və konfiqurasiyası terminalda"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">6. Budaqların yaradılması və konfiqurasiyası </figcaption>
+						</figure>
+
+						<figure class="figur-for-fotos-center">
+
+							<img 	class="foto-center" 
+								src="/Fotos/Projects/YoutubeTerminalApp/screen_youtube_7.png"
+								alt="Analizin yekun nəticəsi terminalda"
+  								loading="lazy"
+  								decoding="async">
+
+							<figcaption class="description-text">7. Nəticə  </figcaption>
+						</figure>
+						
+
+						<p class="code-text"># Ümumi Xülasə</p>
+						
+						<p class="code-text"> Bu keyfiyyət əsaslı tədqiqat Python dərs videolarına dair minlərlə YouTube şərhini araşdıran budaq səviyyəsində analitik hesabatları sintez edir. Ümumi sentiment qəti şəkildə müsbətdir (budaqlar üzrə adətən 60% ilə 78% arasında dəyişir) və bu, hərtərəfli, ödəniş divarı olmayan, uzunformatlı təhsil məzmununa dərin minnətdarlıqdan qaynaqlanır. Öyrənənlər son dərəcə geniş demoqrafik əhatə təşkil edir, yeniyetmələrdən və universitet tələbələrindən tutmuş yaşlı insanlara, təqaüdçülərə və peşəsini dəyişənlərə qədər, və onlar tez-tez bu pulsuz dərsləri bahalı bootcamp-larla və sərt institusional dərslərlə müqayisə edib onların xeyrinə fərqləndirirlər. 
+	
+						</p>
+
+						<p  class="code-text"> Əsas anlayışlar (məsələn, dəyişənlər, dövrlər, funksiyalar və siyahılar) barədə ilkin ictimai məlumatlılıq və anlayış yüksək olsa da, öyrənənlər daim çətinliklərlə üzləşirlər. Əsas problemlərə ilkin mühitin qurulması (məsələn, path konfiqurasiyaları, terminal xətaları, IDE uyğunsuzluqları), abstrakt sintaksisdən real tətbiqlərə keçid və "tutorial hell" (dərslik cəhənnəmi) psixoloji maneəsi daxildir. Almandilli kontekstdə istifadəçilər bu dərslərdən rəsmi akademik tədrisi (məktəb informatika və universitet imtahanları) və peşəkar İT yenidən hazırlığını (*Umschulung*) tamamlamaq üçün istifadə edirlər. İmkanlar strukturlaşdırılmış çoxpilləli yol xəritələrinin yaradılmasında, başdan-başa praktik layihələrdə və AI-nın köməkçi öyrənmə asistenti kimi inteqrasiyasındadır.
+						</p>
+
+						<p class="code-text"># Ümumi İctimai Məlumatlılıq</p>
+
+						<p class="code-text"> Giriş səviyyəli mexanika baxımından Python dərsləri barədə ictimai məlumatlılıq və anlayış ümumiyyətlə yüksəkdir, baxmayaraq ki, bacarıq səviyyəsi istifadəçi qrupları arasında əhəmiyyətli dərəcədə fərqlənir.
+						</p>
+
+						<p class="code-text">- **Ümumi bilik sahələri:** İzləyicilər proqramlaşdırmanın əsas anlayışlarını, o cümlədən dəyişənlər, sətirlər (strings), arifmetik əməliyyatlar, sadə şərt operatorları (`if/else`), `for`/`while` dövrləri, funksiyalar və siyahıları ardıcıl olaraq mənimsəyirlər. Bir çoxu mətn əsaslı oyunlar (tic-tac-toe, təxmin oyunları) və kalkulyatorlar kimi interaktiv mini-layihələri uğurla tamamlayır.
+						</p>
+
+						<p class="code-text">- **Ümumi anlaşılmazlıqlar:** Qarışıqlıq nadir hallarda əsas məntiqdən, daha çox texniki icradan qaynaqlanır. Yeni başlayanlar tez-tez mühitin qurulması (məsələn, əmr sətri xətaları, path dəyişənləri, interpreter konfiqurasiyaları), kitabxana asılılıqlarının idarəsi (məsələn, `pip`, virtual mühitlər) və uyğunsuz məlumat tiplərinin qarışdırılması (məsələn, sətirlərlə tam ədədlərin birləşdirilməsi) ilə çətinlik çəkirlər. Bəzi təkmil öyrənənlər sintaksisi və ya fayl tiplərini də qarışdırırlar (məsələn, Windows batch fayllarını Python ilə səhv salırlar).
+						</p>
+
+	
+						<p class="code-text">- **Tez-tez istifadə olunan terminologiya:** Şərh yazanlar dərslərdə öyrədilən texniki terminləri aktiv şəkildə işlədirlər, məsələn *Variablen, Schleifen (dövrlər), Listen, Funktionen, OOP (Objektorientierte Programmierung), print, input, int/float, VS Code, PyCharm, Pandas, NumPy,* və *Matplotlib*.
+						</p>
+
+						<p>---</P>
+
+						<p class="code-text"># Ümumi İnformasiya Ehtiyacları </p>
+
+						<p class="code-text"> İzləyicilər əsas sintaksis ilə tətbiqi bacarıq arasındakı boşluğu bağlayan ardıcıl informasiya ehtiyacları ifadə edirlər. Bunlar üç əsas kateqoriyada qruplaşdırılır:
+						</p>
+
+						<p class="code-text"> 1. **Praktik təlimat və "reallığa körpü":** Öyrənənlər tez-tez konsol skriptlərindən kənara necə çıxmağı soruşurlar. Onlar real tətbiqlərin necə qurulacağını, müstəqil proqram təminatının necə yerləşdiriləcəyini, ofis tapşırıqlarının avtomatlaşdırılmasını (məsələn, qarışıq Excel cədvəllərinin idarəsi) və ya Python-un verilənlər bazaları və API-lərlə necə bağlanacağını bilmək istəyirlər.
+						</p>
+
+						<p class="code-text"> 2. **Qurulum və problem həlli dəstəyi:** İstifadəçilər quraşdırma xətaları, əmr sətri marşrutlaşdırma uğursuzluqları (məsələn, Microsoft Store-a yönləndirmə), çatışmayan redaktor genişlənmələri və paket import xətaları üçün təcili texniki yardım axtarırlar.
+						</p>
+
+						<p class="code-text">3. **Strukturlaşdırılmış öyrənmə yol xəritələri:** İzləyicilər əsasları mənimsədikdən sonra nəyi öyrənməli olduqları barədə ardıcıl təlimat istəyirlər, xüsusilə Data Science, Süni İntellekt və ya Maşın Öyrənməsi kimi ixtisaslaşmış karyera yollarını hədəflədikdə.
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Ümumi Sentiment</p>
+
+						<p class="code-text">Şərh bölmələrinin emosional mənzərəsi yüksək iştirak və xoşməramlılıqla xarakterizə olunur:
+						</p>
+
+						<p class="code-text">- **Müsbət münasibətlər (~60%–78%):** Pulsuz, yüksək səviyyəli təhsil resurslarına dərin minnətdarlıq, təlimçilərin aydın tempi və pedaqoji aydınlığına təriflər və şəxsi nailiyyətlərin (imtahanları keçmək, iş tapmaq) qeyd olunması ilə şərtlənir.
+						</p>
+
+						<p class="code-text">- **İnformasiya axtarışı davranışı (~12%–30%):** Texniki suallar, xətaların aradan qaldırılması xahişləri, sintaksis izahları və yol xəritəsi sorğuları ilə təmsil olunur.
+						</p>
+
+						<p class="code-text">- **Qarışıq reaksiyalar (~3%–6%):** Məzmuna heyranlığı kodlaşdırmanın mürəkkəbliyi, sürətli temp və ya kiçik alət uyğunsuzluqları üzündən ^ şəxsi məyusluqla qarışdırır.
+						</p>
+
+						<p class="code-text">- **Neytral münasibətlər (~3%–15%):** Taymstamplar, öyrənmə qeydləri, davamiyyət qeydləri və təşkilati indekslərdən ibarətdir.
+						</p>
+
+						<p class="code-text">- **Mənfi münasibətlər (&lt;1%–10%):** Əsasən qurulum maneələrinə, texniki məyusluğa və ya struktur problemlərinin (məsələn, audio problemləri və ya işləməyən linklər) tənqidinə yönəlir.
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Budaqlararası Mövzu Sintezi</p>
+
+						<p class="code-text">Məlumatlar bir neçə budaq hesabatında ardıcıl olaraq görünən bir sıra dominant mövzuları ortaya qoyur:
+						</p>
+
+						<p class="code-text">1. **Pulsuz, yüksək keyfiyyətli təhsilə qiymət verilməsi**</p>
+
+						<p class="code-text">- *Ardıcıllıq:* Bütün budaqlarda tez-tez müşahidə olunur.</p>
+
+						<p class="code-text">- *Sübut:* Yüzlərlə şərh yaradıcıları saatlarla davam edən, reklamsız və ya az maneəli, bahalı ənənəvi alternativlərdən daha yaxşı olan kurslar təqdim etdiklərinə görə tərifləyir.
+						</p>
+
+						<p class="code-text">- *Niyə vacibdir:* Kommersiyalaşmış təhsildən geniş yayılmış istehlakçı yorğunluğunu və əlçatan rəqəmsal resurslara güclü bazar üstünlüyünü vurğulayır.
+						</p>
+
+						<p class="code-text">2. **Karyera keçidləri və ömürboyu öyrənmə**</p>
+
+						<p class="code-text">- *Ardıcıllıq:* Bir neçə budaqda tez-tez müşahidə olunur.</p>
+
+						<p class="code-text">- *Sübut:* Yetkin öyrənənlər, peşəsini dəyişənlər və yaşlı insanlar (o cümlədən 50-lərin sonu, 60 və 70 yaşlarında olanlar) texnologiya, data science və ya avtomatlaşdırma sahəsinə keçmək məqsədlərini açıq şəkildə bölüşürlər.
+						</p>
+
+						<p class="code-text">- *Niyə vacibdir:* Python təhsilinin müxtəlif yaş qrupları üzrə sosial-iqtisadi mobillik üçün əsas katalizator olduğunu sübut edir.
+						</p>
+
+						<p class="code-text">3. **"Reallığa körpü" və layihə tətbiqi**</p>
+
+						<p class="code-text">- *Ardıcıllıq:* Bir neçə budaqda tez-tez müşahidə olunur.</p>
+
+						<p class="code-text">- *Sübut:* İzləyicilər əsas skriptləri funksional proqramlara, tətbiqlərə və ya məlumat iş xətlərinə necə çevirməyi daim soruşur və "tutorial hell"dən çıxmağın çətinliyini qeyd edirlər.
+						</p>
+
+						<p class="code-text">- *Niyə vacibdir:* Passiv öyrənənlərin yoldan çıxdığı və ya aktiv developerlərə keçdiyi kritik məqamı müəyyən edir.
+						</p>
+
+						<p class="code-text">4. **Akademik xilasetmə və institusional tamamlama**</p>
+
+						<p class="code-text">- *Ardıcıllıq:* Bir neçə budaqda müşahidə olunur.</P>
+
+						<p class="code-text">- *Sübut:* Tələbələr onlayn dərslərdən məktəb dərslərini (*Informatik*), universitet imtahanlarını və peşəkar yenidən hazırlıq proqramlarını (*Umschulung*) keçmək üçün istifadə edirlər.
+						</p>
+
+						<p class="code-text">- *Niyə vacibdir:* Rəsmi təhsil müəssisələrindəki sistemli boşluqları göstərir ki, bunları özünü idarə edən onlayn videolar uğurla doldurur.
+						</p>
+
+						<p class="code-text">5. **Aktiv həmkar dəstəyi və kod paylaşımı**</p>
+
+						<p class="code-text">- *Ardıcıllıq:* Tez-tez müşahidə olunur.</P>
+						
+						<p class="code-text">- *Sübut:* Şərh bölmələri istifadəçilərin taymstamplar paylaşdığı, kod parçalarını debug etdiyi və alternativ sintaksis təqdim etdiyi təbii həmkar dəstəyi forumlarına çevrilir.
+						</p>
+
+						<p class="code-text">- *Niyə vacibdir:* Əsas təhsil materialını gücləndirən güclü icma əsaslı iştirakı nümayiş etdirir.
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Almaniya konteksti</p>
+
+						<p class="code-text">Çoxsaylı budaq hesabatları ilə dəstəklənən, almandilli kontekstə xas amillərə aşağıdakılar daxildir:
+						</p>
+
+						<p class="code-text">- **Rəsmi Alman təhsili və yenidən hazırlıqla inteqrasiya:** Öyrənənlər tez-tez onlayn dərslərdən Almaniya məktəblərində və universitetlərində akademik stressi idarə etmək və ya dövlət dəstəkli rəsmi peşəkar yenidən hazırlıq (*Umschulung* → *Fachinformatiker/in*) zamanı psixoloji və praktik yoldaş kimi istifadə edirlər.
+						</p>
+
+						<p class="code-text">- **Yerli texniki və inzibati maneələr:** Almandilli istifadəçilər əməliyyat sistemləri (məsələn, Linux distributivləri) üzrə lokal fayl yolu idarəsini, Windows əmr sətri konfiqurasiyalarını və regional hostinq platformalarını müzakirə edirlər.
+						</p>
+
+						<p class="code-text">- **Akademik təcililik:** Şərhlər regional istifadə modellərini ortaya qoyur: dərslər yaxınlaşan institusional imtahanlar öncəsi intensiv təcili kurslar (*Klausurvorbereitung*) rolunu oynayır.
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Çətinliklər</p>
+
+						<p class="code-text">Öyrənənlərin dəfələrlə bildirdiyi əsas maneələr ardıcıllıq dərəcəsinə görə sıralanır:
+						</p>
+
+						<p class="code-text">1. **Mühitin qurulması və infrastruktur sürtünməsi (yüksək ardıcıllıq):** Python-un quraşdırılması, path dəyişənlərinin konfiqurasiyası, terminal xətalarının həlli və kod redaktorlarının (VS Code, PyCharm) idarəsi erkən maneələr yaradır.
+						</p>
+		
+						<p class="code-text">2. **Konseptual artım və məntiq boşluqları (orta ardıcıllıq):** Sadə dəyişənlərdən dövrlər, siyahılar və obyekt yönümlü proqramlaşdırma (OOP) kimi mürəkkəb strukturlara keçid koqnitiv həddən artıq yüklənməyə səbəb olur.
+						</p>
+
+						<p class="code-text">3. **Tətbiq və yerləşdirmə boşluğu (orta ardıcıllıq):** Yeni başlayanlar konsolda mətn skriptlərini işə salmaqla müstəqil proqram təminatı, veb tətbiqlər və ya avtomatlaşdırılmış iş axınlarını yerləşdirmək arasındakı boşluğu bağlamaqda çətinlik çəkirlər.
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># İmkanlar</p>
+
+						<p class="code-text">Ən tez-tez qeyd olunan imkanlar sübut gücünə görə sıralanır:</p>
+
+						<p class="code-text">1. **Başdan-başa praktik pleylistlərin yaradılması (yüksək ardıcıllıq):** Öyrənənləri əsaslardan birbaşa sahəyə xas tətbiqlərə (Data Science, AI, Web Scraping) aparan strukturlaşdırılmış, çoxpilləli yol xəritələrinə güclü tələbat var.
+						</p>
+
+						<p class="code-text">2. **Hədəflənmiş iş axını avtomatlaşdırma təlimatları (orta ardıcıllıq):** Praktik ofis avtomatlaşdırmasını, məsələn qarışıq Excel iş kitablarının proqram yolu ilə birləşdirilməsini öyrətmək imkanları.
+						</p>
+
+						<p class="code-text">3. **AI ilə gücləndirilmiş öyrənmə iş axınları (orta ardıcıllıq):** Öyrənənlər generativ AI-nı fərdiləşdirilmiş kodlaşdırma mentoru kimi aktiv şəkildə inteqrasiya edirlər; bu, tələbələrə əsas məntiqi atlamadan AI-dan təhlükəsiz istifadə etməyi öyrətmək imkanı yaradır.
+						</p>
+
+						<p>---</p>ä
+
+						<p class="code-text"># Ümumi Nəticələr</p>
+
+						<p class="code-text">1. **Pulsuz uzunformatlı YouTube kursları müstəsna iştirak yaradır:** Yüksək keyfiyyətli, ödəniş divarı olmayan tədris videoları dərin sədaqət və yüksək tamamlama motivasiyası formalaşdırır. (**Güclü**)
+						</p>
+
+						<p class="code-text">2. **Python geniş, qeyri-ənənəvi demoqrafiyaya müraciət edir:** Auditoriya ənənəvi texnologiya tələbələrindən xeyli kənara çıxaraq yaşlı insanları, təqaüdçüləri və peşəsini dəyişənləri əhatə edir. (**Güclü**)
+						</p>
+
+						<p class="code-text">3. **Mühitin qurulması əsas əməliyyat maneəsidir:** İlkin alət quraşdırılması zamanı texniki sürtünmə əsas proqramlaşdırma məntiqindən daha çox erkən imtinaya səbəb olur. (**Güclü**)
+						</p>
+
+						<p class="code-text">4. **İnteraktiv təcrübə yaddaşda saxlama üçün həyati əhəmiyyət daşıyır:** Mini-məşqlər və vizual kodlaşdırma tapşırıqları istifadəçi inamını və anlayışını əhəmiyyətli dərəcədə artırır. (**Güclü**)
+						</p>
+
+						<p class="code-text">5. **Dərslər rəsmi təhsilə həyati əlavə rolunu oynayır:** Öyrənənlər rəsmi məktəb, universitet və Alman *Umschulung* proqramlarındakı çatışmazlıqları və ya tükənməni kompensasiya etmək üçün onlayn videolara güclü şəkildə arxalanırlar. (**Güclü**)
+						</p>
+
+						<p class="code-text">6. **Tətbiqlərin yerləşdirilməsində davamlı boşluq:** Yeni başlayanlar mətn əsaslı konsol skriptlərindən icra oluna bilən real tətbiqlərə keçid üçün aydın yollara malik deyillər. (**Güclü**)
+						</p>
+
+						<p class="code-text">7. **Aktiv icma özünütəşkilatlanması:** Şərh bölmələri təbii şəkildə həmkar dəstəyi və problem həlli forumları kimi fəaliyyət göstərir. (**Güclü**)
+						</p>
+
+						<p class="code-text">8. **Sahə ixtisaslaşmasına yüksək tələbat:** Öyrənənlər dərin proqram mühəndisliyi bacarıqlarına, yoxsa yalnız sahəyə xas kitabxanalara (məsələn, Pandas/NumPy) ehtiyac duyduqlarını dərhal aydınlaşdırmaq istəyirlər. (**Orta**)
+						</p>
+
+						<p class="code-text">9. **AI inteqrasiyası müstəqil öyrənməni dəyişdirir:** Tələbələr kodu addım-addım debug etmək və izah etmək üçün video kurslarla yanaşı LLM-lərdən getdikcə daha çox istifadə edirlər. (**Orta**)
+						</p>
+
+						<p class="code-text">10. **Yerli akademik böhranlar istifadəni artırır:** Almandilli seqmentlərdə dərslər təcili imtahana hazırlıq (*Klausurvorbereitung*) üçün sistemli şəkildə istifadə olunur. (**Orta**)
+						</p>
+
+						<p>---</p>
+
+						<p class="code-text"># Tədqiqatın Məhdudiyyətləri</p>
+
+						<p class="code-text">Bu keyfiyyət əsaslı hesabatın tapıntıları məlumat dəstinə xas olan müəyyən məhdudiyyətlərə tabedir:
+						</p>
+
+						<p class="code-text">- **YouTube auditoriya qərəzi:** Məlumat dəsti yalnız rəqəmsal savada malik, video dərslərə baxmaq üçün kifayət qədər motivasiyası olan və açıq şərh yazmağa meyilli şəxsləri əhatə edir; susan izləyicilər və ya internetə çıxışı olmayanlar kənarda qalır.
+						</p>
+
+						<p class="code-text">- **Özünüseçmə qərəzi:** Şərh yazanlar qeyri-mütənasib şəkildə qütbləşmişdir, ya uğurlu öyrənmə təcrübələrinə görə hədsiz minnətdardırlar, ya da konkret texniki məyusluqlar üzündən yazmağa motivasiya olunublar.
+						</p>
+
+						<p class="code-text">- **Məhdud demoqrafik məlumat:** Ətraflı demoqrafik məlumatlar (məsələn, dəqiq yaş bölgüsü, sosial-iqtisadi mənsubiyyət və ya peşəkar status) təsdiqlənmiş göstəricilər əvəzinə tamamilə keyfiyyət əsaslı ifadələr vasitəsilə özbildirişə əsaslanır.
+						</p>
+
+						<p class="code-text">- **Dil və coğrafi meyl:** Almaniyaya xas kontekstlər aydın görünsə də, məlumat dəsti əsasən qlobal və ingilisdilli mərkəzlidir, bu da hərtərəfli regional müqayisələri məhdudlaşdırır.
+						</p>
+	
+							
+
+						
+
+						
+						
+
+					</div>
+						
+
+											
+				
+				</section>
+			</article>
+
+	</main>
+
+	<article id="contact" class="container_dark">
+		<section>
+			<h1>Sualınız var?</h1>
+		</section>
+
+		<section class="center">
+			<ul class="contact_ul">
+				<li>
+					<a href="mailto:mr.elrehman@gmail.com" class="icon-link" aria-label="Email">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M2 4h20v16H2V4zm2 2v.511l8 5.334 8-5.334V6H4zm16 12V8.489l-8 5.334-8-5.334V18h16z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.linkedin.com/in/alrahman-elli-verdiyev/" target="_blank" class="icon-link" aria-label="LinkedIn">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M20.45 20.45h-3.554v-5.568c0-1.328-.027-3.037-1.851-3.037-1.853 0-2.136 1.446-2.136 2.939v5.666H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.851 3.369-1.851 3.602 0 4.267 2.37 4.267 5.455v6.285zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.999 20.45H3.674V9h3.325v11.45z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://github.com/Elli55" target="_blank" class="icon-link" aria-label="GitHub">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.205 11.385c.6.111.82-.261.82-.579 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.609-4.042-1.609-.546-1.386-1.333-1.754-1.333-1.754-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.418-1.305.761-1.605-2.665-.303-5.466-1.333-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.49 11.49 0 016.006 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.805 5.625-5.475 5.921.43.37.814 1.102.814 2.222 0 1.606-.014 2.901-.014 3.296 0 .321.216.694.825.576A12.003 12.003 0 0024 12c0-6.63-5.37-12-12-12z"/>
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</section>
+
+		<section>
+			<h1>Alrahman Elli Verdiyev</h1>
+		</section>
+	</article>
+
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-HW5HM89F5T"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-HW5HM89F5T');
+	</script>
+
+	<!-- Dil seçimi: son seçilmiş dil yadda saxlanılır və yalnız əsas EN səhifəsi açılanda həmin dilə yönləndirir -->
+	<script>
+		(function () {
+			try {
+				var links = document.querySelectorAll('.lang-switch a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function () {
+						localStorage.setItem('elli_lang', this.getAttribute('data-lang'));
+					});
+				}
+				var saved = localStorage.getItem('elli_lang');
+				var isEnglishIndex = 'az' === 'en' && 'Projects/YoutubeCommentAnalyse.html' === 'index.html';
+				var isRootPath = location.pathname === '/' || location.pathname === '/index' || location.pathname === '/index.html';
+				if (isEnglishIndex && isRootPath && (saved === 'az' || saved === 'de')) {
+					window.location.replace(saved === 'az' ? '/az/' : '/de/');
+				}
+			} catch (e) {}
+		})();
+	</script>
+</body>
+</html>

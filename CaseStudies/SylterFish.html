@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en-GB">
 <head>
-	<meta charset="utf-8">
-	<meta name="description" content="This is page for some Case Stadies about business">
-	<title>Sylter Fisch BI Prototype - Case Study | Elli</title>
+	<meta charset="UTF-8">
+	<meta name="description" content="Business Intelligence prototype for Sylter Fisch: data model, KPI selection and dashboard design for assortment and customer decisions.">
+	<title>Sylter Fisch - BI Prototype Case Study | Elli</title>
+	<link rel="icon" href="../elli.ico" type="image/x-icon">
 	<link rel="stylesheet" href="../style.css" type="text/css">
-	<link rel="icon" href="../elli.ico" type="image/icon">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
 	<header>
 		<article id="head" class="container_head">
@@ -18,22 +20,25 @@
 			<nav class="right">
 				<ul class="line_ul">
 					<li><a href="../index">Home</a></li>
-					<li><a href="../about">About</a></li>	
-					<li><a href="WhiskeyCase">Case Stadies</a></li>
+					<li><a href="../about">About</a></li>
+					<li><a href="../CaseStudies/AiBasedIelsCoursMarktAnalys">Case Studies</a></li>
 					<li><a href="../Projects/EscVol">Projects/Programs</a></li>
 				</ul>
+				<div class="lang-switch" aria-label="Language">
+					<a href="/CaseStudies/SylterFish" hreflang="en" lang="en" title="English" data-lang="en" class="active-lang" aria-current="page">EN</a>
+					<a href="/az/CaseStudies/SylterFish" hreflang="az" lang="az" title="Azərbaycanca" data-lang="az">AZ</a>
+					<a href="/de/CaseStudies/SylterFish" hreflang="de" lang="de" title="Deutsch" data-lang="de">DE</a>
+				</div>
 			</nav>
 		</article>
-					
 	</header>
-
 
 	<main class="dark">
 		<article id="board" class="container_dark">
 				<section class="name-of-choised-content">
 					<a href="SocialBusiness" class="chois-template" >Social Business Content</a>
 					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >Aİ based İELS Markt Analys</a>
-					<a href="HasetalDestillerieGmbH.html" class="chois-template" >Hasetal Destillerie GmbH</a>
+					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
 					<a href="WhiskeyCase" class="chois-template" >Whiskey Product</a>
 					<a href="Turnover" class="chois-template">Turnover</a>
 					<a href="RecruitingKanban" class="chois-template " >Recruiting-Kanban</a>
@@ -60,7 +65,6 @@
 						<p class="description_dark">In this case study, I will describe a BI prototype with which we can 							clearly analyze sales data, time trends, product activities, and campaign results. My 								main objective is to develop a new system in which decisions are made based on data
 						</p>
 
-
 						<h5 class="subtitle_dark"> Identification of the Operational Systems and Data Requirements</h5>
 
 						<p class="description_dark">In this project, we use three operational sources: POS, ERP, and 								Marketing Excel. The objective is to provide complete sales information with revenue 								reference and to prepare it in such a way that later analyses in Power BI are clearly 								traceable (Time × Product × Branch × Campaign).
@@ -86,7 +90,7 @@
 					
 								<li>Unit price (at the time of sale)</li>
 
-								<liRevenue (= Quantity * Unit price, as a decimal number)</li>
+								<li>Revenue (= Quantity * Unit price, as a decimal number)</li>
 							</ul>
 						</div>
 
@@ -172,7 +176,6 @@
 							P104,Produkt_4,Ersatzprodukt,<br>
 						</p>
 
-
 						
 						<p class="ul-li-title">Marketing – Campaign (Variant A)</p>
 				
@@ -190,8 +193,6 @@
 
 						<p class="description_dark">The operational systems from which the data for the BI project 								originate have now been described. On this basis, a model was developed that structures 							the information and prepares it for analysis in Power BI. The goal was to create a model 							that is easy to understand and at the same time represents all important connections 								between the data.
 						</p>
-
-
 
 						<p class="subtitle_dark">Basic Idea of the Model</p>
 
@@ -248,7 +249,7 @@
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Casestudies/SylterFisch/DataModel1.png"
+								src="/Fotos/Casestudies/SylterFisch/DataModel1.png"
 								alt="Data Model"
   								loading="lazy"
   								decoding="async">
@@ -277,8 +278,6 @@
 						<p class="description_dark"> In this step, the data are taken from the operational systems.
 							At Sylter Fisch, they come from three sources. The POS system (sales), the ERP system 								(products and inventory data) and the Excel files from marketing (campaigns). All data 								are exported as CSV files because this format is easy to process. The files are stored in 							a so-called staging area, where they can later be further processed.
 						</p>
-
-
 
 						<p class="subtitle_dark">Transform (Data Cleansing and Harmonization)</p>
 
@@ -315,7 +314,6 @@
 						<p class="description_dark">All scripts, datasets, and screenshots are documented in my GitHub 									repository:<br>
 							<a href="https://github.com/Elli55/BI-Prototyp">https://github.com/Elli55/BI-Prototyp</a>
 						</p>
-
 
 						<h5 class="subtitle_dark">ETL Implementation with Python</h5>
 
@@ -371,7 +369,7 @@
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Casestudies/SylterFisch/DataModel2.png"
+								src="/Fotos/Casestudies/SylterFisch/DataModel2.png"
 								alt="Own representation in Power BI"
   								loading="lazy"
   								decoding="async">
@@ -387,14 +385,10 @@
 							COUNTROWS(verkauf_powerbi))<br>
 						</p>
 
-
 						<p class="subtitle_dark">Visualization in the Power BI Dashboard</p>
 
 						<p class="description_dark">The finished BI prototype consists of four report pages that cover 								different analysis objectives. All pages were designed according to IBCS and Hichert 								SUCCESS principles in order to visualize the information clearly and consistently.
 						</p>
-
-
-
 
 						<p class="subtitle_dark">Page 1 - KPI Overview</p>
 						
@@ -414,8 +408,6 @@
 							</ul>
 						</div>	
 
-
-
 						<p class="ul-li-title">Example DAX formula for monthly growth:</p>
 
 						<p class="code-text">Umsatz_MoM =<br>
@@ -427,7 +419,7 @@
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Casestudies/SylterFisch/Side1.png"
+								src="/Fotos/Casestudies/SylterFisch/Side1.png"
 								alt="Own representation in Power BI"
   								loading="lazy"
   								decoding="async">
@@ -438,9 +430,6 @@
 	
 						<p class="description_dark">A line chart shows the revenue trend, and next to it KPI cards 								provide quick decision support. This page gives management an overview of the current 								business trend.
 						</p>
-
-
-
 
 						
 						<p class="subtitle_dark">Page 2 - Product Analysis</p>
@@ -456,7 +445,7 @@
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Casestudies/SylterFisch/Side2.png"
+								src="/Fotos/Casestudies/SylterFisch/Side2.png"
 								alt="Own representation in Power BI"
   								loading="lazy"
   								decoding="async">
@@ -466,12 +455,6 @@
 
 						<p class="description_dark">Through filters (e.g., category or product name), one can easily 								recognize which products generate the most revenue or show seasonal fluctuations.
 						</p>
-
-
-
-
-
-
 
 						<p class="subtitle_dark">Page 3 - Geographic Analysis</p>
 
@@ -495,7 +478,7 @@
 
 						<figure class="figur-for-fotos-center">
 							<img 	class="foto-center" 
-								src="../Fotos/Casestudies/SylterFisch/Side3.png"
+								src="/Fotos/Casestudies/SylterFisch/Side3.png"
 								alt="Own representation in Power BI"
   								loading="lazy"
   								decoding="async">
@@ -505,9 +488,6 @@
 
 						<p class="description_dark">With this analysis, it becomes immediately visible which regions 								perform better or weaker. This is particularly helpful for logistics and location 								optimization.
 						</p>
-
-
-
 
 						<p class="subtitle_dark">Page 4 - Campaign Analysis</p>
 
@@ -528,7 +508,7 @@
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
-								src="../Fotos/Casestudies/SylterFisch/Side4.png"
+								src="/Fotos/Casestudies/SylterFisch/Side4.png"
 								alt="Own representation in Power BI"
   								loading="lazy"
   								decoding="async">
@@ -600,76 +580,76 @@
 
 					</div>
 
-
-
-
-
 			</section>	
 
 		</article>
-		
-
-		<article id="contact" class="container_dark">
-			
-				<section >	
-  					<h1>Have a question?</h1>
-				</section>	
-		
-		
-				<section class="center">
-  					<ul class="contact_ul">
-
- 					<li>
- 					   	<a href="mailto:mr.elrehman@gmail.com" class="icon-link" aria-label="Email">
-        						<svg class="icon" viewBox="0 0 24 24">
-       						<path d="M2 4h20v16H2V4zm2 2v.511l8 5.334 8-5.334V6H4zm16 12V8.489l-8 5.334-8-5.334V18h16z"/>
-        					</svg>
-      						</a>
-    					</li>
-
-    					<li>
-      						<a href="https://www.linkedin.com/in/alrahman-elli-verdiyev/" target="_blank" class="icon-link" 							aria-label="LinkedIn">
-        						<svg class="icon" viewBox="0 0 24 24">
-        					<path d="M20.45 20.45h-3.554v-5.568c0-1.328-.027-3.037-1.851-3.037-1.853 0-2.136 1.446-2.136 								2.939v5.666H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.851 3.369-1.851 3.602 0 4.267 2.37 							4.267 5.455v6.285zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.999 								20.45H3.674V9h3.325v11.45z"/>
-        					</svg>
-      						</a>
-    					</li>
-	
-    					<li>
-      						<a href="https://github.com/Elli55" target="_blank" class="icon-link" aria-label="GitHub">
-        					<svg class="icon" viewBox="0 0 24 24">
-          						<path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.205 11.385c.6.111.82-.261.82-.579 			0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.609-4.042-1.609-.546-1.386-1.333-1.754-1.333-1.754-1.09-.745.083-.729.083-.729 							1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 								3.492.998.108-.775.418-1.305.761-1.605-2.665-.303-5.466-1.333-5.466-5.93 0-1.31.469-2.381 											1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.49 11.49 0 016.006 			0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.805 5.625-5.475 							5.921.43.37.814 1.102.814 2.222 0 1.606-.014 2.901-.014 3.296 0 .321.216.694.825.576A12.003 			12.003 0 0024 12c0-6.63-5.37-12-12-12z"/>
-        					</svg>
-      						</a>
-    					</li>
-
-  				</ul>
-				</section>
-
-		
-			
-				<section>	
-					<h1> Alrahman Elli Verdiyev</h1>
-				</section>
-			</article>
-
-						
-
-
 
 	</main>
 
+	<article id="contact" class="container_dark">
+		<section>
+			<h1>Have a question?</h1>
+		</section>
+
+		<section class="center">
+			<ul class="contact_ul">
+				<li>
+					<a href="mailto:mr.elrehman@gmail.com" class="icon-link" aria-label="Email">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M2 4h20v16H2V4zm2 2v.511l8 5.334 8-5.334V6H4zm16 12V8.489l-8 5.334-8-5.334V18h16z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.linkedin.com/in/alrahman-elli-verdiyev/" target="_blank" class="icon-link" aria-label="LinkedIn">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M20.45 20.45h-3.554v-5.568c0-1.328-.027-3.037-1.851-3.037-1.853 0-2.136 1.446-2.136 2.939v5.666H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.851 3.369-1.851 3.602 0 4.267 2.37 4.267 5.455v6.285zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.999 20.45H3.674V9h3.325v11.45z"/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a href="https://github.com/Elli55" target="_blank" class="icon-link" aria-label="GitHub">
+						<svg class="icon" viewBox="0 0 24 24">
+							<path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 008.205 11.385c.6.111.82-.261.82-.579 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.609-4.042-1.609-.546-1.386-1.333-1.754-1.333-1.754-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.418-1.305.761-1.605-2.665-.303-5.466-1.333-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.49 11.49 0 016.006 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.805 5.625-5.475 5.921.43.37.814 1.102.814 2.222 0 1.606-.014 2.901-.014 3.296 0 .321.216.694.825.576A12.003 12.003 0 0024 12c0-6.63-5.37-12-12-12z"/>
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</section>
+
+		<section>
+			<h1>Alrahman Elli Verdiyev</h1>
+		</section>
+	</article>
 
 
-	<!-- Google tag (gtag.js) --> 
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-HW5HM89F5T"></script> 
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-HW5HM89F5T"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-HW5HM89F5T');
+	</script>
 
-	<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-HW5HM89F5T'); </script>
-
-
-
+	<!-- Dil seçimi: son seçilmiş dil yadda saxlanılır və yalnız əsas EN səhifəsi açılanda həmin dilə yönləndirir -->
+	<script>
+		(function () {
+			try {
+				var links = document.querySelectorAll('.lang-switch a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function () {
+						localStorage.setItem('elli_lang', this.getAttribute('data-lang'));
+					});
+				}
+				var saved = localStorage.getItem('elli_lang');
+				var isEnglishIndex = 'en' === 'en' && 'CaseStudies/SylterFish.html' === 'index.html';
+				var isRootPath = location.pathname === '/' || location.pathname === '/index' || location.pathname === '/index.html';
+				if (isEnglishIndex && isRootPath && (saved === 'az' || saved === 'de')) {
+					window.location.replace(saved === 'az' ? '/az/' : '/de/');
+				}
+			} catch (e) {}
+		})();
+	</script>
 </body>
-
-
-
 </html>
