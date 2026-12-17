@@ -6,6 +6,11 @@
 import os
 import re
 import html
+import sys
+
+# Windows-da stdout cp1252 olanda (məs. boruya yönləndirmədə) Azərbaycan hərfləri ilə print() çökməsin
+if hasattr(sys.stdout, "reconfigure"):
+	sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 SRC_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.dirname(SRC_DIR)
@@ -141,7 +146,8 @@ def make_page(layout, lang, rel, info, body):
 	if not os.path.isdir(os.path.dirname(out_path)):
 		os.makedirs(os.path.dirname(out_path))
 
-	open(out_path, "w", encoding="utf-8", newline="\n").write(page)
+	# Repo-dakı fayllar CRLF-dir; LF yazsaq hər build bütün sətirləri dəyişdirir
+	open(out_path, "w", encoding="utf-8", newline="\r\n").write(page)
 
 
 def main():
