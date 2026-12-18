@@ -3,7 +3,26 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="description" content="Power BI case study modelling the recruiting process as a Kanban flow with WIP, cycle time, throughput, conversion and time-to-hire metrics.">
-	<title>Recruiting Kanban Dashboard - Power BI | Elli</title>
+	<title>Recruiting Kanban Dashboard - Power BI | Elli Verdiyev</title>
+	<link rel="canonical" href="https://doneatelli.com/CaseStudies/RecruitingKanban">
+	<link rel="alternate" hreflang="en" href="https://doneatelli.com/CaseStudies/RecruitingKanban">
+	<link rel="alternate" hreflang="az" href="https://doneatelli.com/az/CaseStudies/RecruitingKanban">
+	<link rel="alternate" hreflang="de" href="https://doneatelli.com/de/CaseStudies/RecruitingKanban">
+	<link rel="alternate" hreflang="x-default" href="https://doneatelli.com/CaseStudies/RecruitingKanban">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Elli Verdiyev">
+	<meta property="og:title" content="Recruiting Kanban Dashboard - Power BI | Elli Verdiyev">
+	<meta property="og:description" content="Power BI case study modelling the recruiting process as a Kanban flow with WIP, cycle time, throughput, conversion and time-to-hire metrics.">
+	<meta property="og:url" content="https://doneatelli.com/CaseStudies/RecruitingKanban">
+	<meta property="og:locale" content="en_GB">
+	<meta property="og:image" content="https://doneatelli.com/Fotos/About/me-900.webp">
+	<meta property="og:image:width" content="900">
+	<meta property="og:image:height" content="514">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Recruiting Kanban Dashboard - Power BI | Elli Verdiyev">
+	<meta name="twitter:description" content="Power BI case study modelling the recruiting process as a Kanban flow with WIP, cycle time, throughput, conversion and time-to-hire metrics.">
+	<meta name="twitter:image" content="https://doneatelli.com/Fotos/About/me-900.webp">
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://doneatelli.com/#person","name":"Alrahman Elli Verdiyev","alternateName":"Elli Verdiyev","url":"https://doneatelli.com/","image":"https://doneatelli.com/Fotos/About/me-900.webp","jobTitle":"Business Analyst","email":"mailto:mr.elrehman@gmail.com","sameAs":["https://www.linkedin.com/in/alrahman-elli-verdiyev/","https://github.com/Elli55"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Osnabrück University of Applied Sciences"}},{"@type":"WebSite","@id":"https://doneatelli.com/#website","url":"https://doneatelli.com/","name":"Elli Verdiyev","inLanguage":"en-GB"},{"@type":"WebPage","@id":"https://doneatelli.com/CaseStudies/RecruitingKanban#webpage","url":"https://doneatelli.com/CaseStudies/RecruitingKanban","name":"Recruiting Kanban Dashboard - Power BI | Elli Verdiyev","description":"Power BI case study modelling the recruiting process as a Kanban flow with WIP, cycle time, throughput, conversion and time-to-hire metrics.","inLanguage":"en-GB","isPartOf":{"@id":"https://doneatelli.com/#website"},"about":{"@id":"https://doneatelli.com/#person"}}]}</script>
 	<link rel="icon" href="../elli.ico" type="image/x-icon">
 	<link rel="stylesheet" href="../style.css" type="text/css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,16 +31,17 @@
 	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+	<a class="skip-link" href="#main">Skip to main content</a>
 	<header>
 		<article id="head" class="container_head">
 			<section class="description-text">
-				<h1>Alrahman Elli Verdiyev</h1>
+				<p class="site-name">Alrahman Elli Verdiyev</p>
 			</section>
 			<nav class="right">
 				<ul class="line_ul">
 					<li><a href="../index">Home</a></li>
 					<li><a href="../about">About</a></li>
-					<li><a href="../CaseStudies/AiBasedIelsCoursMarktAnalys">Case Studies</a></li>
+					<li><a href="../CaseStudies/AiBasedIelsCourseMarketAnalysis">Case Studies</a></li>
 					<li><a href="../Projects/EscVol">Projects/Programs</a></li>
 				</ul>
 				<div class="lang-switch" aria-label="Language">
@@ -33,11 +53,11 @@
 		</article>
 	</header>
 
-	<main class="dark">
+	<main id="main" class="dark">
 		<article id="board" class="container_dark">
 				<section class="name-of-choised-content">
 					<a href="SocialBusiness" class="chois-template" >Social Business Content</a>
-					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >Aİ based İELS Markt Analys</a>
+					<a href="AiBasedIelsCourseMarketAnalysis" class="chois-template" >AI-Based IELTS Market Analysis</a>
 					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
 					<a href="WhiskeyCase" class="chois-template" >Whiskey Product</a>
 					<a href="Turnover" class="chois-template">Turnover</a>
@@ -56,13 +76,13 @@
 						<p class="description_dark">The dashboard represents the recruiting process in Kanban logic. 								Important key figures such as Work-in-Process (WIP), Cycle Time, Throughput, Conversion, 							and Time-to-Hire change daily or weekly. Therefore, this case is well suited to make 								agile control visible. The report layout follows the ideas of IBCS/SUCCESS: a clear 								statement in the title, uniform colors, and a reduced design so that HR, IT, and hiring 							managers use a common data language
 						</p>
 
-						<h5 class="subtitle_dark">Data Basis and ETL</h5>
+						<h2 class="subtitle_dark">Data Basis and ETL</h2>
 
 						<p class="description_dark"> The solution uses three synthetic CSV files. ats_pipeline_events 								contains the event log per candidate and stage (Applied, Screen, Interview, Offer, 								Hired/Rejected) with stage_start_date and stage_end_date as well as contextual fields 								such as Department, Role, Seniority, Location, Source, Recruiter, and Variation (A/B). 								ats_candidates provides master data on the candidate (e.g., applied_date, recruiter, 								variation). ats_requisitions describes the vacancy (req_id, department, role, location, 							seniority). In Power BI, the files are imported, data types are set (especially the date 							fields), empty strings are treated as null, and identifiers are standardized. This event 							log is the appropriate foundation for Kanban because start and end timestamps per stage 							later directly enable calculations for CFD, Cycle Time, Aging, and Throughput.
 						</p>
 
 					
-						<h5 class="subtitle_dark">Data Model (Star Schema)</h5>
+						<h2 class="subtitle_dark">Data Model (Star Schema)</h2>
 
 						<p class="description_dark">The model follows a star schema. The fact table ats_pipeline_events 							lies at the center. The dimensions ats_candidates, ats_requisitions, Dim_Date, and 								Dim_Stage provide the axes of analysis. Between Dim_Date[Date] and 										events[stage_start_date] there is an active 1:n relationship for “Flow-in.” Additionally, 							an inactive relationship from Dim_Date[Date] to events[stage_end_date] is stored. This  							inactive connection is deliberately activated in measures using USERELATIONSHIP() in 								order to correctly control “Flow-out” (e.g., hires per week). Attributes that appear 								twice in the fact table (e.g., department) are hidden in the report; for analyses, the 								columns from the dimensions are used. The model is lean and can easily be extended in 								sprints.
 						</p>
@@ -71,19 +91,19 @@
 
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/ART/DataModel.png"
-								alt="Own representation in Power BI"
+								alt="Star schema data model in Power BI"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1789" height="761">
 
 							<figcaption class="description-text"> Star diagram of the recruiting Kanban in 									Power BI (own representation, cf. GitHub 2025). </figcaption>
 						</figure>
 
-						<h5 class="subtitle_dark">Dimensions and Sorting</h5>
+						<h2 class="subtitle_dark">Dimensions and Sorting</h2>
 
 						<p class="description_dark">Dim_Date is generated from the minimum of the start date and the 								maximum of the end date and is extended by Year, MonthNr, MonthText, and WeekNr. 								MonthText is sorted by MonthNr, and the table is marked as a date table. Dim_Stage 								defines the order of stages via stage_order (Applied … Rejected), so that diagrams sort 							consistently. These two tables ensure a clean time and process logic throughout the 								entire report.
 						</p>
 
-						<h5 class="subtitle_dark">Key Figures and Analytical Logic (DAX)</h5>
+						<h2 class="subtitle_dark">Key Figures and Analytical Logic (DAX)</h2>
 
 						<p class="description_dark">The key figures combine descriptive transparency with simple 								prescriptive signals. Three central measures are presented as examples.Time-to-Hire 								(average in days) and Gap-to-Target.  First, the average duration between “Applied” and 							“Hired” is calculated. Afterwards, it is compared with a target value set via a What-If 							parameter.
 						</p>
@@ -140,7 +160,7 @@
 						</p>
 
 					
-						<h5 class="subtitle_dark">Report Design and Visualization</h5>
+						<h2 class="subtitle_dark">Report Design and Visualization</h2>
 
 						<p class="description_dark"> The first report page provides a compact overview: five KPI cards 									(Candidates, Hires, WIP, TTH, Gap_TTH) show status and target achievement. A 									gauge compares WIP with the limit and marks overload. The Cumulative Flow Diagram 								(stacked area chart) represents the flow across months; in-process stages are 									shown in shades of blue, Hired in green, Rejected in red. A SAY title names the 								core message, for example “TTH above target due to backlog in Screen 										(Engineering).”
 						</p>
@@ -151,9 +171,9 @@
 
 							<img   	class="foto-center" 
 								src="/Fotos/Casestudies/ART/Side1.png"
-  								alt="Own representation in Power BI"
+  								alt="Power BI report page 1: recruiting overview"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1326" height="755">
 
 							<figcaption class="description-text">Report page 1: Recruiting Overview (Kanban KPIs). / 							Source: Own representation in Power BI (cf. GitHub 2025). </figcaption>
 						</figure>
@@ -167,9 +187,9 @@
 
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/ART/Side2.png"
-								alt="Own representation in Power BI"
+								alt="Power BI report page 2: root cause analysis"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1328" height="787">
 
 							<figcaption class="description-text">Report page 2: Root cause analysis (cycle time & 								stage analysis). / Source: Own representation in Power BI (cf. GitHub 2025). 									</figcaption>
 						</figure>
@@ -184,14 +204,14 @@
 
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/ART/Side3.png"
-								alt="Own representation in Power BI"
+								alt="Power BI report page 3: scenario views"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1344" height="806">
 
 							<figcaption class="description-text">Report page 3: Scenario views (what-if & 									limitation). / Source: Own representation in Power BI (cf. GitHub 2025).. </figcaption>
 						</figure>
 
-						<h5 class="subtitle_dark">Agile Value and Types of Analysis</h5>
+						<h2 class="subtitle_dark">Agile Value and Types of Analysis</h2>
 
 						<p class="description_dark">The solution combines descriptive transparency with prescriptive 								indications. Descriptively, KPI cards, CFD, Cycle Time, and Throughput provide a clear 								picture of the current state and bottlenecks. Simple predictive indications arise from 								trends in Throughput and Conversion. Prescriptively, Gap-to-Target, WIP Limit, and the 								scenarios take effect: they directly lead to concrete measures within the process. 								Through the IBCS-oriented design, communication across departments remains consistent and 							understandable.
 						</p>
@@ -207,7 +227,7 @@
 
 	<article id="contact" class="container_dark">
 		<section>
-			<h1>Have a question?</h1>
+			<h2 class="contact-title">Have a question?</h2>
 		</section>
 
 		<section class="center">
@@ -237,7 +257,7 @@
 		</section>
 
 		<section>
-			<h1>Alrahman Elli Verdiyev</h1>
+			<p class="footer-name">Alrahman Elli Verdiyev</p>
 		</section>
 	</article>
 

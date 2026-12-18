@@ -4,6 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="description" content="{{description}}">
 	<title>{{title}}</title>
+	{{seo_head}}
 	<link rel="icon" href="{{root}}elli.ico" type="image/x-icon">
 	<link rel="stylesheet" href="{{root}}style.css" type="text/css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,16 +13,17 @@
 	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+	<a class="skip-link" href="#main">{{t_skip}}</a>
 	<header>
 		<article id="head" class="container_head">
 			<section class="description-text">
-				<h1>Alrahman Elli Verdiyev</h1>
+				<p class="site-name">Alrahman Elli Verdiyev</p>
 			</section>
 			<nav class="right">
 				<ul class="line_ul">
 					<li><a href="{{langroot}}index">{{t_home}}</a></li>
 					<li><a href="{{langroot}}about">{{t_about}}</a></li>
-					<li><a href="{{langroot}}CaseStudies/AiBasedIelsCoursMarktAnalys">{{t_cases}}</a></li>
+					<li><a href="{{langroot}}CaseStudies/AiBasedIelsCourseMarketAnalysis">{{t_cases}}</a></li>
 					<li><a href="{{langroot}}Projects/EscVol">{{t_projects}}</a></li>
 				</ul>
 				<div class="lang-switch" aria-label="{{t_language}}">
@@ -33,13 +35,13 @@
 		</article>
 	</header>
 
-	<main{{main_class}}>
+	<main id="main"{{main_class}}>
 {{content}}
 	</main>
 
 	<article id="contact" class="container_dark">
 		<section>
-			<h1>{{t_question}}</h1>
+			<h2 class="contact-title">{{t_question}}</h2>
 		</section>
 
 		<section class="center">
@@ -69,7 +71,7 @@
 		</section>
 
 		<section>
-			<h1>Alrahman Elli Verdiyev</h1>
+			<p class="footer-name">Alrahman Elli Verdiyev</p>
 		</section>
 	</article>
 {{pdf_scripts}}
