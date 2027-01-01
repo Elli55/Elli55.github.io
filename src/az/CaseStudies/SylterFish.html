@@ -1,12 +1,12 @@
 <!--
-title: Sylter Fisch - BI prototipi nümunə analizi | Elli
+title: Sylter Fisch - BI prototipi nümunə analizi | Elli Verdiyev
 description: Sylter Fisch üçün Business Intelligence prototipi: məlumat modeli, KPI seçimi, çeşid və müştəri qərarları üçün panel dizaynı.
 main: dark
 -->
 		<article id="board" class="container_dark">
 				<section class="name-of-choised-content">
 					<a href="SocialBusiness" class="chois-template" >Sosial biznes kontenti</a>
-					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >AI əsaslı IELTS bazar analizi</a>
+					<a href="AiBasedIelsCourseMarketAnalysis" class="chois-template" >AI əsaslı IELTS bazar analizi</a>
 					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
 					<a href="WhiskeyCase" class="chois-template" >Viski məhsulu</a>
 					<a href="Turnover" class="chois-template">Kadr dövriyyəsi</a>
@@ -34,7 +34,7 @@ main: dark
 						<p class="description_dark">Bu nümunə analizdə satış məlumatlarını, zaman tendensiyalarını, məhsul fəaliyyətlərini və kampaniya nəticələrini aydın analiz edə biləcəyimiz BI prototipini təsvir edəcəyəm. Əsas 								məqsədim qərarların məlumata əsaslanaraq verildiyi yeni sistem hazırlamaqdır
 						</p>
 
-						<h5 class="subtitle_dark"> Əməliyyat sistemlərinin və məlumat tələblərinin müəyyənləşdirilməsi</h5>
+						<h2 class="subtitle_dark"> Əməliyyat sistemlərinin və məlumat tələblərinin müəyyənləşdirilməsi</h2>
 
 						<p class="description_dark">Bu layihədə üç əməliyyat mənbəyindən istifadə edirik: POS, ERP və 								Marketinq Excel. Məqsəd gəlir istinadı ilə tam satış məlumatı təqdim etmək və onu 								elə hazırlamaqdır ki, sonradan Power BI-də aparılan analizlər aydın 								izlənə bilsin (Zaman × Məhsul × Filial × Kampaniya).
 						</p>
@@ -158,7 +158,7 @@ main: dark
 							K2025-02,Kampagne_2,2025-06-03,2025-06-13,P122,20<br>
 						</p>
 
-						<h5 class="subtitle_dark">. Məlumat modelinin konsepsiyası və tətbiqi</h5>
+						<h2 class="subtitle_dark">. Məlumat modelinin konsepsiyası və tətbiqi</h2>
 
 						<p class="description_dark">BI layihəsi üçün məlumatların əldə olunduğu əməliyyat sistemləri 								artıq təsvir edilib. Bu əsasda məlumatı strukturlaşdıran və Power BI-də analiz üçün 							hazırlayan model hazırlanıb. Məqsəd asan başa düşülən və eyni zamanda məlumatlar arasındakı 								bütün vacib əlaqələri təmsil edən model yaratmaq idi.
 						</p>
@@ -190,7 +190,7 @@ main: dark
 				
 						<p class="description_dark">Bu struktur sayəsində satışları müxtəlif 								perspektivlərdən, məsələn dövr, məhsul və ya yer üzrə analiz etmək mümkündür.</p>
 
-						<h5 class="subtitle_dark">Modelin tətbiqi</h5>
+						<h2 class="subtitle_dark">Modelin tətbiqi</h2>
 
 						<p class="description_dark">Model əvvəlcə məntiqi olaraq dizayn edildi, sonra texniki 								olaraq tətbiq olundu. Hər cədvəlin unikal açarı var ki, əlaqələr birmənalı qalsın. 								Əlaqələr klassik ulduz sxeminə uyğundur. Mərkəzdə mərkəzi fakt cədvəli dayanır və 								açar dəyərlər vasitəsilə üç ölçü cədvəlinə qoşulur. Power BI-də bu 							əlaqələr fayllar idxal edildikdən sonra avtomatik tanınır. Model görünüşündə 							bu, cədvəllər arasındakı əlaqələri göstərən aydın ulduz forması yaradır.
 						</p>
@@ -221,13 +221,13 @@ main: dark
 								src="/Fotos/Casestudies/SylterFisch/DataModel1.png"
 								alt="Power BI-də ulduz sxemli məlumat modeli"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="907" height="577">
 
 							<figcaption class="description-text">Power BI-də məlumat modeli </figcaption>
 						</figure>
 
 			
-						<h5 class="subtitle_dark">Əsas göstəricilərin hesablanması və istifadəsi</h5>
+						<h2 class="subtitle_dark">Əsas göstəricilərin hesablanması və istifadəsi</h2>
 
 						<p class="description_dark"> Gəlir ya birbaşa verilənlər bazasında saxlanıla, ya da Power BI-də hesablana bilər. Bu işdə ikinci variant istifadə olundu, çünki daha çevikdir. 								Hesablama Power BI-də hər sətir üçün avtomatik 								icra olunan sadə düsturla aparıldı. Nəticədə model dinamik qalır: qiymətlər və ya miqdarlar 								dəyişərsə, gəlir dəyəri avtomatik uyğunlaşır.
 						</p>
@@ -237,7 +237,7 @@ main: dark
 
 						
 
-						<h5 class="subtitle_dark">ETL prosesi (Extract, Transform, Load)</h5>
+						<h2 class="subtitle_dark">ETL prosesi (Extract, Transform, Load)</h2>
 
 						<p class="description_dark">ETL prosesi hər biznes intellekti həllinin mərkəzi komponentidir. O, müxtəlif mənbələrdən gələn məlumatların toplanmasını, təmizlənməsini və 								analiz üçün hazırlanmasını təmin edir. Sylter Fisch-də ETL prosesi üç addımdan ibarətdir: 								çıxarılma, çevrilmə və yüklənmə.
 						</p>
@@ -275,7 +275,7 @@ main: dark
 
 						
 
-						<h5 class="subtitle_dark">BI prototipi</h5>
+						<h2 class="subtitle_dark">BI prototipi</h2>
 				
 						<p class="description_dark">Bu fəsildə Sylter Fisch şirkəti üçün biznes intellekti prototipimin 								praktik tətbiqini təsvir edirəm. Məqsəd əvvəlki fəsillərdəki nəzəri əsasları, xüsusilə məlumat 								modelini və ETL prosesini, işlək BI həllində nümayiş etdirmək idi. Python (Pandas) 								və Power BI ilə işlədim.
 						</p>
@@ -284,7 +284,7 @@ main: dark
 							<a href="https://github.com/Elli55/BI-Prototyp">https://github.com/Elli55/BI-Prototyp</a>
 						</p>
 
-						<h5 class="subtitle_dark">Python ilə ETL tətbiqi</h5>
+						<h2 class="subtitle_dark">Python ilə ETL tətbiqi</h2>
 
 						<p class="description_dark">İlkin məlumatlar dörd CSV faylından ibarət idi: verkauf.csv, 									produkt.csv, filiale.csv və kampagne.csv. Bu faylları Google Colab-də 							Python ilə emal etdim ki, onları təmizləyim, standartlaşdırım və Power BI üçün hazırlayım.
 						</p>
@@ -341,7 +341,7 @@ main: dark
 								src="/Fotos/Casestudies/SylterFisch/DataModel2.png"
 								alt="Power BI-də qurulmuş relyasion məlumat modeli"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="601" height="488">
 
 							<figcaption class="description-text">BI prototipinin birinci səhifəsi</figcaption>
 						</figure>
@@ -391,7 +391,7 @@ main: dark
 								src="/Fotos/Casestudies/SylterFisch/Side1.png"
 								alt="BI prototipinin KPI icmal səhifəsi"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1212" height="669">
 
 							<figcaption class="description-text">BI prototipinin birinci səhifəsi</figcaption>
 						</figure>
@@ -417,7 +417,7 @@ main: dark
 								src="/Fotos/Casestudies/SylterFisch/Side2.png"
 								alt="BI prototipinin məhsul analizi səhifəsi"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1162" height="666">
 
 							<figcaption class="description-text">BI prototipinin ikinci səhifəsi </figcaption>
 						</figure>
@@ -450,7 +450,7 @@ main: dark
 								src="/Fotos/Casestudies/SylterFisch/Side3.png"
 								alt="BI prototipinin coğrafi analiz səhifəsi"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1163" height="662">
 
 							<figcaption class="description-text">BI prototipinin üçüncü səhifəsi </figcaption>
 						</figure>
@@ -480,7 +480,7 @@ main: dark
 								src="/Fotos/Casestudies/SylterFisch/Side4.png"
 								alt="BI prototipinin kampaniya analizi səhifəsi"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1160" height="652">
 
 							<figcaption class="description-text">BI prototipinin dördüncü səhifəsi</figcaption>
 						</figure>
@@ -516,7 +516,7 @@ main: dark
 						
 	
 	
-						<h5 class="subtitle_dark">Refleksiya və tapşırığa cavab</h5>
+						<h2 class="subtitle_dark">Refleksiya və tapşırığa cavab</h2>
 
 						<p class="description_dark">Bu nümunə analizdə Sylter Fisch şirkəti üçün biznes intellekti sisteminin 							necə qurula biləcəyi göstərildi. Məqsəd müxtəlif mənbələrdən gələn satış məlumatlarını 								birləşdirən və bununla da məlumat əsaslı qərar qəbulunu mümkün edən həll hazırlamaq idi. 							Aşağıda tapşırığın necə yerinə yetirildiyi və hansı 								nəticələrin əldə olunduğu qısa şəkildə əks etdirilir.
 						</p>

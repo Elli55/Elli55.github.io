@@ -1,12 +1,12 @@
 <!--
-title: Dashboard zur Mitarbeiterfluktuation – Power BI | Elli
+title: Dashboard zur Mitarbeiterfluktuation – Power BI | Elli Verdiyev
 description: Power-BI-Dashboard zur Mitarbeiterfluktuation: Datenmodell, HR-Kennzahlen und agile Feedbackschleifen, die die Treiber der Fluktuation sichtbar machen.
 main: dark
 -->
 		<article id="board" class="container_dark">
 				<section class="name-of-choised-content">
 					<a href="SocialBusiness" class="chois-template" >Social-Business-Inhalte</a>
-					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >KI-basierte IELTS-Marktanalyse</a>
+					<a href="AiBasedIelsCourseMarketAnalysis" class="chois-template" >KI-basierte IELTS-Marktanalyse</a>
 					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
 					<a href="WhiskeyCase" class="chois-template" >Whiskey-Produkt</a>
 					<a href="Turnover" class="chois-template active-link">Mitarbeiterfluktuation</a>
@@ -23,7 +23,7 @@ main: dark
 						<p class="description_dark">Die praktische Umsetzung des ersten Dashboards (Übersicht) zielte darauf ab, die Mitarbeiterfluktuation sichtbar zu machen und gleichzeitig agile Elemente zu integrieren. Die Absicht war zu zeigen, wie ein funktionsfähiges HR-Dashboard mit überschaubarem Aufwand entwickelt werden kann. Der Prozess bestand aus drei Teilen: der Datenvorbereitung (ETL) in Python, dem Aufbau eines klaren Datenmodells in Power BI und der Visualisierung der wichtigsten Kennzahlen. Zusätzlich habe ich agile Funktionen integriert: einen What-If-Parameter („Ziel-Attrition-%“), die Kennzahl Gap-to-Target, einen einfachen Risk Score und eine Statuskarte mit Warnindikatoren. Das Dashboard wurde dadurch iterativ erweitert und entspricht dem ersten Sprint.
 						</p>
 
-						<h5 class="subtitle_dark">Datenvorbereitung in Kaggle</h5>
+						<h2 class="subtitle_dark">Datenvorbereitung in Kaggle</h2>
 
 						<p class="description_dark">Als Datenquelle habe ich einen offenen HR-Datensatz von Kaggle verwendet. Dieser enthielt Mitarbeiterinformationen wie Alter, Einkommen, Abteilung oder Attrition-Status. In einem Kaggle-Notebook habe ich grundlegende Schritte der Datenbereinigung mit Python (Pandas und NumPy) durchgeführt.
 						</p>
@@ -49,7 +49,7 @@ main: dark
 						</p>
 		
 						
-						<h5 class="subtitle_dark">ETL-Prozess (praktisches Vorgehen)</h5>
+						<h2 class="subtitle_dark">ETL-Prozess (praktisches Vorgehen)</h2>
 
 						<p class="description_dark"> Für meine Arbeit habe ich die HR-Daten in einem einfachen ETL-Prozess in Power BI aufbereitet. Zuerst habe ich die Rohdaten aus einer Excel- oder CSV-Datei in Power BI importiert. Danach habe ich die Spaltennamen so umbenannt, dass sie klar und konsistent waren, zum Beispiel „EmpID“, „Attrition“ oder „OvertimeHours“. Anschließend habe ich die Datentypen angepasst, also ob es sich um Zahlen-, Text- oder Datumswerte handelt. Im nächsten Schritt habe ich die Daten bereinigt. Das bedeutet, dass ich fehlende oder fehlerhafte Werte entfernt oder korrigiert habe. Danach habe ich neue Variablen erstellt, zum Beispiel ein Flag „Attrition = 1“, um klar zu sehen, welche Mitarbeitenden das Unternehmen verlassen haben. Zusätzlich habe ich bestimmte Attribute gruppiert, zum Beispiel Gehaltsklassen oder Altersgruppen. Dadurch lassen sich die Daten leichter vergleichen.
 						</p>
@@ -59,7 +59,7 @@ main: dark
 
 						
 							
-						<h5 class="subtitle_dark">Datenmodell in Power BI</h5>
+						<h2 class="subtitle_dark">Datenmodell in Power BI</h2>
 						
 
 						<p class="description_dark">Nach dem Import der bereinigten CSV-Datei in Power BI habe ich ein Sternschema aufgebaut. Die zentrale Faktentabelle (Fact_HR) enthält alle Mitarbeiterdaten. Zusätzlich habe ich Dimensionstabellen erstellt, zum Beispiel Dim_Department, Dim_JobRole, Dim_AgeBand, Dim_TenureBand und Dim_IncomeBand.
@@ -74,12 +74,12 @@ main: dark
 								src="/Fotos/Casestudies/Turnover/DataModel.png"
 								alt="Sternschema des HR-Datenmodells"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1698" height="734">
 
 							<figcaption class="description-text"> Sternschema des HR-Datenmodells. </figcaption>
 						</figure>
 
-						<h5 class="subtitle_dark"> Kennzahlen (DAX)</h5>
+						<h2 class="subtitle_dark"> Kennzahlen (DAX)</h2>
 
 						<div class="ul-with-title">
 							<p class="ul-li-title"> Für die Analyse habe ich zentrale Kennzahlen mit DAX berechnet. Dazu gehören:</p>
@@ -100,7 +100,7 @@ main: dark
 						<p class="description_dark">Diese Kennzahlen ermöglichen sowohl eine Gesamtübersicht als auch detaillierte Analysen nach Abteilungen, Rollen oder Mitarbeitergruppen.
 						</p>
 
-						<h5 class="subtitle_dark">Berichtsseiten in Power BI</h5>
+						<h2 class="subtitle_dark">Berichtsseiten in Power BI</h2>
 
 						<p class="description_dark"> Das Dashboard besteht aus drei Seiten.</p>
 				
@@ -113,14 +113,14 @@ main: dark
 								src="/Fotos/Casestudies/Turnover/Side1.png"
 								alt="Power-BI-Berichtsseite 1: Übersicht"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1442" height="815">
 
 							<figcaption class="description-text">Berichtsseite 1: Übersicht / Quelle: Eigene Darstellung in Power BI (vgl. GitHub 2025). </figcaption>
 						</figure>
 	
 
 						<p class="description_dark">Deep Dive (Dekompositionsbaum): Hier konnte die Attrition Rate schrittweise nach verschiedenen Einflussfaktoren (z. B. Abteilung, Überstunden, Einkommen, Betriebszugehörigkeit) aufgeschlüsselt werden. Slicer wurden bewusst reduziert, um die Analyse frei explorativ zu halten. Zusätzlich blieben zwei kleine KPIs (Attrition Rate und Gap-to-Target) sichtbar, damit die Zielwerte nicht verloren gehen. Das spiegelt die agile Idee der interaktiven Exploration deutlich wider.
-						</P>
+						</p>
 
 						<figure class="figur-for-fotos-center">
 
@@ -128,7 +128,7 @@ main: dark
 								src="/Fotos/Casestudies/Turnover/Side2.png"
 								alt="Power-BI-Berichtsseite 2: Deep Dive mit Dekompositionsbaum"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1429" height="784">
 
 							<figcaption class="description-text"> Berichtsseite 2: Deep Dive (Aufschlüsselungsbaum). / Quelle: Eigene Darstellung in Power BI (vgl. GitHub 2025). </figcaption>
 						</figure>
@@ -143,12 +143,12 @@ main: dark
 								src="/Fotos/Casestudies/Turnover/Side3.png"
 								alt="Power-BI-Berichtsseite 3: Drillthrough zur Abteilungsanalyse"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1426" height="790">
 
 							<figcaption class="description-text"> Berichtsseite 3: Drillthrough – Abteilungsdetail. / Quelle: Eigene Darstellung in Power BI (vgl. GitHub 2025) </figcaption>
 						</figure>
 
-						<h5 class="subtitle_dark">Deskriptive Ergebnisse</h5>
+						<h2 class="subtitle_dark">Deskriptive Ergebnisse</h2>
 
 						<p class="description_dark">Das Dashboard zeigt typische Muster der Mitarbeiterfluktuation, die auch in der Literatur beschrieben werden. Jüngere Mitarbeitende (z. B. in der Altersklasse 18–25 Jahre) und Personen mit kurzer Betriebszugehörigkeit (≤ 1 Jahr) weisen eine deutlich höhere Austrittsquote auf. Das Risiko steigt ebenfalls, wenn regelmäßig Überstunden geleistet werden. Besonders betroffen sind Jobrollen im Vertriebsbereich.
 						</p>

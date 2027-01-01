@@ -1,6 +1,10 @@
 import http.server
 import socketserver
 import os
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 PORT = 8000
 

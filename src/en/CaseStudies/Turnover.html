@@ -1,12 +1,12 @@
 <!--
-title: Employee Turnover Dashboard - Power BI | Elli
+title: Employee Turnover Dashboard - Power BI | Elli Verdiyev
 description: Power BI employee turnover dashboard: data model, HR metrics and agile feedback loops that make the drivers of turnover visible.
 main: dark
 -->
 		<article id="board" class="container_dark">
 				<section class="name-of-choised-content">
 					<a href="SocialBusiness" class="chois-template" >Social Business Content</a>
-					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >Aİ based İELS Markt Analys</a>
+					<a href="AiBasedIelsCourseMarketAnalysis" class="chois-template" >AI-Based IELTS Market Analysis</a>
 					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
 					<a href="WhiskeyCase" class="chois-template" >Whiskey Product</a>
 					<a href="Turnover" class="chois-template active-link">Turnover</a>
@@ -23,7 +23,7 @@ main: dark
 						<p class="description_dark">The practical implementation of the first dashboard (Overview) aimed 							to make employee turnover visible while simultaneously integrating agile elements. The 								intention was to demonstrate how a functional HR dashboard can be developed with 								manageable effort. The process consisted of three parts: data preparation (ETL) in 								Python, the construction of a clear data model in Power BI, and the visualization of the 							most important key figures. In addition, I incorporated agile functions: a What-If 								parameter (“Target Attrition %”), the metric Gap-toTarget, a simple Risk Score, and a 								status card with warning indicators. As a result, the dashboard was iteratively extended 							and corresponds to the first sprint.						
 						</p>
 
-						<h5 class="subtitle_dark">Data Preparation in Kaggle</h5>
+						<h2 class="subtitle_dark">Data Preparation in Kaggle</h2>
 
 						<p class="description_dark">As a data source,  I used an open HR dataset from Kaggle. This 								contained employee information such as age, income, department, or attrition status. In a 							Kaggle notebook, I performed basic data cleansing steps using Python (Pandas and NumPy).
 						</p>
@@ -49,7 +49,7 @@ main: dark
 						</p>
 		
 						
-						<h5 class="subtitle_dark">ETL Process (Practical Procedure)</h5>
+						<h2 class="subtitle_dark">ETL Process (Practical Procedure)</h2>
 
 						<p class="description_dark"> For my work, I prepared the HR data using a simple ETL process in 								Power BI. First, I imported the raw data from an Excel or CSV file into Power BI. Then I 							renamed the column names so that they were clear and consistent, for example “EmpID,” 								“Attrition,” or “OvertimeHours.” After that, I adjusted the data types, meaning whether 							they were numbers, text, or date values. In the next step, I cleaned the data. This means 							that I removed or corrected missing or incorrect values. Afterwards, I created new 								variables, for example a flag “Attrition = 1,” to clearly see which employees had left 								the company. In addition, I grouped certain attributes, for example salary classes or age 							groups. This makes the data easier to compare.
 						</p>
@@ -59,7 +59,7 @@ main: dark
 
 						
 							
-						<h5 class="subtitle_dark">Data Model in Power BI</h5>
+						<h2 class="subtitle_dark">Data Model in Power BI</h2>
 						
 
 						<p class="description_dark">After importing the cleaned CSV file into Power BI, I built a star 								schema. The central fact table (Fact_HR) contains all employee data. In addition, I 								created dimension tables, for example Dim_Department, Dim_JobRole, Dim_AgeBand, 								Dim_TenureBand, and Dim_IncomeBand.
@@ -74,12 +74,12 @@ main: dark
 								src="/Fotos/Casestudies/Turnover/DataModel.png"
 								alt="Star Schema Data Model"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1698" height="734">
 
 							<figcaption class="description-text"> Star schema of the HR data model. </figcaption>
 						</figure>
 
-						<h5 class="subtitle_dark"> Key Figures (DAX)</h5>
+						<h2 class="subtitle_dark"> Key Figures (DAX)</h2>
 
 						<div class="ul-with-title">
 							<p class="ul-li-title"> For the analysis, I calculated central key figures using DAX. 									These include:</p>
@@ -100,7 +100,7 @@ main: dark
 						<p class="description_dark">These key figures enable both an overall overview and detailed 								analyses by departments, roles, or employee groups.
 						</p>
 
-						<h5 class="subtitle_dark">Report Pages in Power BI</h5>
+						<h2 class="subtitle_dark">Report Pages in Power BI</h2>
 
 						<p class="description_dark"> Das Dashboard besteht aus drei Seiten.</p>
 				
@@ -111,24 +111,24 @@ main: dark
 
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/Turnover/Side1.png"
-								alt="Own representation in Power BI"
+								alt="Power BI report page 1: overview"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1442" height="815">
 
 							<figcaption class="description-text">Report page 1: Overview / Source: Own representation 								in Power BI (cf. GitHub 2025). </figcaption>
 						</figure>
 	
 
 						<p class="description_dark">Deep-Dive (Decomposition Tree): Here, the attrition rate could be 								broken down step by step according to various influencing factors (e.g., department, 								overtime, income, tenure). Slicers were deliberately reduced in order to keep the 								analysis freely exploratory.  In addition, two small KPIs (Attrition Rate and Gap-to-								Target) remained visible to that the target values were not lost. This clearly reflects 							the agile idea of interactive exploration.
-						</P>
+						</p>
 
 						<figure class="figur-for-fotos-center">
 
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/Turnover/Side2.png"
-								alt="Own representation in Power BI"
+								alt="Power BI report page 2: deep dive with decomposition tree"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1429" height="784">
 
 							<figcaption class="description-text"> Report page 2: Deep dive (breakdown tree). / 								Source: Own representation in Power BI (cf. GitHub 2025). </figcaption>
 						</figure>
@@ -141,14 +141,14 @@ main: dark
 
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/Turnover/Side3.png"
-								alt="Own representation in Power BI"
+								alt="Power BI report page 3: drillthrough to department analysis"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1426" height="790">
 
 							<figcaption class="description-text"> Report page 3: Drillthrough – Department Detail. / 								Source: Own representation in Power BI (cf. GitHub 2025) </figcaption>
 						</figure>
 
-						<h5 class="subtitle_dark">Descriptive Results</h5>
+						<h2 class="subtitle_dark">Descriptive Results</h2>
 
 						<p class="description_dark">The dashboard shows typical patterns of employee turnover that are 								also described in the literature. Younger employees (e.g., in the age band 18–25 years) 							and individuals with short organizational tenure (≤ 1 year) have a significantly higher 							exit rate. The risk likewise increases when overtime is regularly performed. Job roles in 							the Sales area are particularly affected.
 						</p>

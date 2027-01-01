@@ -17,13 +17,16 @@ Yeni səhifə əlavə edəndə və ya mətni redaktə edəndə buradakı terminl
 - **Daxili linklər:** nisbi linklər (`WhiskeyCase`, `../Projects/EscVol`, `about`) dəyişmir —
   hər dilin qovluğu eyni strukturu təkrarlayır.
 - **Front-matter:** `title`, `description` tərcümə olunur; `main` və `pdf` dəyərləri olduğu kimi qalır.
-  `title`-in sonundakı `| Elli` dəyişməz qalır.
-- **Alt mətnləri:** tərcümə olunur və generik mətni («Data for Product Managment») mənalı
-  təsvirlə əvəz et (şəkil nə göstərirsə: «Whiskey portfolio dashboard», «Lefkada adası» və s.).
+  Ana səhifə başlığı: EN `Elli Verdiyev | Business Analyst Portfolio`, AZ `Elli Verdiyev | Biznes Analitiki Portfeli`,
+  DE `Elli Verdiyev | Business-Analyst-Portfolio`. Bütün digər səhifələrdə `title` `… | Elli Verdiyev` ilə bitir.
+- **Alt mətnləri:** tərcümə olunur, generik mətn olmamalıdır (şəkil nə göstərirsə onu təsvir et).
+  Hər `<img>` elementində `alt` ilə yanaşı faylın həqiqi ölçülərindən `width` və `height` atributları da olmalıdır.
 - **Rəqəmlər, faizlər, tarixlər:** mətn daxilində olduğu kimi (məs. `19%`, `2026`,
   `23 participants` → AZ «23 iştirakçı», DE «23 Teilnehmende»).
-- **Sitatlar və adlar:** «Nelli Weiß», «0.(9) = 1», «Dees, J. G. (1998)» kimi sitat və
-  istinadlar orijinal qalır.
+- **Sitatlar və adlar:** «0.(9) = 1», «Dees, J. G. (1998)» kimi sitat və istinadlar orijinal qalır.
+  Məhsul idarəetməsi haqqındakı deyim şəxsə aid edilmir: EN «There is a saying that “product management is like
+  managing a company inside a company”.», AZ «Bir deyim var: “məhsul idarəetməsi şirkət daxilində şirkət idarə etməyə bənzəyir”.»,
+  DE «Es gibt den Satz: „Produktmanagement ist wie die Führung eines Unternehmens in einem Unternehmen“.»
 
 ## 2. Ümumi UI mətnləri
 
@@ -39,7 +42,7 @@ Yeni səhifə əlavə edəndə və ya mətni redaktə edəndə buradakı terminl
 | Previous / Next | Əvvəlki / Sonrakı | Zurück / Weiter |
 | Page X / Y | Səhifə X / Y | Seite X / Y |
 | Zoom in / Zoom out | Yaxınlaşdır / Uzaqlaşdır | Vergrößern / Verkleinern |
-| What is now? | Hazırda nə ilə məşğulam? | Was mache ich gerade? |
+| What am I working on now? | Hazırda nə ilə məşğulam? | Was mache ich gerade? |
 | What is this page and who am I? | Bu səhifə nədir və mən kiməm? | Was ist diese Seite und wer bin ich? |
 | Which Case Studies? | Hansı nümunə analizlər? | Welche Fallstudien? |
 | What are the Projects? | Layihələr hansılardır? | Welche Projekte gibt es? |
@@ -99,6 +102,8 @@ Yeni səhifə əlavə edəndə və ya mətni redaktə edəndə buradakı terminl
 ### Rəsmi adlar (olduğu kimi saxlanılır, AZ üçün ilk xatırlamada mötərizədə izah oluna bilər)
 
 - Osnabrück University of Applied Sciences (AZ: Osnabrück Tətbiqi Elmlər Universiteti; DE: Hochschule Osnabrück)
+- Food Industry Management (AZ: Qida Sənayesində İdarəetmə; DE: Lebensmittelwirtschaft) — hazırkı magistr proqramı
+- International Master of AgroManagement — fasiləyə qədərki proqram, adı dəyişməzdir
 - IU International University (DE: IU Internationale Hochschule)
 - Weihenstephan-Triesdorf University of Applied Sciences (DE: Hochschule Weihenstephan-Triesdorf)
 - Azerbaijan State Agrarian University (AZ: Azərbaycan Dövlət Aqrar Universiteti; DE: Staatliche Agraruniversität Aserbaidschan)
@@ -114,41 +119,44 @@ Yeni səhifə əlavə edəndə və ya mətni redaktə edəndə buradakı terminl
 ## 4. Yoxlanılmalı qeydlər (sənin təsdiqin üçün)
 
 - `about.html` esse­sindəki «0.(9) = 1» — riyazi ifadə olduğu kimi saxlanılıb.
-- «Ms. Nelli Weiß» sitatı — orijinal yazılışla saxlanılıb.
-- `AiBasedIelsCoursMarktAnalys` səhifəsindəki `code-text` bloklarındaki uzun ingiliscə
+- Məhsul idarəetməsi haqqındakı deyim ümumi deyim kimi verilir, şəxsə aid edilmir (əvvəlki «Ms. Nelli Weiß» istinadı çıxarılıb).
+- `AiBasedIelsCourseMarketAnalysis` səhifəsindəki `code-text` bloklarındaki uzun ingiliscə
   hesabat mətnləri də tərcümə olunub (texniki qeydlər olduğu kimi qalır: `Gemini-3-flash-preview`,
   `Claude Sonnet 4.6 Extended`, `YouTube Data API v3`).
 - `index.html`-dəki PDF başlığı: «My last academic work» — səhifədəki PDF ingiliscədir,
   bütün dillərdə eyni PDF göstərilir.
+- `WhiskeyCase` məlumat dəsti sintetikdir və süni intellektlə yaradılıb; real brend və ya təsdiqlənmiş bazar
+  məlumatı kimi təqdim olunmur. ROI rəqəmləri və benchmark iddiaları mətndən çıxarılıb.
 
 ## 5. Kanonik sidebar/ketqoriya adları (3 dildə eyni qalsın)
 
 Sidebar (`class="chois-template"`) link mətnləri bütün səhifələrdə eyni yazılmalıdır:
 
-| href | AZ | DE |
-|---|---|---|
-| YoutubeCommentAnalyse | YouTube şərh analizi | YouTube-Kommentaranalyse |
-| AmazoneProductAnalyse | Amazon məhsul analizi | Amazon-Produktanalyse |
-| ProgressingApp | Progressing-App | Progressing-App |
-| ContentManagement | Kontent idarəetməsi | Content-Management |
-| hackathon | LoopLab hakatonu | LoopLab Hackathon |
-| EscVol | ESC könüllülüyü | ESC-Freiwilligendienst |
-| HighProfiling | Karyera strategiyası və High Profiling® | Career Strategy & High Profiling® |
-| Communication | Ünsiyyət gücü | Communication Power |
-| Lead | Liderlik proqramı | Leadership-Programm |
-| Save | Əmanət oyunu | Savings Game |
-| BeSavad | Be!Savad | Be!Savad |
-| AcOldun | Ac Oldun? | Ac Oldun? |
-| SocialBusiness | Sosial biznes kontenti | Social-Business-Inhalte |
-| AiBasedIelsCoursMarktAnalys | AI əsaslı IELTS bazar analizi | KI-basierte IELTS-Marktanalyse |
-| HasetalDestillerieGmbH | Hasetal Destillerie GmbH | Hasetal Destillerie GmbH |
-| WhiskeyCase | Viski məhsulu | Whiskey-Produkt |
-| Turnover | Kadr dövriyyəsi | Mitarbeiterfluktuation |
-| RecruitingKanban | Rekrutinq-Kanban | Recruiting-Kanban |
-| SylterFish | Sylter Fish | Sylter Fisch |
+| href | EN | AZ | DE |
+|---|---|---|---|
+| YoutubeCommentAnalyse | YouTube Comment Analysis | YouTube şərh analizi | YouTube-Kommentaranalyse |
+| AmazoneProductAnalyse | Amazon Product Analysis | Amazon məhsul analizi | Amazon-Produktanalyse |
+| ProgressingApp | Progressing App | Progressing App | Progressing App |
+| ContentManagement | Content Management | Kontent idarəetməsi | Content-Management |
+| hackathon | LoopLab Hackathon | LoopLab hakatonu | LoopLab Hackathon |
+| EscVol | ESC Volunteering | ESC könüllülüyü | ESC-Freiwilligendienst |
+| HighProfiling | Career Strategy & High Profiling® | Karyera strategiyası və High Profiling® | Career Strategy & High Profiling® |
+| Communication | Communication Power | Ünsiyyət gücü | Communication Power |
+| Lead | Leadership Program | Liderlik proqramı | Leadership-Programm |
+| Save | Savings Game | Əmanət oyunu | Savings Game |
+| BeSavad | Be!Savad | Be!Savad | Be!Savad |
+| AcOldun | Ac Oldun? | Ac Oldun? | Ac Oldun? |
+| SocialBusiness | Social Business Content | Sosial biznes kontenti | Social-Business-Inhalte |
+| AiBasedIelsCourseMarketAnalysis | AI-Based IELTS Market Analysis | AI əsaslı IELTS bazar analizi | KI-basierte IELTS-Marktanalyse |
+| HasetalDestillerieGmbH | Hasetal Destillerie GmbH | Hasetal Destillerie GmbH | Hasetal Destillerie GmbH |
+| WhiskeyCase | Whiskey Product | Viski məhsulu | Whiskey-Produkt |
+| Turnover | Turnover | Kadr dövriyyəsi | Mitarbeiterfluktuation |
+| RecruitingKanban | Recruiting-Kanban | Rekrutinq-Kanban | Recruiting-Kanban |
+| SylterFish | Sylter Fish | Sylter Fish | Sylter Fisch |
 
-Kateqoriya başlıqları (`<h2>`): AZ `DEV Proqramları`, `Sosial/Təhsil proqramları`,
-`Kommersiya layihələri`; DE `DEV-Programme`, `Soziale/Bildungsprogramme`, `Kommerzielle Projekte`.
+Kateqoriya başlıqları (`<p class="head_of_choises">`, başlıq deyil): EN `DEV Programs`, `Social/Educational Programs`,
+`Commercial Projects`; AZ `DEV Proqramları`, `Sosial/Təhsil proqramları`, `Kommersiya layihələri`;
+DE `DEV-Programme`, `Soziale/Bildungsprogramme`, `Kommerzielle Projekte`.
 
 Qeydlər:
 - `WhiskeyCase` səhifəsindəki şəkil yolu kök-absolyutdur:

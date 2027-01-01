@@ -1,12 +1,12 @@
 <!--
-title: Sylter Fisch - BI Prototype Case Study | Elli
+title: Sylter Fisch - BI Prototype Case Study | Elli Verdiyev
 description: Business Intelligence prototype for Sylter Fisch: data model, KPI selection and dashboard design for assortment and customer decisions.
 main: dark
 -->
 		<article id="board" class="container_dark">
 				<section class="name-of-choised-content">
 					<a href="SocialBusiness" class="chois-template" >Social Business Content</a>
-					<a href="AiBasedIelsCoursMarktAnalys" class="chois-template" >Aİ based İELS Markt Analys</a>
+					<a href="AiBasedIelsCourseMarketAnalysis" class="chois-template" >AI-Based IELTS Market Analysis</a>
 					<a href="HasetalDestillerieGmbH" class="chois-template" >Hasetal Destillerie GmbH</a>
 					<a href="WhiskeyCase" class="chois-template" >Whiskey Product</a>
 					<a href="Turnover" class="chois-template">Turnover</a>
@@ -34,7 +34,7 @@ main: dark
 						<p class="description_dark">In this case study, I will describe a BI prototype with which we can 							clearly analyze sales data, time trends, product activities, and campaign results. My 								main objective is to develop a new system in which decisions are made based on data
 						</p>
 
-						<h5 class="subtitle_dark"> Identification of the Operational Systems and Data Requirements</h5>
+						<h2 class="subtitle_dark"> Identification of the Operational Systems and Data Requirements</h2>
 
 						<p class="description_dark">In this project, we use three operational sources: POS, ERP, and 								Marketing Excel. The objective is to provide complete sales information with revenue 								reference and to prepare it in such a way that later analyses in Power BI are clearly 								traceable (Time × Product × Branch × Campaign).
 						</p>
@@ -158,7 +158,7 @@ main: dark
 							K2025-02,Kampagne_2,2025-06-03,2025-06-13,P122,20<br>
 						</p>
 
-						<h5 class="subtitle_dark">. Conception and Implementation of the Data Model</h5>
+						<h2 class="subtitle_dark">. Conception and Implementation of the Data Model</h2>
 
 						<p class="description_dark">The operational systems from which the data for the BI project 								originate have now been described. On this basis, a model was developed that structures 							the information and prepares it for analysis in Power BI. The goal was to create a model 							that is easy to understand and at the same time represents all important connections 								between the data.
 						</p>
@@ -190,7 +190,7 @@ main: dark
 				
 						<p class="description_dark">Through this structure, sales can be analyzed from different 								perspectives, for example by period, product, or location.</p>
 
-						<h5 class="subtitle_dark">Implementation of the Model</h5>
+						<h2 class="subtitle_dark">Implementation of the Model</h2>
 
 						<p class="description_dark">The model was first designed logically and then implemented 								technically. Each table has a unique key so that the relationships remain unambiguous. 								The connections follow the classic star pattern. A central fact table stands at the 								center and is connected to the three dimension tables via key values. In Power BI, these 							connections are automatically recognized once the files are imported.In the model view, 							this results in a clear star shape that shows the relationships between the tables.
 						</p>
@@ -219,15 +219,15 @@ main: dark
 
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/SylterFisch/DataModel1.png"
-								alt="Data Model"
+								alt="Star schema data model in Power BI"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="907" height="577">
 
 							<figcaption class="description-text">Data Model in Power BI </figcaption>
 						</figure>
 
 			
-						<h5 class="subtitle_dark">Calculation and Use of Key Figures</h5>
+						<h2 class="subtitle_dark">Calculation and Use of Key Figures</h2>
 
 						<p class="description_dark"> Revenue can either be stored directly in the database or calculated 							in Power BI. In this work, the second variant was used, as it is more flexible. The 								calculation was carried out in Power BI using a simple formula that is automatically 								executed for each row. As a result, the model remains dynamic: if prices or quantities 								change, the revenue value adjusts automatically.
 						</p>
@@ -237,7 +237,7 @@ main: dark
 
 						
 
-						<h5 class="subtitle_dark">ETL Process (Extract, Transform, Load)</h5>
+						<h2 class="subtitle_dark">ETL Process (Extract, Transform, Load)</h2>
 
 						<p class="description_dark">The ETL process is a central component of every business intelligence 							solution. It ensures that data from different sources are collected, cleaned, and 								prepared for analysis. At Sylter Fisch, the ETL process consists of three steps: 								extraction, transformation, and loading.
 						</p>
@@ -275,7 +275,7 @@ main: dark
 
 						
 
-						<h5 class="subtitle_dark">BI Prototype</h5>
+						<h2 class="subtitle_dark">BI Prototype</h2>
 				
 						<p class="description_dark">In this chapter, I describe the practical implementation of my 								business intelligence prototype for the company Sylter Fisch. The objective was to 								demonstrate the theoretical foundations from the previous chapters especially the data 								model and the ETL process –in a functioning BI solution. I worked with Python (Pandas) 								and Power BI.
 						</p>
@@ -284,7 +284,7 @@ main: dark
 							<a href="https://github.com/Elli55/BI-Prototyp">https://github.com/Elli55/BI-Prototyp</a>
 						</p>
 
-						<h5 class="subtitle_dark">ETL Implementation with Python</h5>
+						<h2 class="subtitle_dark">ETL Implementation with Python</h2>
 
 						<p class="description_dark">The initial data consisted of four CSV files: verkauf.csv, 									produkt.csv, filiale.csv and kampagne.csv.  I processed these files in Google Colab using 							Python in order to clean them, standardize them, and prepare them for Power BI.
 						</p>
@@ -339,9 +339,9 @@ main: dark
 
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/SylterFisch/DataModel2.png"
-								alt="Own representation in Power BI"
+								alt="Relational data model built in Power BI"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="601" height="488">
 
 							<figcaption class="description-text">First page of the BI prototype</figcaption>
 						</figure>
@@ -389,9 +389,9 @@ main: dark
 
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/SylterFisch/Side1.png"
-								alt="Own representation in Power BI"
+								alt="KPI overview page of the BI prototype"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1212" height="669">
 
 							<figcaption class="description-text">First page of the BI prototype</figcaption>
 						</figure>
@@ -415,9 +415,9 @@ main: dark
 
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/SylterFisch/Side2.png"
-								alt="Own representation in Power BI"
+								alt="Product analysis page of the BI prototype"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1162" height="666">
 
 							<figcaption class="description-text">Second page of the BI prototype </figcaption>
 						</figure>
@@ -448,9 +448,9 @@ main: dark
 						<figure class="figur-for-fotos-center">
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/SylterFisch/Side3.png"
-								alt="Own representation in Power BI"
+								alt="Geographic analysis page of the BI prototype"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1163" height="662">
 
 							<figcaption class="description-text">Third page of the BI prototype </figcaption>
 						</figure>
@@ -478,9 +478,9 @@ main: dark
 
 							<img 	class="foto-center" 
 								src="/Fotos/Casestudies/SylterFisch/Side4.png"
-								alt="Own representation in Power BI"
+								alt="Campaign analysis page of the BI prototype"
   								loading="lazy"
-  								decoding="async">
+  								decoding="async" width="1160" height="652">
 
 							<figcaption class="description-text">Fourth page of the BI prototype</figcaption>
 						</figure>
@@ -516,7 +516,7 @@ main: dark
 						
 	
 	
-						<h5 class="subtitle_dark">Reflection and Answer to the Assignment</h5>
+						<h2 class="subtitle_dark">Reflection and Answer to the Assignment</h2>
 
 						<p class="description_dark">In this case study, it was shown how a business intelligence system 							can be built for the company Sylter Fisch. The goal was to develop a solution that 								combines sales data from different sources and thus enables data-based decision-making. 							In the following, it is briefly reflected how the assignment was fulfilled and which 								results were achieved.
 						</p>
