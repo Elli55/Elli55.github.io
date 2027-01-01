@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# Sadə statik sayt generatoru.
-# Mənbə: src/<dil>/<səhifə>.html (front-matter + səhifə gövdəsi)
-# Çıxış: kökdə ingiliscə səhifələr, az/ və de/ alt qovluqlarında tərcümələr.
 
 import os
 import re
